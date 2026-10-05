@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Core Compiler & Runtime - Activity History</title>
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+    <header class="section-page-header">
+        <nav class="breadcrumb">
+            <a href="../index.html">Dashboard</a> / Core Compiler & Runtime
+        </nav>
+        <h1>Core Compiler & Runtime</h1>
+        <p class="section-description">Complete activity history for core development</p>
+    </header>
+    
+    <main class="section-history">
+        <div class="section-stats-bar">
+            <span class="stat">📊 8 weeks of activity</span>
+            <span class="stat">📦 Tracking 1 repositories</span>
+        </div>
+        
+        <div class="weeks-grid">
+            
+        <div class="section-week-card">
+            <div class="week-header">
+                <h3>Week 35, 2025</h3>
+                <span class="week-date">2025-08-25 to 2025-08-31</span>
+            </div>
+            <div class="week-content">
+                <p class="summary-text">Memory safety fixes for multicore weak arrays, type system variance improvements, external types docs, native debugger manual</p>
+                <ul class="highlights-list"><li>Critical memory model fix for Weak.set merged in ocaml/ocaml[#14209](https://github.com/groups/core/issues/14209) to address multicore correctness issues</li><li>Variance system improvements completed with -print-variance flag and bivariant annotations in ocaml/ocaml[#13820](https://github.com/groups/core/issues/13820)</li></ul>
+                <a href="../weeks/2025-35.html#core" class="detail-link">View Full Week Report →</a>
+            </div>
+        </div>
+        
+        <div class="section-week-card">
+            <div class="week-header">
+                <h3>Week 34, 2025</h3>
+                <span class="week-date">2025-08-18 to 2025-08-24</span>
+            </div>
+            <div class="week-content">
+                <p class="summary-text">Transparent ascription feature, include functor syntax, variance checking fixes, opam install 68% size reduction</p>
+                <ul class="highlights-list"><li>- **Major error message system overhaul**: Complete formatting system replacement merged in ocaml/ocaml[#13169](https://github.com/groups/core/issues/13169) improving compiler diagnostics across 135 files</li><li>- **Significant installation optimization**: 68% file reduction and 25% size decrease for opam installs via git-archive features in ocaml/ocaml[#14152](https://github.com/groups/core/issues/14152)</li></ul>
+                <a href="../weeks/2025-34.html#core" class="detail-link">View Full Week Report →</a>
+            </div>
+        </div>
+        
+        <div class="section-week-card">
+            <div class="week-header">
+                <h3>Week 33, 2025</h3>
+                <span class="week-date">2025-08-11 to 2025-08-17</span>
+            </div>
+            <div class="week-content">
+                <p class="summary-text">Runtime events counter fixes, tail call optimization flags, transparent ascription progress, List.split_map stdlib addition</p>
+                <ul class="highlights-list"><li>Runtime events accuracy restored with counter bug fix implementation in ocaml/ocaml[#14189](https://github.com/groups/core/issues/14189)</li><li>New List.split_map function merged into standard library via ocaml/ocaml[#14185](https://github.com/groups/core/issues/14185) enhancing list processing capabilities</li></ul>
+                <a href="../weeks/2025-33.html#core" class="detail-link">View Full Week Report →</a>
+            </div>
+        </div>
+        
+        <div class="section-week-card">
+            <div class="week-header">
+                <h3>Week 32, 2025</h3>
+                <span class="week-date">2025-08-04 to 2025-08-10</span>
+            </div>
+            <div class="week-content">
+                <p class="summary-text">Fiber cache alignment fix, type error improvements, include functor progress, 5.4 release prep</p>
+                <ul class="highlights-list"><li>Type system non-termination prevention merged via ocaml/ocaml[#14181](https://github.com/groups/core/issues/14181), fixing infinite loops in type checking</li><li>Runtime fiber cache alignment issue resolved in ocaml/ocaml[#14169](https://github.com/groups/core/issues/14169), improving performance across platforms</li></ul>
+                <a href="../weeks/2025-32.html#core" class="detail-link">View Full Week Report →</a>
+            </div>
+        </div>
+        
+        <div class="section-week-card">
+            <div class="week-header">
+                <h3>Week 31, 2025</h3>
+                <span class="week-date">2025-07-28 to 2025-08-03</span>
+            </div>
+            <div class="week-content">
+                <p class="summary-text">Runtime performance with 11 PRs merged, fiber memory management, GC optimizations, thread safety fixes, type system error improvements</p>
+                <ul class="highlights-list"><li>- Merged 4 memory management optimizations improving fiber cache alignment (ocaml/ocaml[#14169](https://github.com/groups/core/issues/14169)), memory tracking (ocaml/ocaml[#14168](https://github.com/groups/core/issues/14168)), GC performance (ocaml/ocaml[#13580](https://github.com/groups/core/issues/13580), ocaml/ocaml[#14175](https://github.com/groups/core/issues/14175))</li><li>- Enhanced type system error diagnostics with quantifier mismatch explanations (ocaml/ocaml[#14111](https://github.com/groups/core/issues/14111)) and improved row type printing (ocaml/ocaml[#14147](https://github.com/groups/core/issues/14147))</li></ul>
+                <a href="../weeks/2025-31.html#core" class="detail-link">View Full Week Report →</a>
+            </div>
+        </div>
+        
+        <div class="section-week-card">
+            <div class="week-header">
+                <h3>Week 30, 2025</h3>
+                <span class="week-date">2025-07-21 to 2025-07-27</span>
+            </div>
+            <div class="week-content">
+                <p class="summary-text">Fiber cache optimization, memory tracking, row type printing, hashtable ops, gradual minor heap reservation</p>
+                <ul class="highlights-list"><li>- **Performance Improvements**: Fiber cache optimization reducing allocation overhead in multicore runtime (ocaml/ocaml[#14169](https://github.com/groups/core/issues/14169))</li><li>- **Memory Tracking**: Enhanced runtime memory usage tracking for better debugging and profiling (ocaml/ocaml[#14168](https://github.com/groups/core/issues/14168))</li></ul>
+                <a href="../weeks/2025-30.html#core" class="detail-link">View Full Week Report →</a>
+            </div>
+        </div>
+        
+        <div class="section-week-card">
+            <div class="week-header">
+                <h3>Week 29, 2025</h3>
+                <span class="week-date">2025-07-14 to 2025-07-20</span>
+            </div>
+            <div class="week-content">
+                <p class="summary-text">Memory management improvements, GADT error messages, runtime events reliability, multicore memprof composability, build optimization</p>
+                <ul class="highlights-list"><li>- **GADT error message improvements** with merged PRs for equation printing (ocaml/ocaml[#14142](https://github.com/groups/core/issues/14142)) and row type display (ocaml/ocaml[#14147](https://github.com/groups/core/issues/14147)) by [Stefan Muenzel](https://github.com/smuenzel)</li><li>- **Runtime heap management** progress with virtual memory reservation implementation (ocaml/ocaml[#14153](https://github.com/groups/core/issues/14153)) by [KC Sivaramakrishnan](https://github.com/kayceesrk)</li></ul>
+                <a href="../weeks/2025-29.html#core" class="detail-link">View Full Week Report →</a>
+            </div>
+        </div>
+        
+        <div class="section-week-card">
+            <div class="week-header">
+                <h3>Week 28, 2025</h3>
+                <span class="week-date">2025-07-07 to 2025-07-13</span>
+            </div>
+            <div class="week-content">
+                <p class="summary-text">Multicore performance regression investigation, ThreadSanitizer race detection, transparent ascription implementation, structured diagnostics spanning 172 files</p>
+                <ul class="highlights-list"><li>- **Transparent ascription RFC implementation** Step 1 completed with static/dynamic alias split across 53 files in [OCaml](https://github.com/ocaml)/ocaml (ocaml/ocaml[#14064](https://github.com/groups/core/issues/14064))</li><li>- **Structured diagnostics foundation** established with machine-readable compiler output spanning 172 files (ocaml/ocaml[#13766](https://github.com/groups/core/issues/13766))</li></ul>
+                <a href="../weeks/2025-28.html#core" class="detail-link">View Full Week Report →</a>
+            </div>
+        </div>
+        
+        </div>
+    </main>
+    
+    <footer class="section-footer">
+        <a href="../index.html">← Back to Dashboard</a>
+    </footer>
+    
+    <script src="../assets/script.js"></script>
+</body>
+</html>

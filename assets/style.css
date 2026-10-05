@@ -1,0 +1,18 @@
+/* Minimal custom styles - using Tailwind/DaisyUI for everything else */
+.prose ul { list-style-type: disc; padding-left: 1.5rem; }
+.prose li { margin: 0.25rem 0; }
+.compact-row { line-height: 1.2; }
+
+/* Line clamp utilities for text truncation */
+.line-clamp-2 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+.line-clamp-3 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+}

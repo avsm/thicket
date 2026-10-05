@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 30, 2025 - OCaml Community Activity</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5/dist/full.min.css" rel="stylesheet" type="text/css" />
+</head>
+<body class="bg-base-200">
+    <div class="navbar bg-base-100 shadow-lg">
+        <div class="flex-1">
+            <div class="breadcrumbs text-sm">
+                <ul>
+                    <li><a href="../index.html">Overview</a></li>
+                    <li>Week 30, 2025</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <main class="container mx-auto p-4 max-w-7xl">
+        
+    <div class="hero bg-base-100 shadow-xl rounded-lg mb-6">
+        <div class="hero-content text-center">
+            <div>
+                <h1 class="text-4xl font-bold">Week 30, 2025</h1>
+                <p class="py-2 text-lg">2025-07-21 to 2025-07-27</p>
+                <div class="stats shadow">
+                    <div class="stat">
+                        <div class="stat-value text-primary">9</div>
+                        <div class="stat-desc">Active Repositories</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value text-secondary">4</div>
+                        <div class="stat-desc">Active Groups</div>
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <div class="join"><a href="2025-29.html" class="btn btn-sm join-item">← Week 29</a><a href="../index.html" class="btn btn-sm join-item btn-outline">Overview</a><a href="2025-31.html" class="btn btn-sm join-item">Week 31 →</a></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div role="tablist" class="tabs tabs-lifted tabs-lg">
+        
+                <input type="radio" name="week-tabs" role="tab" class="tab" 
+                       aria-label="CORE" checked />
+            
+                <input type="radio" name="week-tabs" role="tab" class="tab" 
+                       aria-label="ECOSYSTEM"  />
+            
+                <input type="radio" name="week-tabs" role="tab" class="tab" 
+                       aria-label="TOOLS"  />
+            
+                <input type="radio" name="week-tabs" role="tab" class="tab" 
+                       aria-label="OXCAML"  />
+            
+        
+                <div role="tabpanel" class="tab-content pt-4">
+                    
+                <div class="alert alert-info mb-4">
+                    <div>
+                        <span class="font-bold">Summary:</span>
+                        <p>Fiber cache optimization, memory tracking, row type printing, hashtable ops, gradual minor heap reservation</p>
+                    </div>
+                </div>
+                
+                <div class="card bg-base-100 shadow-sm mb-4">
+                    <div class="card-body">
+                        <h3 class="card-title text-lg">Key Achievements</h3>
+                        <div class="prose prose-sm max-w-none">
+                            <ul>
+<li><strong>Performance Improvements</strong>: Fiber cache optimization reducing allocation overhead in multicore runtime (ocaml/ocaml<a rel="nofollow noopener" target="_blank" href="https://github.com/groups/core/issues/14169">#14169</a>)</li>
+<li><strong>Memory Tracking</strong>: Enhanced runtime memory usage tracking for better debugging and profiling (ocaml/ocaml<a rel="nofollow noopener" target="_blank" href="https://github.com/groups/core/issues/14168">#14168</a>)</li>
+<li><strong>Type System Clarity</strong>: Improved row type printing for better error messages and debugging (ocaml/ocaml<a rel="nofollow noopener" target="_blank" href="https://github.com/groups/core/issues/14147">#14147</a>)</li>
+<li><strong>Standard Library Enhancement</strong>: New hashtable operations expanding core data structure capabilities (ocaml/ocaml<a rel="nofollow noopener" target="_blank" href="https://github.com/groups/core/issues/14060">#14060</a>)</li>
+<li><strong>Parser Extensibility</strong>: Module pattern matching improvements enabling more flexible syntax (ocaml/ocaml<a rel="nofollow noopener" target="_blank" href="https://github.com/groups/core/issues/14149">#14149</a>)</li>
+</ul>
+
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card bg-warning/10 border-warning shadow-sm mb-4">
+                    <div class="card-body">
+                        <h3 class="card-title text-lg text-warning">Priority Items</h3>
+                        <div class="prose prose-sm max-w-none">
+                            <ul>
+<li><strong>Critical TSAN Crashes</strong>: Runtime failures (ocaml/ocaml<a rel="nofollow noopener" target="_blank" href="https://github.com/groups/core/issues/14083">#14083</a>) when running multiple programs under ThreadSanitizer disrupting development workflows</li>
+<li><strong>Memory Usage Issues</strong>: Large virtual memory reservations (ocaml/ocaml<a rel="nofollow noopener" target="_blank" href="https://github.com/groups/core/issues/14153">#14153</a>) causing system problems, with fix in progress (ocaml/ocaml<a rel="nofollow noopener" target="_blank" href="https://github.com/groups/core/issues/14162">#14162</a>)</li>
+<li><strong>Type Checker Stack Overflow</strong>: Recursive definitions (ocaml/ocaml<a rel="nofollow noopener" target="_blank" href="https://github.com/groups/core/issues/9314">#9314</a>) causing infinite loops during compilation</li>
+<li><strong>CI Reliability</strong>: Native debugger failures (ocaml/ocaml<a rel="nofollow noopener" target="_blank" href="https://github.com/groups/core/issues/14167">#14167</a>) with Clang 19 due to inlining differences</li>
+<li><strong>Module Alias Bug</strong>: Type checker incorrectly handling aliases in functor contexts (ocaml/ocaml<a rel="nofollow noopener" target="_blank" href="https://github.com/groups/core/issues/14165">#14165</a>)</li>
+</ul>
+
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="divider">Repository Details</div>
+                <div class="grid grid-cols-1 gap-4">
+                    
+    <div class="card bg-base-100 shadow-md">
+        <div class="card-body">
+            <h3 class="card-title">
+                <a href="https://github.com/ocaml/ocaml" 
+                   target="_blank" class="link link-primary">
+                    ocaml/ocaml
+                </a>
+            </h3>
+            <div class="space-y-2">
+                
+        <div class="collapse collapse-arrow bg-base-200">
+            <input type="checkbox" />
+            <div class="collapse-title font-medium">
+                Overall Activity
+            </div>
+            <div class="collapse-content">
+                <div class="prose prose-sm max-w-none">
+                    <ul>
+<li>14 issues updated with focus on thread sanitizer compatibility, memory management, and testing framework reliability</li>
+<li>24 PRs active with 7 merged during the week covering runtime optimizations, type system improvements, and library enhancements</li>
+<li>Runtime improvements with fiber cache optimization (<a rel="nofollow noopener" target="_blank" href="https://github.com/ocaml/ocaml/issues/14169">#14169</a>) and memory tracking (<a rel="nofollow noopener" target="_blank" href="https://github.com/ocaml/ocaml/issues/14168">#14168</a>) merged by <a rel="nofollow noopener" target="_blank" href="https://github.com/Octachron">Florian Angeletti</a></li>
+<li>Type system enhancements with row type printing (<a rel="nofollow noopener" target="_blank" href="https://github.com/ocaml/ocaml/issues/14147">#14147</a>) and package type cleanup (<a rel="nofollow noopener" target="_blank" href="https://github.com/ocaml/ocaml/issues/14148">#14148</a>) merged by <a rel="nofollow noopener" target="_blank" href="https://github.com/smuenzel">Stefan Muenzel</a> and <a rel="nofollow noopener" target="_blank" href="https://github.com/samsa1">Samuel Vivien</a></li>
+<li>Library additions including hashtable operations (<a rel="nofollow noopener" target="_blank" href="https://github.com/ocaml/ocaml/issues/14060">#14060</a>) merged by <a rel="nofollow noopener" target="_blank" href="https://github.com/giltho">Sacha Ayoun</a></li>
+<li>Parser improvements for module pattern matching (<a rel="nofollow noopener" target="_blank" href="https://github.com/ocaml/ocaml/issues/14149">#14149</a>) merged by <a rel="nofollow noopener" target="_blank" href="https://github.com/samsa1">Samuel Vivien</a></li>
+<li>Threading and concurrency work addressing TSAN crashes (<a rel="nofollow noopener" target="_blank" href="https://github.com/ocaml/ocaml/issues/14083">#14083</a>) and race conditions (<a rel="nofollow noopener" target="_blank" href="https://github.com/ocaml/ocaml/issues/14136">#14136</a>)</li>
+<li>Memory management optimization with gradual minor heap reservation (<a rel="nofollow noopener" target="_blank" href="https://github.com/ocaml/ocaml/issues/14162">#14162</a>) under review by <a rel="nofollow noopener" target="_blank" href="https://github.com/gasche">Gabriel Scherer</a></li>
+</ul>
+
+                </div>
+            </div>
+        </div>
+        
+        <div class="collapse collapse-arrow bg-warning/10">
+            <input type="checkbox" />
+            <div class="collapse-title font-medium text-warning">
+                Priority Items
+            </div>
+            <div class="collapse-content">
+                <div class="prose prose-sm max-w-none">
+                    <ul>
+<li><strong>TSAN Runtime Crashes</strong> (<a rel="nofollow noopener" target="_blank" href="https://github.com/ocaml/ocaml/issues/14083">#14083</a>): Critical crashes when running multiple OCaml programs under ThreadSanitizer affecting development and testing workflows</li>
+<li><strong>Minor Heap Memory Usage</strong> (<a rel="nofollow noopener" target="_blank" href="https://github.com/ocaml/ocaml/issues/14153">#14153</a>): Large virtual memory reservations (32GB for Rocq) causing system issues, with fix proposed in <a rel="nofollow noopener" target="_blank" href="https://github.com/ocaml/ocaml/issues/14162">#14162</a></li>
+<li><strong>Stack Overflow in Type Checker</strong> (<a rel="nofollow noopener" target="_blank" href="https://github.com/ocaml/ocaml/issues/9314">#9314</a>): Recursive type definitions with constraints causing infinite loops during compilation</li>
+<li><strong>Native Debugger Failures</strong> (<a rel="nofollow noopener" target="_blank" href="https://github.com/ocaml/ocaml/issues/14167">#14167</a>): Test failures with Clang 19 due to inlining differences affecting CI reliability on newer toolchains</li>
+<li><strong>Module Alias Handling</strong> (<a rel="nofollow noopener" target="_blank" href="https://github.com/ocaml/ocaml/issues/14165">#14165</a>): Type checker incorrectly distinguishing between module aliases in functor contexts</li>
+</ul>
+
+                </div>
+            </div>
+        </div>
+        
+            </div>
+        </div>
+    </div>
+    
+                </div>
+                
+                </div>
+            
+                <div role="tabpanel" class="tab-content pt-4">
+                    
+                <div class="alert alert-info mb-4">
+                    <div>
+                        <span class="font-bold">Summary:</span>
+                        <p>GCC 15.1.1 breaks OCaml 5.0.0 compilation, Lwt 6.0.0 alpha with breaking changes, opam 2.4.0/2.4.1 changelogs added</p>
+                    </div>
+                </div>
+                
+                <div class="card bg-base-100 shadow-sm mb-4">
+                    <div class="card-body">
+                        <h3 class="card-title text-lg">Key Achievements</h3>
+                        <div class="prose prose-sm max-w-none">
+                            <p>• <strong>API Documentation Performance</strong>: Resolved high memory usage affecting large package documentation like Core in ocaml/ocaml.org<a rel="nofollow noopener" target="_blank" href="https://github.com/groups/ecosystem/issues/3150">#3150</a>
+• <strong>Release Documentation Coverage</strong>: Added comprehensive opam 2.4.0 and 2.4.1 changelogs to <a rel="nofollow noopener" target="_blank" href="https://github.com/ocaml">OCaml</a>/ocaml.org via ocaml/ocaml.org<a rel="nofollow noopener" target="_blank" href="https://github.com/groups/ecosystem/issues/3223">#3223</a> and ocaml/ocaml.org<a rel="nofollow noopener" target="_blank" href="https://github.com/groups/ecosystem/issues/3228">#3228</a>
+• <strong>Content Pipeline Stability</strong>: Maintained consistent automated content updates with 4 successful scraping runs in <a rel="nofollow noopener" target="_blank" href="https://github.com/ocaml">OCaml</a>/ocaml.org
+• <strong>Repository Documentation</strong>: Established archival process troubleshooting guide for <a rel="nofollow noopener" target="_blank" href="https://github.com/ocaml">OCaml</a>/opam-repository in ocaml/opam-repository<a rel="nofollow noopener" target="_blank" href="https://github.com/groups/ecosystem/issues/28216">#28216</a></p>
+
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card bg-warning/10 border-warning shadow-sm mb-4">
+                    <div class="card-body">
+                        <h3 class="card-title text-lg text-warning">Priority Items</h3>
+                        <div class="prose prose-sm max-w-none">
+                            <p>• <strong>Critical Compiler Compatibility</strong>: OCaml 5.0.0 build failure on ArchLinux with GCC 15.1.1 needs immediate backport consideration in ocaml/opam-repository<a rel="nofollow noopener" target="_blank" href="https://github.com/groups/ecosystem/issues/28250">#28250</a>
+• <strong>Solver Logic Fix Required</strong>: Incorrect package selection with ocaml-option-tsan choosing suboptimal MetaOCaml variants needs solver algorithm adjustment in ocaml/opam-repository<a rel="nofollow noopener" target="_blank" href="https://github.com/groups/ecosystem/issues/28249">#28249</a>
+• <strong>Breaking Changes Assessment</strong>: Lwt 6.0.0 alpha release breaking multiple downstream packages requires constraint updates in ocaml/opam-repository<a rel="nofollow noopener" target="_blank" href="https://github.com/groups/ecosystem/issues/28222">#28222</a></p>
+
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="divider">Repository Details</div>
+                <div class="grid grid-cols-1 gap-4">
+                    
+    <div class="card bg-base-100 shadow-md">
+        <div class="card-body">
+            <h3 class="card-title">
+                <a href="https://github.com/ocaml/ocaml.org" 
+                   target="_blank" class="link link-primary">
+                    ocaml/ocaml.org
+                </a>
+            </h3>
+            <div class="space-y-2">
+                
+        <div class="collapse collapse-arrow bg-base-200">
+            <input type="checkbox" />
+            <div class="collapse-title font-medium">
+                Overall Activity
+            </div>
+            <div class="collapse-content">
+                <div class="prose prose-sm max-w-none">
+                    <ul>
+<li><strong>Content Management</strong>: 7 PRs merged focusing on automated content scraping and changelog updates</li>
+<li><strong>API Documentation Memory Issue</strong>: Fixed high memory usage affecting API documentation pages (<a rel="nofollow noopener" target="_blank" href="https://github.com/ocaml/ocaml.org/issues/3150">#3150</a>)</li>
+<li><strong>Release Documentation</strong>: Added opam 2.4.0 and 2.4.1 changelogs by <a rel="nofollow noopener" target="_blank" href="https://github.com/kit-ty-kate">Kate</a> (<a rel="nofollow noopener" target="_blank" href="https://github.com/ocaml/ocaml.org/issues/3223">#3223</a>, <a rel="nofollow noopener" target="_blank" href="https://github.com/ocaml/ocaml.org/issues/3228">#3228</a>)</li>
+<li><strong>Automated Content Updates</strong>: 4 automated scraping PRs by <a rel="nofollow noopener" target="_blank" href="https://github.com/github-actions">@github-actions</a> added new blog posts and videos (<a rel="nofollow noopener" target="_blank" href="https://github.com/ocaml/ocaml.org/issues/3227">#3227</a>, <a rel="nofollow noopener" target="_blank" href="https://github.com/ocaml/ocaml.org/issues/3229">#3229</a>, <a rel="nofollow noopener" target="_blank" href="https://github.com/ocaml/ocaml.org/issues/3230">#3230</a>, <a rel="nofollow noopener" target="_blank" href="https://github.com/ocaml/ocaml.org/issues/3231">#3231</a>)</li>
+<li><strong>Content Structure Revert</strong>: Reverted removal of alpha/beta/rc release changelogs by <a rel="nofollow noopener" target="_blank" href="https://github.com/sabine">@sabine</a> (<a rel="nofollow noopener" target="_blank" href="https://github.com/ocaml/ocaml.org/issues/3226">#3226</a>)</li>
+</ul>
+
+                </div>
+            </div>
+        </div>
+        
+            </div>
+        </div>
+    </div>
+    
+    <div class="card bg-base-100 shadow-md">
+        <div class="card-body">
+            <h3 class="card-title">
+                <a href="https://github.com/ocaml/opam-repository" 
+                   target="_blank" class="link link-primary">
+                    ocaml/opam-repository
+                </a>
+            </h3>
+            <div class="space-y-2">
+                
+        <div class="collapse collapse-arrow bg-base-200">
+            <input type="checkbox" />
+            <div class="collapse-title font-medium">
+                Overall Activity
+            </div>
+            <div class="collapse-content">
+                <div class="prose prose-sm max-w-none">
+                    <ul>
+<li><strong>Compiler Compatibility Issues</strong>: OCaml base compiler 5.0.0 build failures on ArchLinux with GCC 15.1.1 (<a rel="nofollow noopener" target="_blank" href="https://github.com/ocaml/opam-repository/issues/28250">#28250</a>)</li>
+<li><strong>Solver Behavior Problems</strong>: Incorrect package selection when using ocaml-option-tsan leading to BER MetaOCaml installation (<a rel="nofollow noopener" target="_blank" href="https://github.com/ocaml/opam-repository/issues/28249">#28249</a>)</li>
+<li><strong>Alpha Release</strong>: Lwt 6.0.0~alpha01 package submission with breaking changes affecting multiple downstream packages (<a rel="nofollow noopener" target="_blank" href="https://github.com/ocaml/opam-repository/issues/28222">#28222</a>)</li>
+<li><strong>Documentation Updates</strong>: Periodic archival process troubleshooting guide (<a rel="nofollow noopener" target="_blank" href="https://github.com/ocaml/opam-repository/issues/28216">#28216</a>)</li>
+</ul>
+
+                </div>
+            </div>
+        </div>
+        
+        <div class="collapse collapse-arrow bg-warning/10">
+            <input type="checkbox" />
+            <div class="collapse-title font-medium text-warning">
+                Priority Items
+            </div>
+            <div class="collapse-content">
+                <div class="prose prose-sm max-w-none">
+                    <ul>
+<li><strong>Compiler Build Failure</strong> (<a rel="nofollow noopener" target="_blank" href="https://github.com/ocaml/opam-repository/issues/28250">#28250</a>): OCaml 5.0.0 fails to compile on ArchLinux with recent GCC versions, needs backport consideration</li>
+<li><strong>Package Solver Issue</strong> (<a rel="nofollow noopener" target="_blank" href="https://github.com/ocaml/opam-repository/issues/28249">#28249</a>): Incorrect MetaOCaml selection when using ocaml-option-tsan requires solver logic fixes or package flags adjustment</li>
+<li><strong>Breaking Changes Review</strong> (<a rel="nofollow noopener" target="_blank" href="https://github.com/ocaml/opam-repository/issues/28222">#28222</a>): Lwt alpha release breaks multiple packages including lwt_log and tezt, needs constraint additions</li>
+</ul>
+
+                </div>
+            </div>
+        </div>
+        
+            </div>
+        </div>
+    </div>
+    
+                </div>
+                
+                </div>
+            
+                <div role="tabpanel" class="tab-content pt-4">
+                    
+                <div class="alert alert-info mb-4">
+                    <div>
+                        <span class="font-bold">Summary:</span>
+                        <p>Opam 2.4.1 release with performance fixes, dune Docker container support, merlin expression extraction, and cross-platform build improvements</p>
+                    </div>
+                </div>
+                
+                <div class="card bg-base-100 shadow-sm mb-4">
+                    <div class="card-body">
+                        <h3 class="card-title text-lg">Key Achievements</h3>
+                        <div class="prose prose-sm max-w-none">
+                            <ul>
+<li><strong>Opam 2.4.1 Release</strong>: Successfully addressed regression in pin dependencies and improved dependency handling (ocaml/opam<a rel="nofollow noopener" target="_blank" href="https://github.com/groups/tools/issues/6610">#6610</a>, ocaml/opam<a rel="nofollow noopener" target="_blank" href="https://github.com/groups/tools/issues/6616">#6616</a>, ocaml/opam<a rel="nofollow noopener" target="_blank" href="https://github.com/groups/tools/issues/6617">#6617</a>, ocaml/opam<a rel="nofollow noopener" target="_blank" href="https://github.com/groups/tools/issues/6620">#6620</a>)</li>
+<li><strong>Performance Breakthrough</strong>: 1000x Windows performance improvement in <a rel="nofollow noopener" target="_blank" href="https://github.com/ocaml">OCaml</a>/opam repository loading from 10s to 0.01s (ocaml/opam<a rel="nofollow noopener" target="_blank" href="https://github.com/groups/tools/issues/6614">#6614</a>)</li>
+<li><strong>Merlin Refactoring Tools</strong>: New expression extraction command with 1968 additions across 14 files enabling automated code refactoring (ocaml/merlin<a rel="nofollow noopener" target="_blank" href="https://github.com/groups/tools/issues/1948">#1948</a>)</li>
+<li><strong>Cross-Platform Stability</strong>: Resolution of Docker container package lock issues affecting containerized development workflows (ocaml/dune<a rel="nofollow noopener" target="_blank" href="https://github.com/groups/tools/issues/11644">#11644</a>)</li>
+<li><strong>Melange Integration</strong>: Runtime dependencies fix for directory targets improving JavaScript compilation workflows (ocaml/dune<a rel="nofollow noopener" target="_blank" href="https://github.com/groups/tools/issues/12006">#12006</a>)</li>
+</ul>
+
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card bg-warning/10 border-warning shadow-sm mb-4">
+                    <div class="card-body">
+                        <h3 class="card-title text-lg text-warning">Priority Items</h3>
+                        <div class="prose prose-sm max-w-none">
+                            <ul>
+<li><strong>Bootstrap Reliability</strong>: Critical ppc64 segmentation fault during dune bootstrap affecting platform support (ocaml/dune<a rel="nofollow noopener" target="_blank" href="https://github.com/groups/tools/issues/12063">#12063</a>)</li>
+<li><strong>Container Workflow Blocking</strong>: Docker cross-device link errors preventing package lock operations (ocaml/dune<a rel="nofollow noopener" target="_blank" href="https://github.com/groups/tools/issues/11644">#11644</a>)</li>
+<li><strong>Parser Regression</strong>: <a rel="nofollow noopener" target="_blank" href="https://github.com/ocaml">OCaml</a>/merlin dropping recursive definition blocks when errors occur (ocaml/merlin<a rel="nofollow noopener" target="_blank" href="https://github.com/groups/tools/issues/1953">#1953</a>)</li>
+<li><strong>Build System Crashes</strong>: ctypes stanza causing internal linking failures in <a rel="nofollow noopener" target="_blank" href="https://github.com/ocaml">OCaml</a>/dune (ocaml/dune<a rel="nofollow noopener" target="_blank" href="https://github.com/groups/tools/issues/12018">#12018</a>)</li>
+<li><strong>Dependency Check Failures</strong>: Formula reduction issues with --assume-built flag in <a rel="nofollow noopener" target="_blank" href="https://github.com/ocaml">OCaml</a>/opam (ocaml/opam<a rel="nofollow noopener" target="_blank" href="https://github.com/groups/tools/issues/6621">#6621</a>)</li>
+</ul>
+
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="divider">Repository Details</div>
+                <div class="grid grid-cols-1 gap-4">
+                    
+    <div class="card bg-base-100 shadow-md">
+        <div class="card-body">
+            <h3 class="card-title">
+                <a href="https://github.com/ocaml/dune" 
+                   target="_blank" class="link link-primary">
+                    ocaml/dune
+                </a>
+            </h3>
+            <div class="space-y-2">
+                
+        <div class="collapse collapse-arrow bg-base-200">
+            <input type="checkbox" />
+            <div class="collapse-title font-medium">
+                Overall Activity
+            </div>
+            <div class="collapse-content">
+                <div class="prose prose-sm max-w-none">
+                    <ul>
+<li><strong>Package Management Focus</strong>: 1 Docker-related bug fix for cross-device link errors during <code>dune pkg lock</code> operations (<a rel="nofollow noopener" target="_blank" href="https://github.com/ocaml/dune/issues/11644">#11644</a>) by <a rel="nofollow noopener" target="_blank" href="https://github.com/avsm">Anil Madhavapeddy</a></li>
+<li><strong>Performance &amp; Caching</strong>: Copy-on-write support proposal for cache optimization across mount points (<a rel="nofollow noopener" target="_blank" href="https://github.com/ocaml/dune/issues/12071">#12071</a>) by <a rel="nofollow noopener" target="_blank" href="https://github.com/Janno">Jan-Oliver Kaiser</a>, cache mode proposal (<a rel="nofollow noopener" target="_blank" href="https://github.com/ocaml/dune/issues/12044">#12044</a>) by <a rel="nofollow noopener" target="_blank" href="https://github.com/mlemerre">Matthieu Lemerre</a></li>
+<li><strong>Melange Ecosystem</strong>: 1 merged PR fixing runtime dependencies for dir targets (<a rel="nofollow noopener" target="_blank" href="https://github.com/ocaml/dune/issues/12006">#12006</a>) by <a rel="nofollow noopener" target="_blank" href="https://github.com/anmonteiro">Antonio Nuno Monteiro</a>, CLI flag versioning discussion (<a rel="nofollow noopener" target="_blank" href="https://github.com/ocaml/dune/issues/8371">#8371</a>) by <a rel="nofollow noopener" target="_blank" href="https://github.com/anmonteiro">Antonio Nuno Monteiro</a></li>
+<li><strong>Coq/Rocq Compatibility</strong>: 2 feature requests for conditional compilation (<a rel="nofollow noopener" target="_blank" href="https://github.com/ocaml/dune/issues/12054">#12054</a>) and single dune file support (<a rel="nofollow noopener" target="_blank" href="https://github.com/ocaml/dune/issues/12056">#12056</a>) by <a rel="nofollow noopener" target="_blank" href="https://github.com/tperami">Thibaut Pérami</a></li>
+<li><strong>RPC &amp; Developer Tools</strong>: Active development on formatting during watch mode (<a rel="nofollow noopener" target="_blank" href="https://github.com/ocaml/dune/issues/12064">#12064</a>) by <a rel="nofollow noopener" target="_blank" href="https://github.com/ElectreAAS">Ambre Austen Suhamy</a>, ocaml-index integration improvements (<a rel="nofollow noopener" target="_blank" href="https://github.com/ocaml/dune/issues/12007">#12007</a>, <a rel="nofollow noopener" target="_blank" href="https://github.com/ocaml/dune/issues/12055">#12055</a>) by <a rel="nofollow noopener" target="_blank" href="https://github.com/samoht">Thomas Gazagnaire</a> and <a rel="nofollow noopener" target="_blank" href="https://github.com/Alizter">Ali Caglayan</a></li>
+<li><strong>Error Reporting</strong>: Interface mismatch error message fix (<a rel="nofollow noopener" target="_blank" href="https://github.com/ocaml/dune/issues/12057">#12057</a>) by <a rel="nofollow noopener" target="_blank" href="https://github.com/RezwanArefin01">@RezwanArefin01</a></li>
+<li><strong>Build System Reliability</strong>: ctypes crash fix (<a rel="nofollow noopener" target="_blank" href="https://github.com/ocaml/dune/issues/12018">#12018</a>) by <a rel="nofollow noopener" target="_blank" href="https://github.com/zapashcanon">@zapashcanon</a>, bootstrap segfault on ppc64 (<a rel="nofollow noopener" target="_blank" href="https://github.com/ocaml/dune/issues/12063">#12063</a>) by <a rel="nofollow noopener" target="_blank" href="https://github.com/barracuda156">Sergey Fedorov</a></li>
+</ul>
+
+                </div>
+            </div>
+        </div>
+        
+        <div class="collapse collapse-arrow bg-warning/10">
+            <input type="checkbox" />
+            <div class="collapse-title font-medium text-warning">
+                Priority Items
+            </div>
+            <div class="collapse-content">
+                <div class="prose prose-sm max-w-none">
+                    <ul>
+<li><strong>Cross-device Link Bug</strong>: Package lock refresh failures in Docker environments require filesystem-aware tempfile handling (<a rel="nofollow noopener" target="_blank" href="https://github.com/ocaml/dune/issues/11644">#11644</a>) by <a rel="nofollow noopener" target="_blank" href="https://github.com/avsm">Anil Madhavapeddy</a></li>
+<li><strong>Bootstrap Crash</strong>: ppc64 segmentation fault during dune bootstrap affecting platform support (<a rel="nofollow noopener" target="_blank" href="https://github.com/ocaml/dune/issues/12063">#12063</a>) by <a rel="nofollow noopener" target="_blank" href="https://github.com/barracuda156">Sergey Fedorov</a></li>
+<li><strong>ctypes Build Failure</strong>: Internal linking error causing crashes in projects using ctypes stanza (<a rel="nofollow noopener" target="_blank" href="https://github.com/ocaml/dune/issues/12018">#12018</a>) by <a rel="nofollow noopener" target="_blank" href="https://github.com/zapashcanon">@zapashcanon</a></li>
+<li><strong>Error Message Accuracy</strong>: Interface mismatch errors incorrectly referencing .ml files instead of .mli (<a rel="nofollow noopener" target="_blank" href="https://github.com/ocaml/dune/issues/12057">#12057</a>) by <a rel="nofollow noopener" target="_blank" href="https://github.com/RezwanArefin01">@RezwanArefin01</a></li>
+<li><strong>Build Performance</strong>: Excessive file building in ocaml-index integration affecting build times (<a rel="nofollow noopener" target="_blank" href="https://github.com/ocaml/dune/issues/12007">#12007</a>) by <a rel="nofollow noopener" target="_blank" href="https://github.com/samoht">Thomas Gazagnaire</a></li>
+</ul>
+
+                </div>
+            </div>
+        </div>
+        
+            </div>
+        </div>
+    </div>
+    
+    <div class="card bg-base-100 shadow-md">
+        <div class="card-body">
+            <h3 class="card-title">
+                <a href="https://github.com/ocaml/merlin" 
+                   target="_blank" class="link link-primary">
+                    ocaml/merlin
+                </a>
+            </h3>
+            <div class="space-y-2">
+                
+        <div class="collapse collapse-arrow bg-base-200">
+            <input type="checkbox" />
+            <div class="collapse-title font-medium">
+                Overall Activity
+            </div>
+            <div class="collapse-content">
+                <div class="prose prose-sm max-w-none">
+                    <ul>
+<li><strong>Refactoring Commands</strong>: New expression extraction functionality being developed (<a rel="nofollow noopener" target="_blank" href="https://github.com/ocaml/merlin/issues/1948">#1948</a>) with 1968 additions across 14 files by <a rel="nofollow noopener" target="_blank" href="https://github.com/Tim-ats-d">Tim ats</a></li>
+<li><strong>Type Location Enhancements</strong>: Multi-type location query implementation (<a rel="nofollow noopener" target="_blank" href="https://github.com/ocaml/merlin/issues/1951">#1951</a>) adding 434 lines across 9 files by <a rel="nofollow noopener" target="_blank" href="https://github.com/liam923">Liam Stevenson</a> </li>
+<li><strong>Code Organization</strong>: Refactoring attempt (<a rel="nofollow noopener" target="_blank" href="https://github.com/ocaml/merlin/issues/1952">#1952</a>) closed after discussion about PPX dependencies by <a rel="nofollow noopener" target="_blank" href="https://github.com/liam923">Liam Stevenson</a></li>
+<li><strong>Parser Improvements</strong>: Type recovery issue identified (<a rel="nofollow noopener" target="_blank" href="https://github.com/ocaml/merlin/issues/1953">#1953</a>) for recursive definition blocks by <a rel="nofollow noopener" target="_blank" href="https://github.com/trefis">Thomas Refis</a></li>
+</ul>
+
+                </div>
+            </div>
+        </div>
+        
+        <div class="collapse collapse-arrow bg-warning/10">
+            <input type="checkbox" />
+            <div class="collapse-title font-medium text-warning">
+                Priority Items
+            </div>
+            <div class="collapse-content">
+                <div class="prose prose-sm max-w-none">
+                    <ul>
+<li><strong>Type Recovery Enhancement</strong> (<a rel="nofollow noopener" target="_blank" href="https://github.com/ocaml/merlin/issues/1953">#1953</a>): Parser dropping entire recursive definition blocks when errors occur, affecting developer experience by <a rel="nofollow noopener" target="_blank" href="https://github.com/trefis">Thomas Refis</a></li>
+<li><strong>Expression Extraction Testing</strong> (<a rel="nofollow noopener" target="_blank" href="https://github.com/ocaml/merlin/issues/1948">#1948</a>): Active development requiring test updates and protocol documentation by <a rel="nofollow noopener" target="_blank" href="https://github.com/Tim-ats-d">Tim ats</a></li>
+<li><strong>PPX Dependency Resolution</strong> (<a rel="nofollow noopener" target="_blank" href="https://github.com/ocaml/merlin/issues/1951">#1951</a>): Ongoing discussion about adding ppx_yojson_conv dependency affecting build process</li>
+</ul>
+
+                </div>
+            </div>
+        </div>
+        
+            </div>
+        </div>
+    </div>
+    
+    <div class="card bg-base-100 shadow-md">
+        <div class="card-body">
+            <h3 class="card-title">
+                <a href="https://github.com/ocaml/opam" 
+                   target="_blank" class="link link-primary">
+                    ocaml/opam
+                </a>
+            </h3>
+            <div class="space-y-2">
+                
+        <div class="collapse collapse-arrow bg-base-200">
+            <input type="checkbox" />
+            <div class="collapse-title font-medium">
+                Overall Activity
+            </div>
+            <div class="collapse-content">
+                <div class="prose prose-sm max-w-none">
+                    <ul>
+<li><strong>Release Activity</strong>: opam 2.4.1 released with 3 merged PRs by <a rel="nofollow noopener" target="_blank" href="https://github.com/kit-ty-kate">Kate</a> (<a rel="nofollow noopener" target="_blank" href="https://github.com/ocaml/opam/issues/6616">#6616</a>, <a rel="nofollow noopener" target="_blank" href="https://github.com/ocaml/opam/issues/6617">#6617</a>, <a rel="nofollow noopener" target="_blank" href="https://github.com/ocaml/opam/issues/6620">#6620</a>)</li>
+<li><strong>Performance Optimization</strong>: Incremental opam file loading implementation by <a rel="nofollow noopener" target="_blank" href="https://github.com/arozovyk">@arozovyk</a> (<a rel="nofollow noopener" target="_blank" href="https://github.com/ocaml/opam/issues/6614">#6614</a>)</li>
+<li><strong>Bug Fixes</strong>: Pin dependency handling and UI improvements across 11 open issues</li>
+<li><strong>System Administration</strong>: Dependency status checking and release process improvements (<a rel="nofollow noopener" target="_blank" href="https://github.com/ocaml/opam/issues/6489">#6489</a>, <a rel="nofollow noopener" target="_blank" href="https://github.com/ocaml/opam/issues/6591">#6591</a>)</li>
+</ul>
+
+                </div>
+            </div>
+        </div>
+        
+        <div class="collapse collapse-arrow bg-warning/10">
+            <input type="checkbox" />
+            <div class="collapse-title font-medium text-warning">
+                Priority Items
+            </div>
+            <div class="collapse-content">
+                <div class="prose prose-sm max-w-none">
+                    <ul>
+<li><strong>opam 2.4 Regression</strong>: Pin dependencies not handled by <code>--deps-only</code> flag by <a rel="nofollow noopener" target="_blank" href="https://github.com/kit-ty-kate">Kate</a> (<a rel="nofollow noopener" target="_blank" href="https://github.com/ocaml/opam/issues/6610">#6610</a>) - fixed in 2.4.1</li>
+<li><strong>Formula Reduction Bug</strong>: <code>--assume-built</code> dependency check failures by <a rel="nofollow noopener" target="_blank" href="https://github.com/dra27">David Allsopp</a> (<a rel="nofollow noopener" target="_blank" href="https://github.com/ocaml/opam/issues/6621">#6621</a>)</li>
+<li><strong>UI Consistency</strong>: Multiple opam show versions not working by <a rel="nofollow noopener" target="_blank" href="https://github.com/rjbou">R. Boujbel</a> (<a rel="nofollow noopener" target="_blank" href="https://github.com/ocaml/opam/issues/6618">#6618</a>)</li>
+<li><strong>Environment Cleanup</strong>: Opam init not clearing stale environment variables by <a rel="nofollow noopener" target="_blank" href="https://github.com/kit-ty-kate">Kate</a> (<a rel="nofollow noopener" target="_blank" href="https://github.com/ocaml/opam/issues/6455">#6455</a>)</li>
+</ul>
+
+                </div>
+            </div>
+        </div>
+        
+            </div>
+        </div>
+    </div>
+    
+                </div>
+                
+                </div>
+            
+                <div role="tabpanel" class="tab-content pt-4">
+                    
+                <div class="alert alert-info mb-4">
+                    <div>
+                        <span class="font-bold">Summary:</span>
+                        <p>JSIR backend stabilization with 5 PRs merged, flambda2 n-way join optimization, implicit kinds language feature development</p>
+                    </div>
+                </div>
+                
+                <div class="card bg-base-100 shadow-sm mb-4">
+                    <div class="card-body">
+                        <h3 class="card-title text-lg">Key Achievements</h3>
+                        <div class="prose prose-sm max-w-none">
+                            <ul>
+<li><strong>JSIR backend stabilization</strong> achieved 4 merged PRs fixing compilation artifacts (.cmjx extension), exception handling, and build system integration</li>
+<li><strong>Flambda2 maintainability improvement</strong> with rewritten n-way join algorithm (oxcaml/oxcaml<a rel="nofollow noopener" target="_blank" href="https://github.com/groups/oxcaml/issues/4369">#4369</a>) providing better code structure</li>
+<li><strong>Language extension progress</strong> on implicit kinds feature (oxcaml/oxcaml<a rel="nofollow noopener" target="_blank" href="https://github.com/groups/oxcaml/issues/4285">#4285</a>) with scoping rules and error handling design</li>
+</ul>
+
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card bg-warning/10 border-warning shadow-sm mb-4">
+                    <div class="card-body">
+                        <h3 class="card-title text-lg text-warning">Priority Items</h3>
+                        <div class="prose prose-sm max-w-none">
+                            <ul>
+<li><strong>Typer Performance Regression</strong> (oxcaml/oxcaml<a rel="nofollow noopener" target="_blank" href="https://github.com/groups/oxcaml/issues/4323">#4323</a>): Critical 4x slowdown compared to OCaml 5.3 baseline requires investigation</li>
+<li><strong>Large JSIR Integration</strong> (oxcaml/oxcaml<a rel="nofollow noopener" target="_blank" href="https://github.com/groups/oxcaml/issues/4638">#4638</a>): 83-file merge with 7089 additions needs thorough review for merge conflict resolutions</li>
+<li><strong>Flambda2 Algorithm Review</strong> (oxcaml/oxcaml<a rel="nofollow noopener" target="_blank" href="https://github.com/groups/oxcaml/issues/4369">#4369</a>): Awaiting review from <a rel="nofollow noopener" target="_blank" href="https://github.com/Ekdohibs">Nathanaëlle Courant</a> and <a rel="nofollow noopener" target="_blank" href="https://github.com/lthls">Vincent Laviron</a> for 2947-line change set</li>
+</ul>
+
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="divider">Repository Details</div>
+                <div class="grid grid-cols-1 gap-4">
+                    
+    <div class="card bg-base-100 shadow-md">
+        <div class="card-body">
+            <h3 class="card-title">
+                <a href="https://github.com/oxcaml/oxcaml" 
+                   target="_blank" class="link link-primary">
+                    oxcaml/oxcaml
+                </a>
+            </h3>
+            <div class="space-y-2">
+                
+        <div class="collapse collapse-arrow bg-base-200">
+            <input type="checkbox" />
+            <div class="collapse-title font-medium">
+                Overall Activity
+            </div>
+            <div class="collapse-content">
+                <div class="prose prose-sm max-w-none">
+                    <ul>
+<li><strong>9 PRs and 1 issue</strong> tracked during the week covering JSIR improvements, flambda2 optimizations, and new language features</li>
+<li><strong>JSIR backend development</strong> with 5 PRs (<a rel="nofollow noopener" target="_blank" href="https://github.com/oxcaml/oxcaml/issues/4620">#4620</a>, <a rel="nofollow noopener" target="_blank" href="https://github.com/oxcaml/oxcaml/issues/4598">#4598</a>, <a rel="nofollow noopener" target="_blank" href="https://github.com/oxcaml/oxcaml/issues/4573">#4573</a>, <a rel="nofollow noopener" target="_blank" href="https://github.com/oxcaml/oxcaml/issues/4550">#4550</a>, <a rel="nofollow noopener" target="_blank" href="https://github.com/oxcaml/oxcaml/issues/4638">#4638</a>) by <a rel="nofollow noopener" target="_blank" href="https://github.com/smjleo">Leo Lee</a> focusing on bug fixes and build system integration</li>
+<li><strong>Flambda2 optimization work</strong> (<a rel="nofollow noopener" target="_blank" href="https://github.com/oxcaml/oxcaml/issues/4369">#4369</a>) by <a rel="nofollow noopener" target="_blank" href="https://github.com/bclement-ocp">Basile Clément</a> implementing more maintainable n-way join algorithm</li>
+<li><strong>Language feature development</strong> (<a rel="nofollow noopener" target="_blank" href="https://github.com/oxcaml/oxcaml/issues/4285">#4285</a>) by <a rel="nofollow noopener" target="_blank" href="https://github.com/dkalinichenko-js">@dkalinichenko-js</a> introducing implicit kinds for variables</li>
+<li><strong>Performance issue reported</strong> (<a rel="nofollow noopener" target="_blank" href="https://github.com/oxcaml/oxcaml/issues/4323">#4323</a>) by <a rel="nofollow noopener" target="_blank" href="https://github.com/bclement-ocp">Basile Clément</a> regarding typer regression in current main branch</li>
+</ul>
+
+                </div>
+            </div>
+        </div>
+        
+        <div class="collapse collapse-arrow bg-warning/10">
+            <input type="checkbox" />
+            <div class="collapse-title font-medium text-warning">
+                Priority Items
+            </div>
+            <div class="collapse-content">
+                <div class="prose prose-sm max-w-none">
+                    <ul>
+<li><strong>Typer Performance Regression</strong> (<a rel="nofollow noopener" target="_blank" href="https://github.com/oxcaml/oxcaml/issues/4323">#4323</a>): Closed issue reports 4x slowdown in typing performance compared to OCaml 5.3 and previous OxCaml versions</li>
+<li><strong>Large JSIR Merge</strong> (<a rel="nofollow noopener" target="_blank" href="https://github.com/oxcaml/oxcaml/issues/4638">#4638</a>): Open PR by <a rel="nofollow noopener" target="_blank" href="https://github.com/smjleo">Leo Lee</a> with 7089 additions, 76 deletions across 83 files requiring careful review of merge conflict resolutions</li>
+<li><strong>Flambda2 Join Algorithm</strong> (<a rel="nofollow noopener" target="_blank" href="https://github.com/oxcaml/oxcaml/issues/4369">#4369</a>): Open PR by <a rel="nofollow noopener" target="_blank" href="https://github.com/bclement-ocp">Basile Clément</a> with 1777 additions, 1170 deletions needs review from <a rel="nofollow noopener" target="_blank" href="https://github.com/Ekdohibs">Nathanaëlle Courant</a> and <a rel="nofollow noopener" target="_blank" href="https://github.com/lthls">Vincent Laviron</a></li>
+</ul>
+
+                </div>
+            </div>
+        </div>
+        
+            </div>
+        </div>
+    </div>
+    
+                </div>
+                
+                </div>
+            
+    </div>
+    
+    </main>
+    
+    <script src="../assets/script.js"></script>
+</body>
+</html>

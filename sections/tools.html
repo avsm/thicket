@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Developer Tools - Activity History</title>
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+    <header class="section-page-header">
+        <nav class="breadcrumb">
+            <a href="../index.html">Dashboard</a> / Developer Tools
+        </nav>
+        <h1>Developer Tools</h1>
+        <p class="section-description">Complete activity history for tools development</p>
+    </header>
+    
+    <main class="section-history">
+        <div class="section-stats-bar">
+            <span class="stat">📊 8 weeks of activity</span>
+            <span class="stat">📦 Tracking 4 repositories</span>
+        </div>
+        
+        <div class="weeks-grid">
+            
+        <div class="section-week-card">
+            <div class="week-header">
+                <h3>Week 35, 2025</h3>
+                <span class="week-date">2025-08-25 to 2025-08-31</span>
+            </div>
+            <div class="week-content">
+                <p class="summary-text">Dune 3.20.2 release prep with bootstrap refactoring, Merlin typer interruption feature, opam performance optimizations targeting 40% speedups</p>
+                <ul class="highlights-list"><li>- **Major feature completion** with Merlin's typer interruption implementation (ocaml/merlin[#1920](https://github.com/groups/tools/issues/1920)) delivering 58,503 additions across 67 files by [Xavier Van de Woestyne](https://github.com/xvw)</li><li>- **Opam performance breakthrough** with multicore parallelism delivering 40% speedup (ocaml/opam[#5877](https://github.com/groups/tools/issues/5877)) and incremental loading reducing Windows updates from 10s to 0.01s (ocaml/opam[#6614](https://github.com/groups/tools/issues/6614))</li></ul>
+                <a href="../weeks/2025-35.html#tools" class="detail-link">View Full Week Report →</a>
+            </div>
+        </div>
+        
+        <div class="section-week-card">
+            <div class="week-header">
+                <h3>Week 34, 2025</h3>
+                <span class="week-date">2025-08-18 to 2025-08-24</span>
+            </div>
+            <div class="week-content">
+                <p class="summary-text">Dune performance crisis with 8s lock parsing, merlin type navigation, opam Ubuntu 24.04 support, odoc parameter docs</p>
+                <ul class="highlights-list"><li>Performance tooling advancement with C bindings replacing system utilities for core detection in [OCaml](https://github.com/ocaml)/opam (ocaml/opam[#6634](https://github.com/groups/tools/issues/6634))</li><li>Developer experience enhancement through multi-location type queries in [OCaml](https://github.com/ocaml)/merlin enabling VSCode tree structure navigation (ocaml/merlin[#1951](https://github.com/groups/tools/issues/1951))</li></ul>
+                <a href="../weeks/2025-34.html#tools" class="detail-link">View Full Week Report →</a>
+            </div>
+        </div>
+        
+        <div class="section-week-card">
+            <div class="week-header">
+                <h3>Week 33, 2025</h3>
+                <span class="week-date">2025-08-11 to 2025-08-17</span>
+            </div>
+            <div class="week-content">
+                <p class="summary-text">Dune pkg Docker support, parallelism fixes, opam cross-platform improvements, odoc UX enhancements, merlin OpenBSD compatibility</p>
+                <ul class="highlights-list"><li>**Package Management Advancement**: [OCaml](https://github.com/ocaml)/dune delivered Docker base image proposal (ocaml/dune[#12177](https://github.com/groups/tools/issues/12177)) and resolved ctypes integration crash (ocaml/dune[#12018](https://github.com/groups/tools/issues/12018))</li><li>**Multi-Platform Support**: [OCaml](https://github.com/ocaml)/opam achieved 6 merged improvements including error handling (ocaml/opam[#6638](https://github.com/groups/tools/issues/6638), ocaml/opam[#6640](https://github.com/groups/tools/issues/6640)) and performance optimizations (ocaml/opam[#6634](https://github.com/groups/tools/issues/6634))</li></ul>
+                <a href="../weeks/2025-33.html#tools" class="detail-link">View Full Week Report →</a>
+            </div>
+        </div>
+        
+        <div class="section-week-card">
+            <div class="week-header">
+                <h3>Week 32, 2025</h3>
+                <span class="week-date">2025-08-04 to 2025-08-10</span>
+            </div>
+            <div class="week-content">
+                <p class="summary-text">Dune pkg performance fixes, OxCaml parameterized libraries, odoc identifier rendering enhancement, opam cross-platform improvements</p>
+                <ul class="highlights-list"><li>- **Build System Performance**: Shared archive caching implementation merged in [OCaml](https://github.com/ocaml)/opam reducing redundant downloads (ocaml/opam[#6627](https://github.com/groups/tools/issues/6627))</li><li>- **Cross-Platform Expansion**: Chimera Linux support added to [OCaml](https://github.com/ocaml)/opam with apk package interface (ocaml/opam[#6635](https://github.com/groups/tools/issues/6635))</li></ul>
+                <a href="../weeks/2025-32.html#tools" class="detail-link">View Full Week Report →</a>
+            </div>
+        </div>
+        
+        <div class="section-week-card">
+            <div class="week-header">
+                <h3>Week 31, 2025</h3>
+                <span class="week-date">2025-07-28 to 2025-08-03</span>
+            </div>
+            <div class="week-content">
+                <p class="summary-text">Dune pkg lock file handling, opam 14 performance PRs, merlin type location in 9 files, odoc multi-syntax rendering</p>
+                <ul class="highlights-list"><li>**Major Performance Gains**: [OCaml](https://github.com/ocaml)/opam achieved 3-8% performance improvements through stdlib cleanup (ocaml/opam[#6442](https://github.com/groups/tools/issues/6442)) and dramatic Windows update acceleration via incremental loading (ocaml/opam[#6614](https://github.com/groups/tools/issues/6614))</li><li>**Package Management Maturation**: [OCaml](https://github.com/ocaml)/dune's pkg functionality reached release-ready state with comprehensive lock file handling and system-wide installation capabilities (ocaml/dune[#12097](https://github.com/groups/tools/issues/12097)-12099)</li></ul>
+                <a href="../weeks/2025-31.html#tools" class="detail-link">View Full Week Report →</a>
+            </div>
+        </div>
+        
+        <div class="section-week-card">
+            <div class="week-header">
+                <h3>Week 30, 2025</h3>
+                <span class="week-date">2025-07-21 to 2025-07-27</span>
+            </div>
+            <div class="week-content">
+                <p class="summary-text">Opam 2.4.1 release with performance fixes, dune Docker container support, merlin expression extraction, and cross-platform build improvements</p>
+                <ul class="highlights-list"><li>- **Opam 2.4.1 Release**: Successfully addressed regression in pin dependencies and improved dependency handling (ocaml/opam[#6610](https://github.com/groups/tools/issues/6610), ocaml/opam[#6616](https://github.com/groups/tools/issues/6616), ocaml/opam[#6617](https://github.com/groups/tools/issues/6617), ocaml/opam[#6620](https://github.com/groups/tools/issues/6620))</li><li>- **Performance Breakthrough**: 1000x Windows performance improvement in [OCaml](https://github.com/ocaml)/opam repository loading from 10s to 0.01s (ocaml/opam[#6614](https://github.com/groups/tools/issues/6614))</li></ul>
+                <a href="../weeks/2025-30.html#tools" class="detail-link">View Full Week Report →</a>
+            </div>
+        </div>
+        
+        <div class="section-week-card">
+            <div class="week-header">
+                <h3>Week 29, 2025</h3>
+                <span class="week-date">2025-07-14 to 2025-07-20</span>
+            </div>
+            <div class="week-content">
+                <p class="summary-text">Opam 2.4.0 release with pin fixes, Merlin expression extraction, Dune Melange runtime deps, odoc link resolution</p>
+                <ul class="highlights-list"><li>- **Release Milestone**: [OCaml](https://github.com/ocaml)/opam 2.4.0 successfully released with comprehensive shell environment improvements and installation script updates</li><li>- **Refactoring Capabilities**: [OCaml](https://github.com/ocaml)/merlin added expression extraction command enabling automated code transformation with let binding generation</li></ul>
+                <a href="../weeks/2025-29.html#tools" class="detail-link">View Full Week Report →</a>
+            </div>
+        </div>
+        
+        <div class="section-week-card">
+            <div class="week-header">
+                <h3>Week 28, 2025</h3>
+                <span class="week-date">2025-07-07 to 2025-07-13</span>
+            </div>
+            <div class="week-content">
+                <p class="summary-text">Odoc 3.1.0 release prep with occurrence tracking, opam 2.5.0~alpha1 version bump, dune promote feature removal, merlin custom operator fixes</p>
+                <ul class="highlights-list"><li>[OCaml](https://github.com/ocaml)/odoc completed 3.1.0 release preparation with dependency constraint fixes and CSS rendering improvements (ocaml/odoc[#1363](https://github.com/groups/tools/issues/1363), ocaml/odoc[#1365](https://github.com/groups/tools/issues/1365), ocaml/odoc[#1361](https://github.com/groups/tools/issues/1361))</li><li>[OCaml](https://github.com/ocaml)/opam achieved performance optimization with version comparison improvements reducing GC pressure (ocaml/opam[#6515](https://github.com/groups/tools/issues/6515))</li></ul>
+                <a href="../weeks/2025-28.html#tools" class="detail-link">View Full Week Report →</a>
+            </div>
+        </div>
+        
+        </div>
+    </main>
+    
+    <footer class="section-footer">
+        <a href="../index.html">← Back to Dashboard</a>
+    </footer>
+    
+    <script src="../assets/script.js"></script>
+</body>
+</html>
