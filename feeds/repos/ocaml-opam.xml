@@ -1,5 +1,197 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><id>https://thicket.dev/feeds/repos/ocaml-opam.xml</id><title>ocaml/opam (Weekly)</title><updated>2026-09-13T00:00:00+00:00</updated><author><name>Anil Madhavapeddy</name><email>anil@recoil.org</email></author><link href="https://thicket.dev/feeds/repos/ocaml-opam.xml" rel="self"/><link href="https://thicket.dev/" rel="alternate"/><generator uri="https://lkiesow.github.io/python-feedgen" version="1.0.0">python-feedgen</generator><subtitle>Weekly activity reports for ocaml/opam</subtitle><entry><id>https://thicket.dev/repos/ocaml-opam/2026/week-37</id><title>Week 37, 2026: opam shipped the 2.6.0~rc1 release candidate and opened 2.7.0 development, fixing an install-time performance regression along the way.</title><updated>2026-09-13T00:00:00+00:00</updated><content type="html">
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><id>https://thicket.dev/feeds/repos/ocaml-opam.xml</id><title>ocaml/opam (Weekly)</title><updated>2026-10-04T00:00:00+00:00</updated><author><name>Anil Madhavapeddy</name><email>anil@recoil.org</email></author><link href="https://thicket.dev/feeds/repos/ocaml-opam.xml" rel="self"/><link href="https://thicket.dev/" rel="alternate"/><generator uri="https://lkiesow.github.io/python-feedgen" version="1.0.0">python-feedgen</generator><subtitle>Weekly activity reports for ocaml/opam</subtitle><entry><id>https://thicket.dev/repos/ocaml-opam/2026/week-40</id><title>Week 40, 2026: Depexts regression fix merged and backported to 2.6, plus a `Map.union`/`strict_union` performance change in opam-core.</title><updated>2026-10-04T00:00:00+00:00</updated><content type="html">
+&lt;style&gt;
+    /* Base styles */
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #333; }
+    h1, h2, h3 { margin-top: 1.5em; margin-bottom: 0.5em; color: #1a1a1a; }
+    h1 { font-size: 1.8em; border-bottom: 2px solid #f0f0f0; padding-bottom: 0.3em; }
+    h2 { font-size: 1.4em; }
+    h3 { font-size: 1.2em; color: #444; }
+    p { margin: 0.8em 0; }
+
+    /* Links */
+    a { color: #0366d6; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Code blocks */
+    code { background: #f6f8fa; padding: 2px 6px; border-radius: 3px; font-family: 'SF Mono', Consolas, monospace; font-size: 0.9em; }
+    pre { background: #f6f8fa; padding: 12px; border-radius: 6px; overflow-x: auto; }
+    pre code { background: none; padding: 0; }
+
+    /* Lists */
+    ul, ol { padding-left: 1.5em; margin: 0.8em 0; }
+    li { margin: 0.3em 0; }
+
+    /* Achievement highlights */
+    .achievement { color: #cc6600; font-weight: 600; }
+
+    /* RUMINANT group links */
+    .ruminant-group-link {
+        color: #6b46c1;
+        font-weight: 500;
+        padding: 2px 6px;
+        background: rgba(107, 70, 193, 0.1);
+        border-radius: 3px;
+        text-decoration: none;
+    }
+    .ruminant-group-link:hover {
+        background: rgba(107, 70, 193, 0.2);
+        text-decoration: none;
+    }
+
+    /* Repository links */
+    .repo-inline { color: #0366d6; font-weight: 500; }
+
+    /* Sections */
+    section { margin: 2em 0; }
+
+    /* Tables */
+    table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+    th, td { padding: 8px 12px; border: 1px solid #ddd; text-align: left; }
+    th { background: #f6f8fa; font-weight: 600; }
+    tr:nth-child(even) { background: #f9f9f9; }
+&lt;/style&gt;
+&lt;h2&gt;Summary&lt;/h2&gt;
+Several new PRs opened for atomic symlinks, shell-interactivity detection, and FreeBSD lockfile fixes, alongside ongoing git-config and switch-state cleanup work.&lt;/p&gt;
+
+&lt;h2&gt;Activity&lt;/h2&gt;
+
+&lt;li&gt;Seven &lt;a href="https://github.com/ocaml/opam/issues/7172" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;new PRs opened&lt;/strong&gt;&lt;/a&gt; this week: a FreeBSD/i386 build fix via a lockfile bump for checkseum/decompress (&lt;a href="https://github.com/ocaml/opam/issues/7172"&gt;#7172&lt;/a&gt; by &lt;a href="https://github.com/kit-ty-kate"&gt;Kate&lt;/a&gt;), &lt;strong class="achievement"&gt;atomic symlink creation&lt;/strong&gt; to stop concurrent opam processes colliding on the download cache (&lt;a href="https://github.com/ocaml/opam/issues/7180"&gt;#7180&lt;/a&gt; by &lt;a href="https://github.com/Abhayindia"&gt;Abhay Chaudhary&lt;/a&gt;), &lt;strong class="achievement"&gt;interactive-shell detection via &lt;code&gt;$-&lt;/code&gt;&lt;/strong&gt; instead of a tty check so hooks load correctly under VSCode remote SSH (&lt;a href="https://github.com/ocaml/opam/issues/7179"&gt;#7179&lt;/a&gt; by &lt;a href="https://github.com/Abhayindia"&gt;Abhay Chaudhary&lt;/a&gt;), a draft making &lt;code&gt;switch_state&lt;/code&gt; a &lt;strong class="achievement"&gt;private type&lt;/strong&gt; to enforce its invariants (&lt;a href="https://github.com/ocaml/opam/issues/7178"&gt;#7178&lt;/a&gt; by &lt;a href="https://github.com/kit-ty-kate"&gt;Kate&lt;/a&gt;), a CI cleanup removing the now-unnecessary &lt;code&gt;git config safe.directory&lt;/code&gt; workaround (&lt;a href="https://github.com/ocaml/opam/issues/7176"&gt;#7176&lt;/a&gt; by &lt;a href="https://github.com/kit-ty-kate"&gt;Kate&lt;/a&gt;), a small optimisation of &lt;code&gt;OpamSwitchState.filter_available_packages&lt;/code&gt; (&lt;a href="https://github.com/ocaml/opam/issues/7175"&gt;#7175&lt;/a&gt; by &lt;a href="https://github.com/kit-ty-kate"&gt;Kate&lt;/a&gt;), and a fix for &lt;code&gt;--dry-run&lt;/code&gt; on pins split out of the depexts work (&lt;a href="https://github.com/ocaml/opam/issues/7169"&gt;#7169&lt;/a&gt; by &lt;a href="https://github.com/kit-ty-kate"&gt;Kate&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/ocaml/opam/issues/6980" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;Git configuration handling&lt;/strong&gt;&lt;/a&gt; continued to evolve, with ongoing review of letting opam use git repositories owned by another local user (&lt;a href="https://github.com/ocaml/opam/issues/6980"&gt;#6980&lt;/a&gt; by &lt;a href="https://github.com/kit-ty-kate"&gt;Kate&lt;/a&gt;, reviewed by &lt;a href="https://github.com/rjbou"&gt;R. Boujbel&lt;/a&gt;), a first-time contribution limiting opam-specific git config to non-&lt;code&gt;full_fetch&lt;/code&gt; cases (&lt;a href="https://github.com/ocaml/opam/issues/6955"&gt;#6955&lt;/a&gt; by &lt;a href="https://github.com/sporkl"&gt;Dmitri Volkov&lt;/a&gt;), and a PR to surface git command output on failure with hints about &lt;code&gt;GIT_CONFIG_*&lt;/code&gt; env vars (&lt;a href="https://github.com/ocaml/opam/issues/7173"&gt;#7173&lt;/a&gt; by &lt;a href="https://github.com/NathanReb"&gt;Nathan Rebours&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/NathanReb"&gt;Nathan Rebours&lt;/a&gt; continued iterating on &lt;a href="https://github.com/ocaml/opam/issues/7166" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;installing depexts only for newly added packages&lt;/strong&gt;&lt;/a&gt; rather than the whole solution, refining test coverage for reinstalled and transitively-depended packages after feedback from &lt;a href="https://github.com/kit-ty-kate"&gt;Kate&lt;/a&gt; (&lt;a href="https://github.com/ocaml/opam/issues/7166"&gt;#7166&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/Abhayindia"&gt;Abhay Chaudhary&lt;/a&gt; kept working on making &lt;code&gt;opam switch show&lt;/code&gt; &lt;a href="https://github.com/ocaml/opam/issues/7139" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;fail for an uninstalled switch&lt;/strong&gt;&lt;/a&gt; (&lt;a href="https://github.com/ocaml/opam/issues/7139"&gt;#7139&lt;/a&gt;), with &lt;a href="https://github.com/kit-ty-kate"&gt;Kate&lt;/a&gt; asking that rebases be left to maintainers before merge&lt;/li&gt;
+&lt;li&gt;PR &lt;a href="https://github.com/ocaml/opam/issues/5981"&gt;#5981&lt;/a&gt; proposing a &lt;a href="https://github.com/ocaml/opam/issues/5981" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;"trust cache" repository option&lt;/strong&gt;&lt;/a&gt; by &lt;a href="https://github.com/AltGr"&gt;Louis Gesbert&lt;/a&gt; was closed in favour of tracking the underlying question in issue &lt;a href="https://github.com/ocaml/opam/issues/7167"&gt;#7167&lt;/a&gt; about what &lt;code&gt;opam admin cache --check-all&lt;/code&gt; actually validates&lt;/li&gt;
+&lt;li&gt;New issues raised include a &lt;a href="https://github.com/ocaml/opam/issues/7177" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;CI branch-matching assumption&lt;/strong&gt;&lt;/a&gt; in the Depends-Linux GHA jobs that broke the 2.6 backport (&lt;a href="https://github.com/ocaml/opam/issues/7177"&gt;#7177&lt;/a&gt;), a &lt;strong class="achievement"&gt;git cache invalidation bug&lt;/strong&gt; where a cancelled &lt;code&gt;opam repo add&lt;/code&gt; still leaves the repository registered (&lt;a href="https://github.com/ocaml/opam/issues/7171"&gt;#7171&lt;/a&gt;), and a possible &lt;strong class="achievement"&gt;redundant clone&lt;/strong&gt; when pinning a git repository that could be avoided with a rename instead of a second cached clone (&lt;a href="https://github.com/ocaml/opam/issues/7168"&gt;#7168&lt;/a&gt;), both filed by &lt;a href="https://github.com/kit-ty-kate"&gt;Kate&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;The &lt;a href="https://github.com/ocaml/opam/issues/7163" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;FreeBSD/32-bit compilation regression&lt;/strong&gt;&lt;/a&gt; reported by &lt;a href="https://github.com/hannesm"&gt;Hannes Mehnert&lt;/a&gt; was reopened and tracked for the 2.6.1 milestone pending an upstream &lt;code&gt;checkseum&lt;/code&gt; fix (&lt;a href="https://github.com/ocaml/opam/issues/7163"&gt;#7163&lt;/a&gt;)&lt;/li&gt;
+&lt;/ul&gt;
+</content><link href="https://thicket.dev/"/><summary>Depexts regression fix merged and backported to 2.6, plus a `Map.union`/`strict_union` performance change in opam-core.</summary><published>2026-10-04T00:00:00+00:00</published></entry><entry><id>https://thicket.dev/repos/ocaml-opam/2026/week-39</id><title>Week 39, 2026: A 2.6.0 depexts regression fix was opened, package-set performance cleanups merged, and the cudf dependency upgraded to 0.11~rc1.</title><updated>2026-09-27T00:00:00+00:00</updated><content type="html">
+&lt;style&gt;
+    /* Base styles */
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #333; }
+    h1, h2, h3 { margin-top: 1.5em; margin-bottom: 0.5em; color: #1a1a1a; }
+    h1 { font-size: 1.8em; border-bottom: 2px solid #f0f0f0; padding-bottom: 0.3em; }
+    h2 { font-size: 1.4em; }
+    h3 { font-size: 1.2em; color: #444; }
+    p { margin: 0.8em 0; }
+
+    /* Links */
+    a { color: #0366d6; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Code blocks */
+    code { background: #f6f8fa; padding: 2px 6px; border-radius: 3px; font-family: 'SF Mono', Consolas, monospace; font-size: 0.9em; }
+    pre { background: #f6f8fa; padding: 12px; border-radius: 6px; overflow-x: auto; }
+    pre code { background: none; padding: 0; }
+
+    /* Lists */
+    ul, ol { padding-left: 1.5em; margin: 0.8em 0; }
+    li { margin: 0.3em 0; }
+
+    /* Achievement highlights */
+    .achievement { color: #cc6600; font-weight: 600; }
+
+    /* RUMINANT group links */
+    .ruminant-group-link {
+        color: #6b46c1;
+        font-weight: 500;
+        padding: 2px 6px;
+        background: rgba(107, 70, 193, 0.1);
+        border-radius: 3px;
+        text-decoration: none;
+    }
+    .ruminant-group-link:hover {
+        background: rgba(107, 70, 193, 0.2);
+        text-decoration: none;
+    }
+
+    /* Repository links */
+    .repo-inline { color: #0366d6; font-weight: 500; }
+
+    /* Sections */
+    section { margin: 2em 0; }
+
+    /* Tables */
+    table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+    th, td { padding: 8px 12px; border: 1px solid #ddd; text-align: left; }
+    th { background: #f6f8fa; font-weight: 600; }
+    tr:nth-child(even) { background: #f9f9f9; }
+&lt;/style&gt;
+&lt;h2&gt;Summary&lt;/h2&gt;
+A depexts-regression fix was opened for the next patch release, alongside a draft sandbox-escape fix and several stale PRs revived.&lt;/p&gt;
+
+&lt;h2&gt;Activity&lt;/h2&gt;
+
+&lt;li&gt;Several PRs remained open at week's end, including &lt;a href="https://github.com/kit-ty-kate"&gt;Kate&lt;/a&gt;'s fix for the 2.6 depexts regression (&lt;a href="https://github.com/ocaml/opam/issues/7158"&gt;#7158&lt;/a&gt;, targeting &lt;a href="https://github.com/ocaml/opam/issues/7153"&gt;#7153&lt;/a&gt;) and its 2.6 backport (&lt;a href="https://github.com/ocaml/opam/issues/7162"&gt;#7162&lt;/a&gt;), a draft fix for a possible &lt;a href="https://github.com/ocaml/opam/issues/7158" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;sandbox escape&lt;/strong&gt;&lt;/a&gt; when a command's first argument starts with a dash (&lt;a href="https://github.com/ocaml/opam/issues/7161"&gt;#7161&lt;/a&gt;), a work-in-progress removal of the &lt;code&gt;dose3&lt;/code&gt; dependency in favour of the builtin 0install solver (&lt;a href="https://github.com/ocaml/opam/issues/7160"&gt;#7160&lt;/a&gt;), and a depexts code deduplication in &lt;code&gt;OpamSwitchState&lt;/code&gt; (&lt;a href="https://github.com/ocaml/opam/issues/7157"&gt;#7157&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/NathanReb"&gt;Nathan Rebours&lt;/a&gt; opened an ongoing cleanup of unnecessary set operations in &lt;code&gt;OpamSwitchState.universe&lt;/code&gt; that currently cause unwanted package recompilation (&lt;a href="https://github.com/ocaml/opam/issues/7154"&gt;#7154&lt;/a&gt;), following review discussion with &lt;a href="https://github.com/kit-ty-kate"&gt;Kate&lt;/a&gt; and &lt;a href="https://github.com/rjbou"&gt;R. Boujbel&lt;/a&gt; about renaming the now-redundant &lt;code&gt;requested_all_pkgs&lt;/code&gt; argument&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/kit-ty-kate"&gt;Kate&lt;/a&gt; merged the &lt;code&gt;cudf&lt;/code&gt; 0.11~rc1 upgrade after &lt;a href="https://github.com/rjbou"&gt;R. Boujbel&lt;/a&gt; bumped the opam-repository SHA for a green CI run (&lt;a href="https://github.com/ocaml/opam/issues/7145"&gt;#7145&lt;/a&gt;), and closed a long-standing non-UTF8 output PR as unsatisfying, pointing instead to &lt;code&gt;--json&lt;/code&gt; output for scripting needs (&lt;a href="https://github.com/ocaml/opam/issues/5335"&gt;#5335&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Stale PRs received renewed attention this week, including a switch-reinstall rollback mechanism (&lt;a href="https://github.com/ocaml/opam/issues/5475"&gt;#5475&lt;/a&gt;), a reftests change to clone &lt;code&gt;opam-repository&lt;/code&gt; locally (&lt;a href="https://github.com/ocaml/opam/issues/5449"&gt;#5449&lt;/a&gt;), a homebrew package-availability check revived for the 2.7 milestone after &lt;a href="https://github.com/kit-ty-kate"&gt;Kate&lt;/a&gt;'s comment inviting &lt;a href="https://github.com/gridbugs"&gt;Stephen Sherratt&lt;/a&gt; to rebase it (&lt;a href="https://github.com/ocaml/opam/issues/5372"&gt;#5372&lt;/a&gt;), &lt;code&gt;etc_root&lt;/code&gt;/&lt;code&gt;etcexec_root&lt;/code&gt; support in &lt;code&gt;opam-installer&lt;/code&gt; (&lt;a href="https://github.com/ocaml/opam/issues/3958"&gt;#3958&lt;/a&gt;), and explicit Haiku support (&lt;a href="https://github.com/ocaml/opam/issues/7138"&gt;#7138&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/BengangY"&gt;Bengang Yuan&lt;/a&gt; reported that &lt;code&gt;opam install --deps-only&lt;/code&gt; stopped installing the target package's own depexts since 2.6.0, breaking CI in &lt;code&gt;xapi-project/xen-api&lt;/code&gt; (&lt;a href="https://github.com/ocaml/opam/issues/7153"&gt;#7153&lt;/a&gt;), which &lt;a href="https://github.com/kit-ty-kate"&gt;Kate&lt;/a&gt; bisected to commit &lt;code&gt;405a9195b&lt;/code&gt; and fixed in &lt;a href="https://github.com/ocaml/opam/issues/7158"&gt;#7158&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+</content><link href="https://thicket.dev/"/><summary>A 2.6.0 depexts regression fix was opened, package-set performance cleanups merged, and the cudf dependency upgraded to 0.11~rc1.</summary><published>2026-09-27T00:00:00+00:00</published></entry><entry><id>https://thicket.dev/repos/ocaml-opam/2026/week-38</id><title>Week 38, 2026: Master saw the OpamStd.Map.update cleanup and CI auto-cancel merged, while the 2.6.0 release itself and follow-on work landed on a separate release branch.</title><updated>2026-09-20T00:00:00+00:00</updated><content type="html">
+&lt;style&gt;
+    /* Base styles */
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #333; }
+    h1, h2, h3 { margin-top: 1.5em; margin-bottom: 0.5em; color: #1a1a1a; }
+    h1 { font-size: 1.8em; border-bottom: 2px solid #f0f0f0; padding-bottom: 0.3em; }
+    h2 { font-size: 1.4em; }
+    h3 { font-size: 1.2em; color: #444; }
+    p { margin: 0.8em 0; }
+
+    /* Links */
+    a { color: #0366d6; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Code blocks */
+    code { background: #f6f8fa; padding: 2px 6px; border-radius: 3px; font-family: 'SF Mono', Consolas, monospace; font-size: 0.9em; }
+    pre { background: #f6f8fa; padding: 12px; border-radius: 6px; overflow-x: auto; }
+    pre code { background: none; padding: 0; }
+
+    /* Lists */
+    ul, ol { padding-left: 1.5em; margin: 0.8em 0; }
+    li { margin: 0.3em 0; }
+
+    /* Achievement highlights */
+    .achievement { color: #cc6600; font-weight: 600; }
+
+    /* RUMINANT group links */
+    .ruminant-group-link {
+        color: #6b46c1;
+        font-weight: 500;
+        padding: 2px 6px;
+        background: rgba(107, 70, 193, 0.1);
+        border-radius: 3px;
+        text-decoration: none;
+    }
+    .ruminant-group-link:hover {
+        background: rgba(107, 70, 193, 0.2);
+        text-decoration: none;
+    }
+
+    /* Repository links */
+    .repo-inline { color: #0366d6; font-weight: 500; }
+
+    /* Sections */
+    section { margin: 2em 0; }
+
+    /* Tables */
+    table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+    th, td { padding: 8px 12px; border: 1px solid #ddd; text-align: left; }
+    th { background: #f6f8fa; font-weight: 600; }
+    tr:nth-child(even) { background: #f9f9f9; }
+&lt;/style&gt;
+&lt;h2&gt;Summary&lt;/h2&gt;
+Three new PRs remain open (release version bumps, Homebrew depexts, lint simplification) alongside ongoing Haiku support and API-cleanup efforts.&lt;/p&gt;
+
+&lt;h2&gt;Activity&lt;/h2&gt;
+
+&lt;li&gt;&lt;a href="https://github.com/kit-ty-kate"&gt;Kate&lt;/a&gt; opened &lt;a href="https://github.com/ocaml/opam/issues/7151" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;post-release housekeeping&lt;/strong&gt;&lt;/a&gt; with version bumps following 2.6.0 (&lt;a href="https://github.com/ocaml/opam/issues/7151"&gt;#7151&lt;/a&gt;) and support for Homebrew 6.0.0's new interactive-mode prompts in depexts (&lt;a href="https://github.com/ocaml/opam/issues/7144"&gt;#7144&lt;/a&gt;), both still open&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/rjbou"&gt;R. Boujbel&lt;/a&gt; opened a draft simplifying an internal linting function, queued on the &lt;code&gt;Map.update&lt;/code&gt; work (&lt;a href="https://github.com/ocaml/opam/issues/7142"&gt;#7142&lt;/a&gt;), found while reviewing &lt;a href="https://github.com/ocaml/opam/issues/7130"&gt;#7130&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/kit-ty-kate"&gt;Kate&lt;/a&gt; also opened an upgrade to &lt;a href="https://github.com/ocaml/opam/issues/7145" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;cudf 0.11~rc1&lt;/strong&gt;&lt;/a&gt; removing the &lt;code&gt;extlib&lt;/code&gt; dependency (&lt;a href="https://github.com/ocaml/opam/issues/7145"&gt;#7145&lt;/a&gt;) and &lt;a href="https://github.com/NathanReb"&gt;Nathan Rebours&lt;/a&gt; opened a follow-up removing redundant &lt;code&gt;st.packages ++ st.installed&lt;/code&gt; unions across the codebase (&lt;a href="https://github.com/ocaml/opam/issues/7148"&gt;#7148&lt;/a&gt;, fixes &lt;a href="https://github.com/ocaml/opam/issues/7141"&gt;#7141&lt;/a&gt;); both merged shortly after the week closed&lt;/li&gt;
+&lt;li&gt;The &lt;a href="https://github.com/ocaml/opam/issues/7146" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;opam 2.6.0&lt;/strong&gt;&lt;/a&gt; release itself was finalised via &lt;a href="https://github.com/ocaml/opam/issues/7146"&gt;#7146&lt;/a&gt;, merged by &lt;a href="https://github.com/kit-ty-kate"&gt;Kate&lt;/a&gt; on the &lt;code&gt;2.6&lt;/code&gt; release branch with review from &lt;a href="https://github.com/rjbou"&gt;R. Boujbel&lt;/a&gt;, followed immediately by the install-script and documentation update (&lt;a href="https://github.com/ocaml/opam/issues/7150"&gt;#7150&lt;/a&gt;) and the CI auto-cancel change (&lt;a href="https://github.com/ocaml/opam/issues/7147"&gt;#7147&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Longer-running work continued to move: &lt;a href="https://github.com/ocaml/opam/issues/7138" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;explicit Haiku OS support&lt;/strong&gt;&lt;/a&gt; (&lt;a href="https://github.com/ocaml/opam/issues/7138"&gt;#7138&lt;/a&gt;) saw &lt;a href="https://github.com/kit-ty-kate"&gt;Kate&lt;/a&gt; note a fix landing upstream in &lt;code&gt;hrev60127&lt;/code&gt;; the large &lt;strong class="achievement"&gt;exported-API removal&lt;/strong&gt; cleanup driven by dead-code analysis, covering 366 elements across 83 files, remained open (&lt;a href="https://github.com/ocaml/opam/issues/6954"&gt;#6954&lt;/a&gt;) by &lt;a href="https://github.com/fantazio"&gt;Corentin De Souza&lt;/a&gt;; and the long-standing &lt;strong class="achievement"&gt;opam.exe artifact upload&lt;/strong&gt; PR from 2023 was updated again (&lt;a href="https://github.com/ocaml/opam/issues/5762"&gt;#5762&lt;/a&gt;) by &lt;a href="https://github.com/jonahbeckford"&gt;@jonahbeckford&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Dev-meeting triage moved several proposals forward without merging: switching the default build lockfile to OCaml 5 (&lt;a href="https://github.com/ocaml/opam/issues/7136"&gt;#7136&lt;/a&gt;), a &lt;code&gt;make compiler&lt;/code&gt;-based release script simplification (&lt;a href="https://github.com/ocaml/opam/issues/7121"&gt;#7121&lt;/a&gt;), and a benchmark-inconclusive &lt;code&gt;OpamFile.OPAM.equal&lt;/code&gt; speed-up (&lt;a href="https://github.com/ocaml/opam/issues/7124"&gt;#7124&lt;/a&gt;), all from &lt;a href="https://github.com/kit-ty-kate"&gt;Kate&lt;/a&gt; with review input from &lt;a href="https://github.com/rjbou"&gt;R. Boujbel&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+</content><link href="https://thicket.dev/"/><summary>Master saw the OpamStd.Map.update cleanup and CI auto-cancel merged, while the 2.6.0 release itself and follow-on work landed on a separate release branch.</summary><published>2026-09-20T00:00:00+00:00</published></entry><entry><id>https://thicket.dev/repos/ocaml-opam/2026/week-37</id><title>Week 37, 2026: opam shipped the 2.6.0~rc1 release candidate and opened 2.7.0 development, fixing an install-time performance regression along the way.</title><updated>2026-09-13T00:00:00+00:00</updated><content type="html">
 &lt;style&gt;
     /* Base styles */
     body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #333; }

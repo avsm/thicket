@@ -1,5 +1,213 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><id>https://thicket.dev/feeds/repos/ocaml-dune.xml</id><title>ocaml/dune (Weekly)</title><updated>2026-09-13T00:00:00+00:00</updated><author><name>Anil Madhavapeddy</name><email>anil@recoil.org</email></author><link href="https://thicket.dev/feeds/repos/ocaml-dune.xml" rel="self"/><link href="https://thicket.dev/" rel="alternate"/><generator uri="https://lkiesow.github.io/python-feedgen" version="1.0.0">python-feedgen</generator><subtitle>Weekly activity reports for ocaml/dune</subtitle><entry><id>https://thicket.dev/repos/ocaml-dune/2026/week-37</id><title>Week 37, 2026: Dune shipped breaking read-only file/cache and RPC API changes while driving the action-plugin dynamic-run RPC migration forward.</title><updated>2026-09-13T00:00:00+00:00</updated><content type="html">
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><id>https://thicket.dev/feeds/repos/ocaml-dune.xml</id><title>ocaml/dune (Weekly)</title><updated>2026-10-04T00:00:00+00:00</updated><author><name>Anil Madhavapeddy</name><email>anil@recoil.org</email></author><link href="https://thicket.dev/feeds/repos/ocaml-dune.xml" rel="self"/><link href="https://thicket.dev/" rel="alternate"/><generator uri="https://lkiesow.github.io/python-feedgen" version="1.0.0">python-feedgen</generator><subtitle>Weekly activity reports for ocaml/dune</subtitle><entry><id>https://thicket.dev/repos/ocaml-dune/2026/week-40</id><title>Week 40, 2026: Dune 3.25 prep continued with `(package ...)` dependency-tracking fixes, a Melange melc-optional mode, and several Windows/menhir/patch bug fixes.</title><updated>2026-10-04T00:00:00+00:00</updated><content type="html">
+&lt;style&gt;
+    /* Base styles */
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #333; }
+    h1, h2, h3 { margin-top: 1.5em; margin-bottom: 0.5em; color: #1a1a1a; }
+    h1 { font-size: 1.8em; border-bottom: 2px solid #f0f0f0; padding-bottom: 0.3em; }
+    h2 { font-size: 1.4em; }
+    h3 { font-size: 1.2em; color: #444; }
+    p { margin: 0.8em 0; }
+
+    /* Links */
+    a { color: #0366d6; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Code blocks */
+    code { background: #f6f8fa; padding: 2px 6px; border-radius: 3px; font-family: 'SF Mono', Consolas, monospace; font-size: 0.9em; }
+    pre { background: #f6f8fa; padding: 12px; border-radius: 6px; overflow-x: auto; }
+    pre code { background: none; padding: 0; }
+
+    /* Lists */
+    ul, ol { padding-left: 1.5em; margin: 0.8em 0; }
+    li { margin: 0.3em 0; }
+
+    /* Achievement highlights */
+    .achievement { color: #cc6600; font-weight: 600; }
+
+    /* RUMINANT group links */
+    .ruminant-group-link {
+        color: #6b46c1;
+        font-weight: 500;
+        padding: 2px 6px;
+        background: rgba(107, 70, 193, 0.1);
+        border-radius: 3px;
+        text-decoration: none;
+    }
+    .ruminant-group-link:hover {
+        background: rgba(107, 70, 193, 0.2);
+        text-decoration: none;
+    }
+
+    /* Repository links */
+    .repo-inline { color: #0366d6; font-weight: 500; }
+
+    /* Sections */
+    section { margin: 2em 0; }
+
+    /* Tables */
+    table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+    th, td { padding: 8px 12px; border: 1px solid #ddd; text-align: left; }
+    th { background: #f6f8fa; font-weight: 600; }
+    tr:nth-child(even) { background: #f9f9f9; }
+&lt;/style&gt;
+&lt;h2&gt;Summary&lt;/h2&gt;
+Package-dependency tracking, Windows install-symlink fixes, and menhir/patch bug fixes dominated a week also focused on 3.25.0 release prep.&lt;/p&gt;
+
+&lt;h2&gt;Activity&lt;/h2&gt;
+
+&lt;li&gt;Newly opened and still-unmerged work includes a Merlin file-configuration-metadata refactor by &lt;a href="https://github.com/anmonteiro"&gt;Antonio Nuno Monteiro&lt;/a&gt; (&lt;a href="https://github.com/ocaml/dune/issues/16522"&gt;#16522&lt;/a&gt;), a fix allowing per-opam-package LICENSE file overrides in multi-package repositories by &lt;a href="https://github.com/pamod-madubashana"&gt;P A M O D&lt;/a&gt; (&lt;a href="https://github.com/ocaml/dune/issues/16524"&gt;#16524&lt;/a&gt;), the &lt;code&gt;3.25.0&lt;/code&gt; release branch opened by &lt;a href="https://github.com/shonfeder"&gt;Shon Feder&lt;/a&gt; tracking &lt;a href="https://github.com/ocaml/dune/issues/15593"&gt;#15593&lt;/a&gt; (&lt;a href="https://github.com/ocaml/dune/issues/16520"&gt;#16520&lt;/a&gt;), a fix for &lt;code&gt;compile_commands.json&lt;/code&gt; discovery cycles reported against copied files by &lt;a href="https://github.com/Alizter"&gt;Ali Caglayan&lt;/a&gt; (&lt;a href="https://github.com/ocaml/dune/issues/16518"&gt;#16518&lt;/a&gt;, addressing &lt;a href="https://github.com/ocaml/dune/issues/16516"&gt;#16516&lt;/a&gt;), and further Melange single-context build documentation by &lt;a href="https://github.com/anmonteiro"&gt;Antonio Nuno Monteiro&lt;/a&gt; (&lt;a href="https://github.com/ocaml/dune/issues/16501"&gt;#16501&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;The &lt;code&gt;(package ...)&lt;/code&gt; dependency-tracking saga was largely closed out this week: &lt;a href="https://github.com/Alizter"&gt;Ali Caglayan&lt;/a&gt; landed package-closure tracking for library-induced dependencies and installed-file tracking for lock-built packages (&lt;a href="https://github.com/ocaml/dune/issues/16362"&gt;#16362&lt;/a&gt;, &lt;a href="https://github.com/ocaml/dune/issues/16507"&gt;#16507&lt;/a&gt;), and &lt;a href="https://github.com/anmonteiro"&gt;Antonio Nuno Monteiro&lt;/a&gt; followed up narrowing the installed-package version gate after a regression test exposed an old-language-version issue (&lt;a href="https://github.com/ocaml/dune/issues/16526"&gt;#16526&lt;/a&gt;, &lt;a href="https://github.com/ocaml/dune/issues/16529"&gt;#16529&lt;/a&gt;), with an earlier attempt to just remove the version guard closed in favor of the narrower fix (&lt;a href="https://github.com/ocaml/dune/issues/16528"&gt;#16528&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Windows install-symlink handling for directory targets was fixed and covered with a reproduction test by &lt;a href="https://github.com/ocaml/dune/issues/16434"&gt;Kento Okura&lt;/a&gt; (&lt;a href="https://github.com/ocaml/dune/issues/16492"&gt;#16492&lt;/a&gt;, &lt;a href="https://github.com/ocaml/dune/issues/16434"&gt;#16434&lt;/a&gt;); a related cram-test Windows path-translation fix from the same author was closed without merging (&lt;a href="https://github.com/ocaml/dune/issues/16433"&gt;#16433&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Menhir type-inference fixes for anonymous functors and private helper naming were merged by &lt;a href="https://github.com/anmonteiro"&gt;Antonio Nuno Monteiro&lt;/a&gt; (&lt;a href="https://github.com/ocaml/dune/issues/16489"&gt;#16489&lt;/a&gt;, &lt;a href="https://github.com/ocaml/dune/issues/16497"&gt;#16497&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Package-source fetch reliability improved with curl error-message passthrough and cram-test coverage by &lt;a href="https://github.com/punchagan"&gt;Puneeth Chaganti&lt;/a&gt; (&lt;a href="https://github.com/ocaml/dune/issues/16514"&gt;#16514&lt;/a&gt;, &lt;a href="https://github.com/ocaml/dune/issues/16515"&gt;#16515&lt;/a&gt;), plus a cram test filename fix (&lt;a href="https://github.com/ocaml/dune/issues/16511"&gt;#16511&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;The empty-patch-as-no-op fix shipped with a dedicated regression test by &lt;a href="https://github.com/shunueda"&gt;Shun Ueda&lt;/a&gt; (&lt;a href="https://github.com/ocaml/dune/issues/16525"&gt;#16525&lt;/a&gt;, &lt;a href="https://github.com/ocaml/dune/issues/16519"&gt;#16519&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/anmonteiro"&gt;Antonio Nuno Monteiro&lt;/a&gt; opened a series of incremental internal refactors covering JSOO flag-builder construction, ppx resolution/lint-command setup, Merlin compilation-mode reuse, expander private-library-info reuse, and env context-profile reuse, each paired with its own test PR (&lt;a href="https://github.com/ocaml/dune/issues/16500"&gt;#16500&lt;/a&gt;, &lt;a href="https://github.com/ocaml/dune/issues/16503"&gt;#16503&lt;/a&gt;, &lt;a href="https://github.com/ocaml/dune/issues/16504"&gt;#16504&lt;/a&gt;, &lt;a href="https://github.com/ocaml/dune/issues/16505"&gt;#16505&lt;/a&gt;, &lt;a href="https://github.com/ocaml/dune/issues/16508"&gt;#16508&lt;/a&gt;, &lt;a href="https://github.com/ocaml/dune/issues/16509"&gt;#16509&lt;/a&gt;, &lt;a href="https://github.com/ocaml/dune/issues/16510"&gt;#16510&lt;/a&gt;, &lt;a href="https://github.com/ocaml/dune/issues/16512"&gt;#16512&lt;/a&gt;, &lt;a href="https://github.com/ocaml/dune/issues/16513"&gt;#16513&lt;/a&gt;); a related singleton rule-collection insertion perf PR was closed without merging (&lt;a href="https://github.com/ocaml/dune/issues/16498"&gt;#16498&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/rgrinberg"&gt;Rudi Grinberg&lt;/a&gt; refactored alias-expansion ordering to hide internal details (&lt;a href="https://github.com/ocaml/dune/issues/16527"&gt;#16527&lt;/a&gt;) and added test coverage for stale action-plugin outputs surviving watch rebuilds (&lt;a href="https://github.com/ocaml/dune/issues/16444"&gt;#16444&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/Alizter"&gt;Ali Caglayan&lt;/a&gt; added test coverage for sticky diagnostics exposed over RPC during &lt;code&gt;dune watch&lt;/code&gt; (&lt;a href="https://github.com/ocaml/dune/issues/16490"&gt;#16490&lt;/a&gt;) and bumped the RPC protocol version (&lt;a href="https://github.com/ocaml/dune/issues/16523"&gt;#16523&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Build infrastructure housekeeping included a nix flake update by &lt;a href="https://github.com/anmonteiro"&gt;Antonio Nuno Monteiro&lt;/a&gt; (&lt;a href="https://github.com/ocaml/dune/issues/16530"&gt;#16530&lt;/a&gt;); a &lt;code&gt;@pkg-source&lt;/code&gt; alias proposal tracked against &lt;a href="https://github.com/ocaml/dune/issues/15628"&gt;#15628&lt;/a&gt; was closed without merging (&lt;a href="https://github.com/ocaml/dune/issues/15629"&gt;#15629&lt;/a&gt;), as was a proposed &lt;code&gt;tool&lt;/code&gt; stanza by &lt;a href="https://github.com/Sudha247"&gt;Sudha Parimala&lt;/a&gt; (&lt;a href="https://github.com/ocaml/dune/issues/16411"&gt;#16411&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Longer-running proposals remain open, including a job-slots rule for coordinating build concurrency across polyglot monorepos by &lt;a href="https://github.com/orbitz"&gt;@orbitz&lt;/a&gt; (&lt;a href="https://github.com/ocaml/dune/issues/16475"&gt;#16475&lt;/a&gt;), an &lt;code&gt;(instrumentation (libraries ...))&lt;/code&gt; field by &lt;a href="https://github.com/nojb"&gt;Nicolás Ojeda Bär&lt;/a&gt; (&lt;a href="https://github.com/ocaml/dune/issues/15622"&gt;#15622&lt;/a&gt;), preliminary Rocq packaging support by &lt;a href="https://github.com/rlepigre-skylabs-ai"&gt;Rodolphe Lepigre&lt;/a&gt; (&lt;a href="https://github.com/ocaml/dune/issues/15400"&gt;#15400&lt;/a&gt;), and ignoring broken &lt;code&gt;.vo&lt;/code&gt; symlinks when traversing installed Rocq theories by &lt;a href="https://github.com/Janno"&gt;Jan-Oliver Kaiser&lt;/a&gt; (&lt;a href="https://github.com/ocaml/dune/issues/16326"&gt;#16326&lt;/a&gt;)&lt;/li&gt;
+&lt;/ul&gt;
+</content><link href="https://thicket.dev/"/><summary>Dune 3.25 prep continued with `(package ...)` dependency-tracking fixes, a Melange melc-optional mode, and several Windows/menhir/patch bug fixes.</summary><published>2026-10-04T00:00:00+00:00</published></entry><entry><id>https://thicket.dev/repos/ocaml-dune/2026/week-39</id><title>Week 39, 2026: Menhir module-interface and macOS stdlib fixes, a Windows fd-hashing crash fix, and an engine/stdune performance push headlined the week.</title><updated>2026-09-27T00:00:00+00:00</updated><content type="html">
+&lt;style&gt;
+    /* Base styles */
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #333; }
+    h1, h2, h3 { margin-top: 1.5em; margin-bottom: 0.5em; color: #1a1a1a; }
+    h1 { font-size: 1.8em; border-bottom: 2px solid #f0f0f0; padding-bottom: 0.3em; }
+    h2 { font-size: 1.4em; }
+    h3 { font-size: 1.2em; color: #444; }
+    p { margin: 0.8em 0; }
+
+    /* Links */
+    a { color: #0366d6; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Code blocks */
+    code { background: #f6f8fa; padding: 2px 6px; border-radius: 3px; font-family: 'SF Mono', Consolas, monospace; font-size: 0.9em; }
+    pre { background: #f6f8fa; padding: 12px; border-radius: 6px; overflow-x: auto; }
+    pre code { background: none; padding: 0; }
+
+    /* Lists */
+    ul, ol { padding-left: 1.5em; margin: 0.8em 0; }
+    li { margin: 0.3em 0; }
+
+    /* Achievement highlights */
+    .achievement { color: #cc6600; font-weight: 600; }
+
+    /* RUMINANT group links */
+    .ruminant-group-link {
+        color: #6b46c1;
+        font-weight: 500;
+        padding: 2px 6px;
+        background: rgba(107, 70, 193, 0.1);
+        border-radius: 3px;
+        text-decoration: none;
+    }
+    .ruminant-group-link:hover {
+        background: rgba(107, 70, 193, 0.2);
+        text-decoration: none;
+    }
+
+    /* Repository links */
+    .repo-inline { color: #0366d6; font-weight: 500; }
+
+    /* Sections */
+    section { margin: 2em 0; }
+
+    /* Tables */
+    table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+    th, td { padding: 8px 12px; border: 1px solid #ddd; text-align: left; }
+    th { background: #f6f8fa; font-weight: 600; }
+    tr:nth-child(even) { background: #f9f9f9; }
+&lt;/style&gt;
+&lt;h2&gt;Summary&lt;/h2&gt;
+A job_slots rule proposal and Merlin PPX-cache PR opened, while Menhir, Windows, and package-management fixes merged and sandbox work advanced.&lt;/p&gt;
+
+&lt;h2&gt;Activity&lt;/h2&gt;
+
+&lt;li&gt;A new &lt;code&gt;(job_slots ...)&lt;/code&gt; rule proposal, which lets a rule compute how many build slots to use and exposes that count via an environment variable for driving polyglot builds (e.g. Cargo) under dune, was opened by first-time contributor &lt;a href="https://github.com/orbitz"&gt;@orbitz&lt;/a&gt;; the PR is tagged &lt;code&gt;needs-version-bump&lt;/code&gt; and is expected to land after further review, likely in a 3.26 release (&lt;a href="https://github.com/ocaml/dune/pull/16475"&gt;#16475&lt;/a&gt;).&lt;/li&gt;
+&lt;li&gt;A draft PR to make &lt;code&gt;-Werror=unguarded-availability-new&lt;/code&gt; part of the standard C/C++ flags on macOS, so builds fail instead of crashing at runtime when an unavailable API is used, was opened by &lt;a href="https://github.com/Alizter"&gt;Ali Caglayan&lt;/a&gt; (&lt;a href="https://github.com/ocaml/dune/pull/16456"&gt;#16456&lt;/a&gt;, addresses &lt;a href="https://github.com/ocaml/dune/issues/16413"&gt;#16413&lt;/a&gt;).&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/panglesd"&gt;Paul-Elliot Anglès d'Auriac&lt;/a&gt; opened a PR enabling Merlin's PPX cache, coordinating with the &lt;code&gt;ocaml/merlin&lt;/code&gt; maintainers on dependency handling and a required upstream backport (&lt;a href="https://github.com/ocaml/dune/pull/16460"&gt;#16460&lt;/a&gt;).&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/punchagan"&gt;Puneeth Chaganti&lt;/a&gt;'s PR narrowing &lt;code&gt;%{bin:...}&lt;/code&gt; binary lookups to a package's declared dependencies, which avoids building the entire lock directory to resolve a single binary, remains open and was updated this week (&lt;a href="https://github.com/ocaml/dune/pull/15381"&gt;#15381&lt;/a&gt;).&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/Alizter"&gt;Ali Caglayan&lt;/a&gt; opened a fix to deduplicate diagnostics for eager watch builds handling forwarded RPC requests (&lt;a href="https://github.com/ocaml/dune/pull/16491"&gt;#16491&lt;/a&gt;, fixes &lt;a href="https://github.com/ocaml/dune/issues/15609"&gt;#15609&lt;/a&gt;) and a test reproducing sandbox path reuse and failed-setup leaks (&lt;a href="https://github.com/ocaml/dune/pull/16485"&gt;#16485&lt;/a&gt;).&lt;/li&gt;
+&lt;li&gt;A long-running thread of Menhir inference fixes and regression tests converged this week, with &lt;a href="https://github.com/anmonteiro"&gt;Antonio Nuno Monteiro&lt;/a&gt; merging the qualified-group-interface fix and its OCaml 4.02-4.07 extension on top of extensive test-first groundwork (&lt;a href="https://github.com/ocaml/dune/pull/16447"&gt;#16447&lt;/a&gt;, &lt;a href="https://github.com/ocaml/dune/pull/16449"&gt;#16449&lt;/a&gt;, &lt;a href="https://github.com/ocaml/dune/pull/16450"&gt;#16450&lt;/a&gt;, &lt;a href="https://github.com/ocaml/dune/pull/16451"&gt;#16451&lt;/a&gt;, &lt;a href="https://github.com/ocaml/dune/pull/16452"&gt;#16452&lt;/a&gt;, &lt;a href="https://github.com/ocaml/dune/pull/16453"&gt;#16453&lt;/a&gt;, &lt;a href="https://github.com/ocaml/dune/pull/16454"&gt;#16454&lt;/a&gt;, &lt;a href="https://github.com/ocaml/dune/pull/16464"&gt;#16464&lt;/a&gt;, &lt;a href="https://github.com/ocaml/dune/pull/16474"&gt;#16474&lt;/a&gt;, &lt;a href="https://github.com/ocaml/dune/pull/16480"&gt;#16480&lt;/a&gt;, &lt;a href="https://github.com/ocaml/dune/pull/16481"&gt;#16481&lt;/a&gt;, &lt;a href="https://github.com/ocaml/dune/pull/16487"&gt;#16487&lt;/a&gt;, &lt;a href="https://github.com/ocaml/dune/pull/16489"&gt;#16489&lt;/a&gt;, &lt;a href="https://github.com/ocaml/dune/pull/16497"&gt;#16497&lt;/a&gt;).&lt;/li&gt;
+&lt;li&gt;Windows reliability work continued with &lt;a href="https://github.com/kentookura"&gt;Kento Okura&lt;/a&gt; fixing and testing directory-target symlink copying (&lt;a href="https://github.com/ocaml/dune/pull/16434"&gt;#16434&lt;/a&gt;, &lt;a href="https://github.com/ocaml/dune/pull/16492"&gt;#16492&lt;/a&gt;) and proposing a fix for mangled cram-test script paths passed to &lt;code&gt;sh&lt;/code&gt; (&lt;a href="https://github.com/ocaml/dune/pull/16433"&gt;#16433&lt;/a&gt;), plus &lt;a href="https://github.com/Alizter"&gt;Ali Caglayan&lt;/a&gt;'s Windows file-descriptor hashing fix (&lt;a href="https://github.com/ocaml/dune/pull/16476"&gt;#16476&lt;/a&gt;, &lt;a href="https://github.com/ocaml/dune/pull/16461"&gt;#16461&lt;/a&gt;).&lt;/li&gt;
+&lt;li&gt;Package-management fixes merged this week include the macOS Menhir/relocatable-compiler stdlib fix by &lt;a href="https://github.com/shonfeder"&gt;Shon Feder&lt;/a&gt; and &lt;a href="https://github.com/Alizter"&gt;Ali Caglayan&lt;/a&gt; (&lt;a href="https://github.com/ocaml/dune/pull/16374"&gt;#16374&lt;/a&gt;) and the library-induced package closure fix by &lt;a href="https://github.com/Alizter"&gt;Ali Caglayan&lt;/a&gt; (&lt;a href="https://github.com/ocaml/dune/pull/16362"&gt;#16362&lt;/a&gt;), alongside an &lt;code&gt;opam_solver&lt;/code&gt; refactor removing redundant &lt;code&gt;filter_deps_with_env&lt;/code&gt; indirection by &lt;a href="https://github.com/shonfeder"&gt;Shon Feder&lt;/a&gt; (&lt;a href="https://github.com/ocaml/dune/pull/16479"&gt;#16479&lt;/a&gt;).&lt;/li&gt;
+&lt;li&gt;Sandboxing reliability groundwork landed via a regression test showing sandboxes leak on signal shutdown (&lt;a href="https://github.com/ocaml/dune/pull/16415"&gt;#16415&lt;/a&gt;), feeding two new issues opened by &lt;a href="https://github.com/Alizter"&gt;Ali Caglayan&lt;/a&gt; on registering sandbox cleanups with the scheduler (&lt;a href="https://github.com/ocaml/dune/issues/16477"&gt;#16477&lt;/a&gt;) and always creating unique sandbox directories (&lt;a href="https://github.com/ocaml/dune/issues/16478"&gt;#16478&lt;/a&gt;).&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/shonfeder"&gt;Shon Feder&lt;/a&gt; merged a documentation pass specifying and documenting the internal &lt;code&gt;bin/dune_init.ml&lt;/code&gt; APIs, discovery work supporting the longer-term project-scaffolding effort (&lt;a href="https://github.com/ocaml/dune/pull/16462"&gt;#16462&lt;/a&gt;, relates to &lt;a href="https://github.com/ocaml/dune/issues/12100"&gt;#12100&lt;/a&gt;).&lt;/li&gt;
+&lt;li&gt;A proposed &lt;code&gt;tool&lt;/code&gt; stanza for persistent dune-tool configuration, opened by &lt;a href="https://github.com/Sudha247"&gt;Sudha Parimala&lt;/a&gt;, was closed without merging after discussion about adding configuration ahead of an implementation (&lt;a href="https://github.com/ocaml/dune/pull/16411"&gt;#16411&lt;/a&gt;, relates to &lt;a href="https://github.com/ocaml/dune/issues/16185"&gt;#16185&lt;/a&gt;).&lt;/li&gt;
+&lt;li&gt;Routine CI and test maintenance included bumping Windows OCaml pins to 5.5.1 (&lt;a href="https://github.com/ocaml/dune/pull/16448"&gt;#16448&lt;/a&gt;), removing an unnecessary costly test build (&lt;a href="https://github.com/ocaml/dune/pull/16457"&gt;#16457&lt;/a&gt;), and cleaning up dead code in the foreign-language module (&lt;a href="https://github.com/ocaml/dune/pull/16458"&gt;#16458&lt;/a&gt;), by &lt;a href="https://github.com/Alizter"&gt;Ali Caglayan&lt;/a&gt; and &lt;a href="https://github.com/anmonteiro"&gt;Antonio Nuno Monteiro&lt;/a&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+</content><link href="https://thicket.dev/"/><summary>Menhir module-interface and macOS stdlib fixes, a Windows fd-hashing crash fix, and an engine/stdune performance push headlined the week.</summary><published>2026-09-27T00:00:00+00:00</published></entry><entry><id>https://thicket.dev/repos/ocaml-dune/2026/week-38</id><title>Week 38, 2026: Menhir dependency-tracking bug fixed, qualified `include_subdirs` directory renaming merged, and action-plugin error handling hardened.</title><updated>2026-09-20T00:00:00+00:00</updated><content type="html">
+&lt;style&gt;
+    /* Base styles */
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #333; }
+    h1, h2, h3 { margin-top: 1.5em; margin-bottom: 0.5em; color: #1a1a1a; }
+    h1 { font-size: 1.8em; border-bottom: 2px solid #f0f0f0; padding-bottom: 0.3em; }
+    h2 { font-size: 1.4em; }
+    h3 { font-size: 1.2em; color: #444; }
+    p { margin: 0.8em 0; }
+
+    /* Links */
+    a { color: #0366d6; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Code blocks */
+    code { background: #f6f8fa; padding: 2px 6px; border-radius: 3px; font-family: 'SF Mono', Consolas, monospace; font-size: 0.9em; }
+    pre { background: #f6f8fa; padding: 12px; border-radius: 6px; overflow-x: auto; }
+    pre code { background: none; padding: 0; }
+
+    /* Lists */
+    ul, ol { padding-left: 1.5em; margin: 0.8em 0; }
+    li { margin: 0.3em 0; }
+
+    /* Achievement highlights */
+    .achievement { color: #cc6600; font-weight: 600; }
+
+    /* RUMINANT group links */
+    .ruminant-group-link {
+        color: #6b46c1;
+        font-weight: 500;
+        padding: 2px 6px;
+        background: rgba(107, 70, 193, 0.1);
+        border-radius: 3px;
+        text-decoration: none;
+    }
+    .ruminant-group-link:hover {
+        background: rgba(107, 70, 193, 0.2);
+        text-decoration: none;
+    }
+
+    /* Repository links */
+    .repo-inline { color: #0366d6; font-weight: 500; }
+
+    /* Sections */
+    section { margin: 2em 0; }
+
+    /* Tables */
+    table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+    th, td { padding: 8px 12px; border: 1px solid #ddd; text-align: left; }
+    th { background: #f6f8fa; font-weight: 600; }
+    tr:nth-child(even) { background: #f9f9f9; }
+&lt;/style&gt;
+&lt;h2&gt;Summary&lt;/h2&gt;
+Newly opened work spans a dune tools stanza proposal and Windows fixes; merged work covers menhir, action-plugin, and cache follow-ups.&lt;/p&gt;
+
+&lt;h2&gt;Activity&lt;/h2&gt;
+
+&lt;li&gt;Newly opened, unmerged &lt;a href="https://github.com/ocaml/dune/issues/16411" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;dune tools&lt;/strong&gt;&lt;/a&gt; design work includes a proposed &lt;code&gt;tool_group&lt;/code&gt; stanza for persistent tool configuration by &lt;a href="https://github.com/Sudha247"&gt;Sudha Parimala&lt;/a&gt; (&lt;a href="https://github.com/ocaml/dune/issues/16411"&gt;#16411&lt;/a&gt;), reviewed by &lt;a href="https://github.com/shonfeder"&gt;Shon Feder&lt;/a&gt;, and a companion issue on designing the &lt;strong class="achievement"&gt;CLI interface for discretionary tools&lt;/strong&gt; (&lt;a href="https://github.com/ocaml/dune/issues/16430"&gt;#16430&lt;/a&gt;), both feeding into the broader dev-tools redesign tracked in &lt;a href="https://github.com/ocaml/dune/issues/12914"&gt;#12914&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;Newly opened &lt;a href="https://github.com/ocaml/dune/issues/16433" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;Windows fixes&lt;/strong&gt;&lt;/a&gt; from &lt;a href="https://github.com/kentookura"&gt;Kento Okura&lt;/a&gt; address cram-test script path translation for &lt;code&gt;sh&lt;/code&gt; (&lt;a href="https://github.com/ocaml/dune/issues/16433"&gt;#16433&lt;/a&gt;) and shallow-copy install symlinks for directory targets (&lt;a href="https://github.com/ocaml/dune/issues/16434"&gt;#16434&lt;/a&gt;).&lt;/li&gt;
+&lt;li&gt;Newly opened &lt;a href="https://github.com/ocaml/dune/issues/16423" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;action-plugin&lt;/strong&gt;&lt;/a&gt; work from &lt;a href="https://github.com/rgrinberg"&gt;Rudi Grinberg&lt;/a&gt; proposes accepting absolute input paths (&lt;a href="https://github.com/ocaml/dune/issues/16423"&gt;#16423&lt;/a&gt;) and adds regression coverage for stale outputs during watch rebuilds (&lt;a href="https://github.com/ocaml/dune/issues/16444"&gt;#16444&lt;/a&gt;) and detached dependency requests that outlive the plugin process (&lt;a href="https://github.com/ocaml/dune/issues/16443"&gt;#16443&lt;/a&gt;).&lt;/li&gt;
+&lt;li&gt;A draft fix from &lt;a href="https://github.com/anmonteiro"&gt;Antonio Nuno Monteiro&lt;/a&gt; addresses &lt;a href="https://github.com/ocaml/dune/issues/16427" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;self-shadowing Menhir group interfaces&lt;/strong&gt;&lt;/a&gt; (&lt;a href="https://github.com/ocaml/dune/issues/16427"&gt;#16427&lt;/a&gt;), and &lt;a href="https://github.com/Alizter"&gt;Ali Caglayan&lt;/a&gt; opened a reproduction of &lt;strong class="achievement"&gt;sandboxes leaking on interrupt&lt;/strong&gt; (&lt;a href="https://github.com/ocaml/dune/issues/16415"&gt;#16415&lt;/a&gt;, tracked by &lt;a href="https://github.com/ocaml/dune/issues/16416"&gt;#16416&lt;/a&gt;), with &lt;a href="https://github.com/rgrinberg"&gt;Rudi Grinberg&lt;/a&gt; suggesting the scheduler should own sandbox cleanup.&lt;/li&gt;
+&lt;li&gt;The qualified &lt;code&gt;include_subdirs&lt;/code&gt; renaming feature merged this week after an extensive regression-test series covering child-directory mapping limits, dynamic mappings, and bootstrap support, all by &lt;a href="https://github.com/anmonteiro"&gt;Antonio Nuno Monteiro&lt;/a&gt; (&lt;a href="https://github.com/ocaml/dune/issues/13691"&gt;#13691&lt;/a&gt;, &lt;a href="https://github.com/ocaml/dune/issues/16410"&gt;#16410&lt;/a&gt;, &lt;a href="https://github.com/ocaml/dune/issues/16414"&gt;#16414&lt;/a&gt;, &lt;a href="https://github.com/ocaml/dune/issues/16418"&gt;#16418&lt;/a&gt;, &lt;a href="https://github.com/ocaml/dune/issues/16419"&gt;#16419&lt;/a&gt;, &lt;a href="https://github.com/ocaml/dune/issues/16420"&gt;#16420&lt;/a&gt;, &lt;a href="https://github.com/ocaml/dune/issues/16421"&gt;#16421&lt;/a&gt;, &lt;a href="https://github.com/ocaml/dune/issues/16424"&gt;#16424&lt;/a&gt;, &lt;a href="https://github.com/ocaml/dune/issues/16428"&gt;#16428&lt;/a&gt;).&lt;/li&gt;
+&lt;li&gt;The Menhir type-inference dependency-tracking fix landed behind a large test-first series reproducing shadowed aliases, library parameters, transitive dependencies, and group-interface diagnostics, all by &lt;a href="https://github.com/anmonteiro"&gt;Antonio Nuno Monteiro&lt;/a&gt; (&lt;a href="https://github.com/ocaml/dune/issues/16426"&gt;#16426&lt;/a&gt;, &lt;a href="https://github.com/ocaml/dune/issues/16431"&gt;#16431&lt;/a&gt;, &lt;a href="https://github.com/ocaml/dune/issues/16432"&gt;#16432&lt;/a&gt;, &lt;a href="https://github.com/ocaml/dune/issues/16436"&gt;#16436&lt;/a&gt;, &lt;a href="https://github.com/ocaml/dune/issues/16437"&gt;#16437&lt;/a&gt;, &lt;a href="https://github.com/ocaml/dune/issues/16440"&gt;#16440&lt;/a&gt;, &lt;a href="https://github.com/ocaml/dune/issues/16445"&gt;#16445&lt;/a&gt;, &lt;a href="https://github.com/ocaml/dune/issues/16446"&gt;#16446&lt;/a&gt;, &lt;a href="https://github.com/ocaml/dune/issues/16447"&gt;#16447&lt;/a&gt;, &lt;a href="https://github.com/ocaml/dune/issues/16449"&gt;#16449&lt;/a&gt;, &lt;a href="https://github.com/ocaml/dune/issues/16450"&gt;#16450&lt;/a&gt;, &lt;a href="https://github.com/ocaml/dune/issues/16451"&gt;#16451&lt;/a&gt;).&lt;/li&gt;
+&lt;li&gt;Action-plugin reliability fixes merged with regression coverage from &lt;a href="https://github.com/rgrinberg"&gt;Rudi Grinberg&lt;/a&gt;: synchronous-error handling (&lt;a href="https://github.com/ocaml/dune/issues/16441"&gt;#16441&lt;/a&gt;, &lt;a href="https://github.com/ocaml/dune/issues/16442"&gt;#16442&lt;/a&gt;) and retaining dependency failures (&lt;a href="https://github.com/ocaml/dune/issues/16438"&gt;#16438&lt;/a&gt;, &lt;a href="https://github.com/ocaml/dune/issues/16439"&gt;#16439&lt;/a&gt;), building on earlier cached-fallback regression work (&lt;a href="https://github.com/ocaml/dune/issues/16407"&gt;#16407&lt;/a&gt;).&lt;/li&gt;
+&lt;li&gt;Cache-metadata error classification was fixed and covered by tests (&lt;a href="https://github.com/ocaml/dune/issues/16408"&gt;#16408&lt;/a&gt;, &lt;a href="https://github.com/ocaml/dune/issues/16422"&gt;#16422&lt;/a&gt;), and a flaky watch-mode test counting exec-server status messages was stabilized (&lt;a href="https://github.com/ocaml/dune/issues/16435"&gt;#16435&lt;/a&gt;), both by &lt;a href="https://github.com/rgrinberg"&gt;Rudi Grinberg&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;A macOS-specific &lt;a href="https://github.com/ocaml/dune/issues/16160" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;lost SIGINT under SIGCHLD load&lt;/strong&gt;&lt;/a&gt; reproduction merged (&lt;a href="https://github.com/ocaml/dune/issues/16160"&gt;#16160&lt;/a&gt;, superseding the draft &lt;a href="https://github.com/ocaml/dune/issues/14023"&gt;#14023&lt;/a&gt;), and CI Windows OCaml pins were bumped to 5.5.1 (&lt;a href="https://github.com/ocaml/dune/issues/16448"&gt;#16448&lt;/a&gt;), both by &lt;a href="https://github.com/anmonteiro"&gt;Antonio Nuno Monteiro&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/Alizter"&gt;Ali Caglayan&lt;/a&gt; continues a draft refactor removing package digests from lock-directory paths in favor of name-based keying (&lt;a href="https://github.com/ocaml/dune/issues/16292"&gt;#16292&lt;/a&gt;), part of the ongoing overlapping-dependencies effort (&lt;a href="https://github.com/ocaml/dune/issues/8652"&gt;#8652&lt;/a&gt;).&lt;/li&gt;
+&lt;li&gt;Ongoing PRs awaiting review include a fix for &lt;code&gt;Unbound module Stdlib&lt;/code&gt; with the relocatable compiler under package management (&lt;a href="https://github.com/ocaml/dune/issues/16374"&gt;#16374&lt;/a&gt;, &lt;a href="https://github.com/shonfeder"&gt;Shon Feder&lt;/a&gt;), following the library-induced package closure for &lt;code&gt;dune build&lt;/code&gt; dependencies (&lt;a href="https://github.com/ocaml/dune/issues/16362"&gt;#16362&lt;/a&gt;, &lt;a href="https://github.com/Alizter"&gt;Ali Caglayan&lt;/a&gt;), a findlib-db memoization fix (&lt;a href="https://github.com/ocaml/dune/issues/16412"&gt;#16412&lt;/a&gt;, &lt;a href="https://github.com/Alizter"&gt;Ali Caglayan&lt;/a&gt;/&lt;a href="https://github.com/rgrinberg"&gt;Rudi Grinberg&lt;/a&gt;), Rocq broken &lt;code&gt;.vo&lt;/code&gt; symlink handling (&lt;a href="https://github.com/ocaml/dune/issues/16326"&gt;#16326&lt;/a&gt;, &lt;a href="https://github.com/Janno"&gt;Jan-Oliver Kaiser&lt;/a&gt;), and cross-compilation &lt;code&gt;root&lt;/code&gt;/&lt;code&gt;rootexec&lt;/code&gt; install sections now that opam 2.6.0 has shipped (&lt;a href="https://github.com/ocaml/dune/issues/14600"&gt;#14600&lt;/a&gt;, &lt;a href="https://github.com/WardBrian"&gt;Brian Ward&lt;/a&gt;).&lt;/li&gt;
+&lt;/ul&gt;
+</content><link href="https://thicket.dev/"/><summary>Menhir dependency-tracking bug fixed, qualified `include_subdirs` directory renaming merged, and action-plugin error handling hardened.</summary><published>2026-09-20T00:00:00+00:00</published></entry><entry><id>https://thicket.dev/repos/ocaml-dune/2026/week-37</id><title>Week 37, 2026: Dune shipped breaking read-only file/cache and RPC API changes while driving the action-plugin dynamic-run RPC migration forward.</title><updated>2026-09-13T00:00:00+00:00</updated><content type="html">
 &lt;style&gt;
     /* Base styles */
     body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #333; }

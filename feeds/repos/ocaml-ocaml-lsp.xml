@@ -1,5 +1,189 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><id>https://thicket.dev/feeds/repos/ocaml-ocaml-lsp.xml</id><title>ocaml/ocaml-lsp (Weekly)</title><updated>2026-09-13T00:00:00+00:00</updated><author><name>Anil Madhavapeddy</name><email>anil@recoil.org</email></author><link href="https://thicket.dev/feeds/repos/ocaml-ocaml-lsp.xml" rel="self"/><link href="https://thicket.dev/" rel="alternate"/><generator uri="https://lkiesow.github.io/python-feedgen" version="1.0.0">python-feedgen</generator><subtitle>Weekly activity reports for ocaml/ocaml-lsp</subtitle><entry><id>https://thicket.dev/repos/ocaml-ocaml-lsp/2026/week-37</id><title>Week 37, 2026: Rudi Grinberg merged 18 PRs adding constructor/whole-call completion snippets, interactive destruct bodies, and .mli go-to-implementation.</title><updated>2026-09-13T00:00:00+00:00</updated><content type="html">
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><id>https://thicket.dev/feeds/repos/ocaml-ocaml-lsp.xml</id><title>ocaml/ocaml-lsp (Weekly)</title><updated>2026-10-04T00:00:00+00:00</updated><author><name>Anil Madhavapeddy</name><email>anil@recoil.org</email></author><link href="https://thicket.dev/feeds/repos/ocaml-ocaml-lsp.xml" rel="self"/><link href="https://thicket.dev/" rel="alternate"/><generator uri="https://lkiesow.github.io/python-feedgen" version="1.0.0">python-feedgen</generator><subtitle>Weekly activity reports for ocaml/ocaml-lsp</subtitle><entry><id>https://thicket.dev/repos/ocaml-ocaml-lsp/2026/week-40</id><title>Week 40, 2026: No PRs merged; a UTF-16 position-encoding fix and a stale code-action refactor were both closed without merging.</title><updated>2026-10-04T00:00:00+00:00</updated><content type="html">
+&lt;style&gt;
+    /* Base styles */
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #333; }
+    h1, h2, h3 { margin-top: 1.5em; margin-bottom: 0.5em; color: #1a1a1a; }
+    h1 { font-size: 1.8em; border-bottom: 2px solid #f0f0f0; padding-bottom: 0.3em; }
+    h2 { font-size: 1.4em; }
+    h3 { font-size: 1.2em; color: #444; }
+    p { margin: 0.8em 0; }
+
+    /* Links */
+    a { color: #0366d6; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Code blocks */
+    code { background: #f6f8fa; padding: 2px 6px; border-radius: 3px; font-family: 'SF Mono', Consolas, monospace; font-size: 0.9em; }
+    pre { background: #f6f8fa; padding: 12px; border-radius: 6px; overflow-x: auto; }
+    pre code { background: none; padding: 0; }
+
+    /* Lists */
+    ul, ol { padding-left: 1.5em; margin: 0.8em 0; }
+    li { margin: 0.3em 0; }
+
+    /* Achievement highlights */
+    .achievement { color: #cc6600; font-weight: 600; }
+
+    /* RUMINANT group links */
+    .ruminant-group-link {
+        color: #6b46c1;
+        font-weight: 500;
+        padding: 2px 6px;
+        background: rgba(107, 70, 193, 0.1);
+        border-radius: 3px;
+        text-decoration: none;
+    }
+    .ruminant-group-link:hover {
+        background: rgba(107, 70, 193, 0.2);
+        text-decoration: none;
+    }
+
+    /* Repository links */
+    .repo-inline { color: #0366d6; font-weight: 500; }
+
+    /* Sections */
+    section { margin: 2em 0; }
+
+    /* Tables */
+    table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+    th, td { padding: 8px 12px; border: 1px solid #ddd; text-align: left; }
+    th { background: #f6f8fa; font-weight: 600; }
+    tr:nth-child(even) { background: #f9f9f9; }
+&lt;/style&gt;
+&lt;h2&gt;Summary&lt;/h2&gt;
+Two contributor PRs from Tim-ats-d were closed without merging while an automated flake.lock update PR remained open.&lt;/p&gt;
+
+&lt;h2&gt;Activity&lt;/h2&gt;
+
+&lt;li&gt;&lt;a href="https://github.com/Tim-ats-d"&gt;Tim ats&lt;/a&gt; opened a &lt;a href="https://github.com/ocaml/ocaml-lsp/pull/2228" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;UTF-16 position encoding&lt;/strong&gt;&lt;/a&gt; fix (&lt;a href="https://github.com/ocaml/ocaml-lsp/pull/2228"&gt;#2228&lt;/a&gt;), a rebase of the earlier &lt;a href="https://github.com/ocaml/ocaml-lsp/pull/1813"&gt;#1813&lt;/a&gt; aiming to partially address &lt;a href="https://github.com/ocaml/ocaml-lsp/issues/2138"&gt;#2138&lt;/a&gt; by introducing &lt;code&gt;Document.merlin_position&lt;/code&gt; and &lt;code&gt;Document.merlin_range&lt;/code&gt; conversion functions; the PR was closed without merging the same week, with code actions &lt;code&gt;typeEnclosing&lt;/code&gt; and &lt;code&gt;wrappingAstNode&lt;/code&gt; noted as still not updated to use the new conversion.&lt;/li&gt;
+&lt;li&gt;The long-pending &lt;a href="https://github.com/ocaml/ocaml-lsp/pull/1546" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;extract custom action refactor&lt;/strong&gt;&lt;/a&gt; (&lt;a href="https://github.com/ocaml/ocaml-lsp/pull/1546"&gt;#1546&lt;/a&gt;) by &lt;a href="https://github.com/Tim-ats-d"&gt;Tim ats&lt;/a&gt;, originally opened in July 2025 and tied to the Merlin-side change &lt;a href="https://github.com/ocaml/merlin/pull/1948"&gt;ocaml/merlin#1948&lt;/a&gt;, was closed without merging after developing merge conflicts.&lt;/li&gt;
+&lt;li&gt;The automated &lt;a href="https://github.com/ocaml/ocaml-lsp/pull/2216" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;flake.lock dependency update&lt;/strong&gt;&lt;/a&gt; PR (&lt;a href="https://github.com/ocaml/ocaml-lsp/pull/2216"&gt;#2216&lt;/a&gt;) opened by the &lt;code&gt;github-actions&lt;/code&gt; bot remains open, bumping the &lt;code&gt;merlin&lt;/code&gt;, &lt;code&gt;nixpkgs&lt;/code&gt;, and &lt;code&gt;ocaml-overlays&lt;/code&gt; flake inputs.&lt;/li&gt;
+&lt;/ul&gt;
+</content><link href="https://thicket.dev/"/><summary>No PRs merged; a UTF-16 position-encoding fix and a stale code-action refactor were both closed without merging.</summary><published>2026-10-04T00:00:00+00:00</published></entry><entry><id>https://thicket.dev/repos/ocaml-ocaml-lsp/2026/week-39</id><title>Week 39, 2026: Eight test and fix PRs opened by dayangac, a Topiary formatter PR from toastal, and a merged CI dependency bump.</title><updated>2026-09-27T00:00:00+00:00</updated><content type="html">
+&lt;style&gt;
+    /* Base styles */
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #333; }
+    h1, h2, h3 { margin-top: 1.5em; margin-bottom: 0.5em; color: #1a1a1a; }
+    h1 { font-size: 1.8em; border-bottom: 2px solid #f0f0f0; padding-bottom: 0.3em; }
+    h2 { font-size: 1.4em; }
+    h3 { font-size: 1.2em; color: #444; }
+    p { margin: 0.8em 0; }
+
+    /* Links */
+    a { color: #0366d6; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Code blocks */
+    code { background: #f6f8fa; padding: 2px 6px; border-radius: 3px; font-family: 'SF Mono', Consolas, monospace; font-size: 0.9em; }
+    pre { background: #f6f8fa; padding: 12px; border-radius: 6px; overflow-x: auto; }
+    pre code { background: none; padding: 0; }
+
+    /* Lists */
+    ul, ol { padding-left: 1.5em; margin: 0.8em 0; }
+    li { margin: 0.3em 0; }
+
+    /* Achievement highlights */
+    .achievement { color: #cc6600; font-weight: 600; }
+
+    /* RUMINANT group links */
+    .ruminant-group-link {
+        color: #6b46c1;
+        font-weight: 500;
+        padding: 2px 6px;
+        background: rgba(107, 70, 193, 0.1);
+        border-radius: 3px;
+        text-decoration: none;
+    }
+    .ruminant-group-link:hover {
+        background: rgba(107, 70, 193, 0.2);
+        text-decoration: none;
+    }
+
+    /* Repository links */
+    .repo-inline { color: #0366d6; font-weight: 500; }
+
+    /* Sections */
+    section { margin: 2em 0; }
+
+    /* Tables */
+    table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+    th, td { padding: 8px 12px; border: 1px solid #ddd; text-align: left; }
+    th { background: #f6f8fa; font-weight: 600; }
+    tr:nth-child(even) { background: #f9f9f9; }
+&lt;/style&gt;
+&lt;h2&gt;Summary&lt;/h2&gt;
+Eight PRs opened covering regression tests and fixes, plus a new Topiary formatter integration proposal and a merged CI dependency bump.&lt;/p&gt;
+
+&lt;h2&gt;Activity&lt;/h2&gt;
+
+&lt;li&gt;&lt;a href="https://github.com/dayangac"&gt;emre&lt;/a&gt; opened a series of &lt;a href="https://github.com/ocaml/ocaml-lsp/pull/2225" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;regression-test PRs&lt;/strong&gt;&lt;/a&gt; that pin down previously reported bugs no longer reproducible on current master (OCaml 5.5): code lenses picking a type alias instead of the annotated type (&lt;a href="https://github.com/ocaml/ocaml-lsp/pull/2225"&gt;#2225&lt;/a&gt;, fixes &lt;a href="https://github.com/ocaml/ocaml-lsp/issues/1227"&gt;#1227&lt;/a&gt;), &lt;code&gt;textDocument/documentHighlight&lt;/code&gt; not covering module names (&lt;a href="https://github.com/ocaml/ocaml-lsp/pull/2223"&gt;#2223&lt;/a&gt;, fixes &lt;a href="https://github.com/ocaml/ocaml-lsp/issues/947"&gt;#947&lt;/a&gt;), hover on &lt;code&gt;and*&lt;/code&gt; bindings returning the wrong type (&lt;a href="https://github.com/ocaml/ocaml-lsp/pull/2222"&gt;#2222&lt;/a&gt;, fixes &lt;a href="https://github.com/ocaml/ocaml-lsp/issues/879"&gt;#879&lt;/a&gt;), hover doc comments bleeding between adjacent variant constructors (&lt;a href="https://github.com/ocaml/ocaml-lsp/pull/2221"&gt;#2221&lt;/a&gt;, fixes &lt;a href="https://github.com/ocaml/ocaml-lsp/issues/1096"&gt;#1096&lt;/a&gt;), and annotated functions disappearing from &lt;code&gt;textDocument/documentSymbol&lt;/code&gt; (&lt;a href="https://github.com/ocaml/ocaml-lsp/pull/2220"&gt;#2220&lt;/a&gt;, fixes &lt;a href="https://github.com/ocaml/ocaml-lsp/issues/1256"&gt;#1256&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/dayangac"&gt;emre&lt;/a&gt; also opened two &lt;a href="https://github.com/ocaml/ocaml-lsp/pull/2224" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;behavioural fixes&lt;/strong&gt;&lt;/a&gt;: diagnostics now report fatal warnings with &lt;code&gt;Error&lt;/code&gt; severity instead of &lt;code&gt;Warning&lt;/code&gt; by checking the rendered &lt;code&gt;Error (warning ...)&lt;/code&gt; prefix (&lt;a href="https://github.com/ocaml/ocaml-lsp/pull/2224"&gt;#2224&lt;/a&gt;, fixes &lt;a href="https://github.com/ocaml/ocaml-lsp/issues/563"&gt;#563&lt;/a&gt;), and &lt;code&gt;completionItem/resolve&lt;/code&gt; now looks up documentation for an operator itself rather than its enclosing module when completing paths like &lt;code&gt;Bool.(&amp;&amp;)&lt;/code&gt; (&lt;a href="https://github.com/ocaml/ocaml-lsp/pull/2219"&gt;#2219&lt;/a&gt;, fixes &lt;a href="https://github.com/ocaml/ocaml-lsp/issues/2202"&gt;#2202&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;A &lt;a href="https://github.com/ocaml/ocaml-lsp/pull/2218" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;documentation correction&lt;/strong&gt;&lt;/a&gt; aligns the &lt;code&gt;ocamllsp/switchImplIntf&lt;/code&gt; and &lt;code&gt;ocamllsp/inferIntf&lt;/code&gt; specs with their implementation, which only accepts &lt;code&gt;params&lt;/code&gt; as a single-element array rather than a bare &lt;code&gt;DocumentUri&lt;/code&gt; (&lt;a href="https://github.com/ocaml/ocaml-lsp/pull/2218"&gt;#2218&lt;/a&gt;, fixes &lt;a href="https://github.com/ocaml/ocaml-lsp/issues/1330"&gt;#1330&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/toastal"&gt;@toastal&lt;/a&gt; opened a PR adding &lt;a href="https://github.com/ocaml/ocaml-lsp/pull/2226" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;Topiary formatter&lt;/strong&gt;&lt;/a&gt; support following the existing &lt;code&gt;ocp-indent&lt;/code&gt; integration pattern, noting that range formatting isn't supported since Topiary always reformats the whole document (&lt;a href="https://github.com/ocaml/ocaml-lsp/pull/2226"&gt;#2226&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;A &lt;a href="https://github.com/ocaml/ocaml-lsp/pull/2217" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;CI maintenance&lt;/strong&gt;&lt;/a&gt; PR from dependabot bumping the &lt;code&gt;DeterminateSystems/update-flake-lock&lt;/code&gt; GitHub Action from v28 to v29 was merged (&lt;a href="https://github.com/ocaml/ocaml-lsp/pull/2217"&gt;#2217&lt;/a&gt;)&lt;/li&gt;
+&lt;/ul&gt;
+</content><link href="https://thicket.dev/"/><summary>Eight test and fix PRs opened by dayangac, a Topiary formatter PR from toastal, and a merged CI dependency bump.</summary><published>2026-09-27T00:00:00+00:00</published></entry><entry><id>https://thicket.dev/repos/ocaml-ocaml-lsp/2026/week-38</id><title>Week 38, 2026: Automated dependency-bump PRs were opened while [PixieDust](https://github.com/PizieDust) began investigating a diagnostics-ordering issue reported by [Török Edwin](https://github.com/edwintorok) ([#2143](https://github.com/ocaml/ocaml-lsp/issues/2143)).</title><updated>2026-09-20T00:00:00+00:00</updated><content type="html">
+&lt;style&gt;
+    /* Base styles */
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #333; }
+    h1, h2, h3 { margin-top: 1.5em; margin-bottom: 0.5em; color: #1a1a1a; }
+    h1 { font-size: 1.8em; border-bottom: 2px solid #f0f0f0; padding-bottom: 0.3em; }
+    h2 { font-size: 1.4em; }
+    h3 { font-size: 1.2em; color: #444; }
+    p { margin: 0.8em 0; }
+
+    /* Links */
+    a { color: #0366d6; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Code blocks */
+    code { background: #f6f8fa; padding: 2px 6px; border-radius: 3px; font-family: 'SF Mono', Consolas, monospace; font-size: 0.9em; }
+    pre { background: #f6f8fa; padding: 12px; border-radius: 6px; overflow-x: auto; }
+    pre code { background: none; padding: 0; }
+
+    /* Lists */
+    ul, ol { padding-left: 1.5em; margin: 0.8em 0; }
+    li { margin: 0.3em 0; }
+
+    /* Achievement highlights */
+    .achievement { color: #cc6600; font-weight: 600; }
+
+    /* RUMINANT group links */
+    .ruminant-group-link {
+        color: #6b46c1;
+        font-weight: 500;
+        padding: 2px 6px;
+        background: rgba(107, 70, 193, 0.1);
+        border-radius: 3px;
+        text-decoration: none;
+    }
+    .ruminant-group-link:hover {
+        background: rgba(107, 70, 193, 0.2);
+        text-decoration: none;
+    }
+
+    /* Repository links */
+    .repo-inline { color: #0366d6; font-weight: 500; }
+
+    /* Sections */
+    section { margin: 2em 0; }
+
+    /* Tables */
+    table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+    th, td { padding: 8px 12px; border: 1px solid #ddd; text-align: left; }
+    th { background: #f6f8fa; font-weight: 600; }
+    tr:nth-child(even) { background: #f9f9f9; }
+&lt;/style&gt;
+&lt;h2&gt;Summary&lt;/h2&gt;
+Week limited to automated dependency maintenance, with the CI action bump PR opened and a pending flake.lock update left unmerged.&lt;/p&gt;
+
+&lt;h2&gt;Activity&lt;/h2&gt;
+
+&lt;li&gt;&lt;a href="https://github.com/dependabot"&gt;Dependabot&lt;/a&gt; opened a &lt;a href="https://github.com/ocaml/ocaml-lsp/issues/2217" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;CI dependency bump&lt;/strong&gt;&lt;/a&gt;, updating &lt;code&gt;DeterminateSystems/update-flake-lock&lt;/code&gt; from 28 to 29 (&lt;a href="https://github.com/ocaml/ocaml-lsp/issues/2217"&gt;#2217&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;The automated &lt;a href="https://github.com/ocaml/ocaml-lsp/issues/2216" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;flake.lock update&lt;/strong&gt;&lt;/a&gt; PR bumping the &lt;code&gt;merlin&lt;/code&gt;, &lt;code&gt;nixpkgs&lt;/code&gt;, and &lt;code&gt;ocaml-overlays&lt;/code&gt; flake inputs remained open awaiting merge (&lt;a href="https://github.com/ocaml/ocaml-lsp/issues/2216"&gt;#2216&lt;/a&gt;)&lt;/li&gt;
+&lt;/ul&gt;
+</content><link href="https://thicket.dev/"/><summary>Automated dependency-bump PRs were opened while [PixieDust](https://github.com/PizieDust) began investigating a diagnostics-ordering issue reported by [Török Edwin](https://github.com/edwintorok) ([#2143](https://github.com/ocaml/ocaml-lsp/issues/2143)).</summary><published>2026-09-20T00:00:00+00:00</published></entry><entry><id>https://thicket.dev/repos/ocaml-ocaml-lsp/2026/week-37</id><title>Week 37, 2026: Rudi Grinberg merged 18 PRs adding constructor/whole-call completion snippets, interactive destruct bodies, and .mli go-to-implementation.</title><updated>2026-09-13T00:00:00+00:00</updated><content type="html">
 &lt;style&gt;
     /* Base styles */
     body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #333; }

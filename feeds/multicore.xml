@@ -1,5 +1,260 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><id>https://thicket.dev/feeds/multicore.xml</id><title>Multicore (Weekly)</title><updated>2026-09-13T00:00:00+00:00</updated><author><name>Anil Madhavapeddy</name><email>anil@recoil.org</email></author><link href="https://thicket.dev/feeds/multicore.xml" rel="self"/><link href="https://thicket.dev/" rel="alternate"/><generator uri="https://lkiesow.github.io/python-feedgen" version="1.0.0">python-feedgen</generator><subtitle>Multicore OCaml</subtitle><entry><id>https://thicket.dev/groups/multicore/2026/week-37</id><title>Week 37, 2026: Activity this week was confined to ocaml-multicore/eio: Windows rename/NT-path fixes merged and an eio_linux spawn bug was traced to an upstream io_uring kernel issue.</title><updated>2026-09-13T00:00:00+00:00</updated><content type="html">
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><id>https://thicket.dev/feeds/multicore.xml</id><title>Multicore (Weekly)</title><updated>2026-10-04T00:00:00+00:00</updated><author><name>Anil Madhavapeddy</name><email>anil@recoil.org</email></author><link href="https://thicket.dev/feeds/multicore.xml" rel="self"/><link href="https://thicket.dev/" rel="alternate"/><generator uri="https://lkiesow.github.io/python-feedgen" version="1.0.0">python-feedgen</generator><subtitle>Multicore OCaml</subtitle><entry><id>https://thicket.dev/groups/multicore/2026/week-40</id><title>Week 40, 2026: Eio advanced Windows process support and added Path.sync_dir, while ocaml-uring fixed kernel-version-gated test failures reported via Debian packaging.</title><updated>2026-10-04T00:00:00+00:00</updated><content type="html">
+&lt;style&gt;
+    /* Base styles */
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #333; }
+    h1, h2, h3 { margin-top: 1.5em; margin-bottom: 0.5em; color: #1a1a1a; }
+    h1 { font-size: 1.8em; border-bottom: 2px solid #f0f0f0; padding-bottom: 0.3em; }
+    h2 { font-size: 1.4em; }
+    h3 { font-size: 1.2em; color: #444; }
+    p { margin: 0.8em 0; }
+
+    /* Links */
+    a { color: #0366d6; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Code blocks */
+    code { background: #f6f8fa; padding: 2px 6px; border-radius: 3px; font-family: 'SF Mono', Consolas, monospace; font-size: 0.9em; }
+    pre { background: #f6f8fa; padding: 12px; border-radius: 6px; overflow-x: auto; }
+    pre code { background: none; padding: 0; }
+
+    /* Lists */
+    ul, ol { padding-left: 1.5em; margin: 0.8em 0; }
+    li { margin: 0.3em 0; }
+
+    /* Achievement highlights */
+    .achievement { color: #cc6600; font-weight: 600; }
+
+    /* RUMINANT group links */
+    .ruminant-group-link {
+        color: #6b46c1;
+        font-weight: 500;
+        padding: 2px 6px;
+        background: rgba(107, 70, 193, 0.1);
+        border-radius: 3px;
+        text-decoration: none;
+    }
+    .ruminant-group-link:hover {
+        background: rgba(107, 70, 193, 0.2);
+        text-decoration: none;
+    }
+
+    /* Repository links */
+    .repo-inline { color: #0366d6; font-weight: 500; }
+
+    /* Sections */
+    section { margin: 2em 0; }
+
+    /* Tables */
+    table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+    th, td { padding: 8px 12px; border: 1px solid #ddd; text-align: left; }
+    th { background: #f6f8fa; font-weight: 600; }
+    tr:nth-child(even) { background: #f9f9f9; }
+&lt;/style&gt;
+&lt;h2&gt;New Features&lt;/h2&gt;
+
+&lt;li&gt;&lt;a href="https://github.com/ocaml-multicore/eio"&gt;ocaml-multicore/eio&lt;/a&gt;: Added &lt;code&gt;Eio.Fiber.List.partition_map&lt;/code&gt; for concurrent &lt;code&gt;List.partition_map&lt;/code&gt;-style work across fibers, by &lt;a href="https://github.com/kentookura"&gt;Kento Okura&lt;/a&gt; (&lt;a href="https://github.com/ocaml-multicore/eio/pull/927"&gt;ocaml-multicore/eio#927&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/ocaml-multicore/eio"&gt;ocaml-multicore/eio&lt;/a&gt;: Added &lt;code&gt;Eio.Path.sync_dir&lt;/code&gt; to flush directory-entry changes to disk, filling a gap where &lt;code&gt;File.sync&lt;/code&gt; could not be applied to directories, by &lt;a href="https://github.com/talex5"&gt;Thomas Leonard&lt;/a&gt; (&lt;a href="https://github.com/ocaml-multicore/eio/pull/943"&gt;ocaml-multicore/eio#943&lt;/a&gt;), closing &lt;a href="https://github.com/ocaml-multicore/eio/issues/912"&gt;ocaml-multicore/eio#912&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/ocaml-multicore/eio"&gt;ocaml-multicore/eio&lt;/a&gt;: &lt;code&gt;Eio.Net.run_server&lt;/code&gt; documentation now explains how to size &lt;code&gt;max_connections&lt;/code&gt; for a public-facing server to avoid file-descriptor exhaustion, by &lt;a href="https://github.com/talex5"&gt;Thomas Leonard&lt;/a&gt; (&lt;a href="https://github.com/ocaml-multicore/eio/pull/944"&gt;ocaml-multicore/eio#944&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/ocaml-multicore/ocaml-uring"&gt;ocaml-multicore/ocaml-uring&lt;/a&gt;: Added a &lt;code&gt;test_requires&lt;/code&gt; helper using &lt;code&gt;Uring.get_probe&lt;/code&gt;/&lt;code&gt;Uring.op_supported&lt;/code&gt; with mdx's new &lt;code&gt;mdx_skip&lt;/code&gt; to skip &lt;code&gt;readv_fixed&lt;/code&gt;/&lt;code&gt;writev_fixed&lt;/code&gt; test blocks on kernels older than Linux 6.15, by &lt;a href="https://github.com/talex5"&gt;Thomas Leonard&lt;/a&gt; (&lt;a href="https://github.com/ocaml-multicore/ocaml-uring/pull/162"&gt;ocaml-multicore/ocaml-uring#162&lt;/a&gt;)&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;Group Overview&lt;/h2&gt;
+
+&lt;li&gt;&lt;a href="https://github.com/ocaml-multicore/eio"&gt;ocaml-multicore/eio&lt;/a&gt; was the most active repository, merging two new public APIs and progressing Windows process-spawning support (&lt;a href="https://github.com/ocaml-multicore/eio/pull/936"&gt;ocaml-multicore/eio#936&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/ocaml-multicore/ocaml-uring"&gt;ocaml-multicore/ocaml-uring&lt;/a&gt; merged one fix resolving a Debian packaging test failure (&lt;a href="https://github.com/ocaml-multicore/ocaml-uring/pull/162"&gt;ocaml-multicore/ocaml-uring#162&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/ocaml-multicore/domainslib"&gt;ocaml-multicore/domainslib&lt;/a&gt; had only backlog cleanup, closing two multi-year-old pull requests from &lt;a href="https://github.com/DarioHett"&gt;Dario Hett&lt;/a&gt; without merging (&lt;a href="https://github.com/ocaml-multicore/domainslib/issues/124"&gt;ocaml-multicore/domainslib#124&lt;/a&gt;, &lt;a href="https://github.com/ocaml-multicore/domainslib/issues/125"&gt;ocaml-multicore/domainslib#125&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/ocaml-multicore/meio"&gt;ocaml-multicore/meio&lt;/a&gt;, &lt;a href="https://github.com/ocaml-multicore/saturn"&gt;ocaml-multicore/saturn&lt;/a&gt;, &lt;a href="https://github.com/ocaml-multicore/eio-trace"&gt;ocaml-multicore/eio-trace&lt;/a&gt;, &lt;a href="https://github.com/ocaml-multicore/picos"&gt;ocaml-multicore/picos&lt;/a&gt;, &lt;a href="https://github.com/ocaml-multicore/kcas"&gt;ocaml-multicore/kcas&lt;/a&gt;, and &lt;a href="https://github.com/ocaml-multicore/ocaml-iomux"&gt;ocaml-multicore/ocaml-iomux&lt;/a&gt; had no recorded activity this week&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;Cross-Repository Work&lt;/h2&gt;
+
+&lt;li&gt;Both &lt;a href="https://github.com/ocaml-multicore/eio"&gt;ocaml-multicore/eio&lt;/a&gt; (&lt;a href="https://github.com/ocaml-multicore/eio/pull/945"&gt;ocaml-multicore/eio#945&lt;/a&gt;) and &lt;a href="https://github.com/ocaml-multicore/ocaml-uring"&gt;ocaml-multicore/ocaml-uring&lt;/a&gt; (&lt;a href="https://github.com/ocaml-multicore/ocaml-uring/pull/162"&gt;ocaml-multicore/ocaml-uring#162&lt;/a&gt;) merged fixes this week making their test suites skip gracefully when the host kernel lacks required io_uring capabilities, reflecting eio's dependence on ocaml-uring for its Linux backend&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/talex5"&gt;Thomas Leonard&lt;/a&gt; authored both fixes and traced the ocaml-uring fix to mdx features he contributed upstream (&lt;a href="https://github.com/realworldocaml/mdx/pull/476"&gt;realworldocaml/mdx#476&lt;/a&gt;, &lt;a href="https://github.com/realworldocaml/mdx/pull/483"&gt;realworldocaml/mdx#483&lt;/a&gt;), showing coordinated maintenance across the eio/ocaml-uring/mdx dependency chain&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;Notable Discussions&lt;/h2&gt;
+
+&lt;li&gt;&lt;a href="https://github.com/samoht"&gt;Thomas Gazagnaire&lt;/a&gt;'s report of a signal-delivery race in &lt;code&gt;eio_posix&lt;/code&gt; prompted discussion of using kqueue's &lt;code&gt;EVFILT_SIGNAL&lt;/code&gt; on macOS/BSD, with &lt;a href="https://github.com/talex5"&gt;Thomas Leonard&lt;/a&gt; noting Linux has no direct equivalent short of a self-pipe trick (&lt;a href="https://github.com/ocaml-multicore/eio/issues/946"&gt;ocaml-multicore/eio#946&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Whether &lt;code&gt;Eio.Net.run_server&lt;/code&gt; should impose a default connection limit on accept failure was debated by &lt;a href="https://github.com/vog"&gt;Volker Diels-Grabsch&lt;/a&gt; and &lt;a href="https://github.com/talex5"&gt;Thomas Leonard&lt;/a&gt;, weighing arbitrary limits against predictable crash-on-exhaustion behavior, and settled via a documentation clarification rather than a code change (&lt;a href="https://github.com/ocaml-multicore/eio/issues/830"&gt;ocaml-multicore/eio#830&lt;/a&gt;, &lt;a href="https://github.com/ocaml-multicore/eio/pull/944"&gt;ocaml-multicore/eio#944&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;On &lt;a href="https://github.com/ocaml-multicore/ocaml-uring/issues/161"&gt;ocaml-multicore/ocaml-uring#161&lt;/a&gt;, &lt;a href="https://github.com/talex5"&gt;Thomas Leonard&lt;/a&gt; explained to &lt;a href="https://github.com/glondu"&gt;Stéphane Glondu&lt;/a&gt; that Debian's build failures stemmed from exercising &lt;code&gt;writev_fixed&lt;/code&gt;, an operation only supported since Linux 6.15, favoring a proper kernel-capability check over Debian's local patch that had deleted the test section&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;Emerging Trends&lt;/h2&gt;
+
+&lt;li&gt;Durability-focused API work continues in &lt;a href="https://github.com/ocaml-multicore/eio"&gt;ocaml-multicore/eio&lt;/a&gt;, with &lt;code&gt;Path.sync_dir&lt;/code&gt; complementing existing file-sync support for crash-safe write patterns such as journal-then-rename (&lt;a href="https://github.com/ocaml-multicore/eio/pull/943"&gt;ocaml-multicore/eio#943&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Platform-parity work is advancing on Windows, with process-spawning support following earlier pipe support, narrowing the gap with the POSIX and Linux io_uring backends (&lt;a href="https://github.com/ocaml-multicore/eio/pull/936"&gt;ocaml-multicore/eio#936&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Kernel-capability-aware test skipping emerged as a shared pattern this week across both &lt;a href="https://github.com/ocaml-multicore/eio/pull/945"&gt;ocaml-multicore/eio&lt;/a&gt; and &lt;a href="https://github.com/ocaml-multicore/ocaml-uring/pull/162"&gt;ocaml-multicore/ocaml-uring&lt;/a&gt;, improving CI robustness on systems with older kernels or no uring support&lt;/li&gt;
+&lt;li&gt;Several group repositories (&lt;a href="https://github.com/ocaml-multicore/meio"&gt;ocaml-multicore/meio&lt;/a&gt;, &lt;a href="https://github.com/ocaml-multicore/saturn"&gt;ocaml-multicore/saturn&lt;/a&gt;, &lt;a href="https://github.com/ocaml-multicore/eio-trace"&gt;ocaml-multicore/eio-trace&lt;/a&gt;, &lt;a href="https://github.com/ocaml-multicore/picos"&gt;ocaml-multicore/picos&lt;/a&gt;, &lt;a href="https://github.com/ocaml-multicore/kcas"&gt;ocaml-multicore/kcas&lt;/a&gt;, &lt;a href="https://github.com/ocaml-multicore/ocaml-iomux"&gt;ocaml-multicore/ocaml-iomux&lt;/a&gt;) remained quiet, concentrating this week's activity in eio, ocaml-uring, and domainslib backlog cleanup&lt;/li&gt;
+&lt;/ul&gt;
+</content><link href="https://thicket.dev/"/><summary>Eio advanced Windows process support and added Path.sync_dir, while ocaml-uring fixed kernel-version-gated test failures reported via Debian packaging.</summary><published>2026-10-04T00:00:00+00:00</published></entry><entry><id>https://thicket.dev/groups/multicore/2026/week-39</id><title>Week 39, 2026: Eio shipped v1.6 with Process.Env and Windows rename support; domainslib saw a fix proposed for a single-CPU test hang.</title><updated>2026-09-27T00:00:00+00:00</updated><content type="html">
+&lt;style&gt;
+    /* Base styles */
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #333; }
+    h1, h2, h3 { margin-top: 1.5em; margin-bottom: 0.5em; color: #1a1a1a; }
+    h1 { font-size: 1.8em; border-bottom: 2px solid #f0f0f0; padding-bottom: 0.3em; }
+    h2 { font-size: 1.4em; }
+    h3 { font-size: 1.2em; color: #444; }
+    p { margin: 0.8em 0; }
+
+    /* Links */
+    a { color: #0366d6; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Code blocks */
+    code { background: #f6f8fa; padding: 2px 6px; border-radius: 3px; font-family: 'SF Mono', Consolas, monospace; font-size: 0.9em; }
+    pre { background: #f6f8fa; padding: 12px; border-radius: 6px; overflow-x: auto; }
+    pre code { background: none; padding: 0; }
+
+    /* Lists */
+    ul, ol { padding-left: 1.5em; margin: 0.8em 0; }
+    li { margin: 0.3em 0; }
+
+    /* Achievement highlights */
+    .achievement { color: #cc6600; font-weight: 600; }
+
+    /* RUMINANT group links */
+    .ruminant-group-link {
+        color: #6b46c1;
+        font-weight: 500;
+        padding: 2px 6px;
+        background: rgba(107, 70, 193, 0.1);
+        border-radius: 3px;
+        text-decoration: none;
+    }
+    .ruminant-group-link:hover {
+        background: rgba(107, 70, 193, 0.2);
+        text-decoration: none;
+    }
+
+    /* Repository links */
+    .repo-inline { color: #0366d6; font-weight: 500; }
+
+    /* Sections */
+    section { margin: 2em 0; }
+
+    /* Tables */
+    table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+    th, td { padding: 8px 12px; border: 1px solid #ddd; text-align: left; }
+    th { background: #f6f8fa; font-weight: 600; }
+    tr:nth-child(even) { background: #f9f9f9; }
+&lt;/style&gt;
+&lt;h2&gt;New Features&lt;/h2&gt;
+
+&lt;li&gt;&lt;a href="https://github.com/ocaml-multicore/eio"&gt;ocaml-multicore/eio&lt;/a&gt; published &lt;a href="https://github.com/ocaml-multicore/eio/issues/942" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;v1.6&lt;/strong&gt;&lt;/a&gt; (&lt;a href="https://github.com/ocaml-multicore/eio/issues/942"&gt;ocaml-multicore/eio#942&lt;/a&gt;), bundling &lt;code&gt;Eio.Process.Env&lt;/code&gt; for snapshotting and overriding process environments by &lt;a href="https://github.com/patricoferris"&gt;Patrick Ferris&lt;/a&gt;, &lt;a href="https://github.com/talex5"&gt;Thomas Leonard&lt;/a&gt;, and &lt;a href="https://github.com/avsm"&gt;Anil Madhavapeddy&lt;/a&gt; (&lt;a href="https://github.com/ocaml-multicore/eio/issues/930"&gt;ocaml-multicore/eio#930&lt;/a&gt;, &lt;a href="https://github.com/ocaml-multicore/eio/issues/923"&gt;ocaml-multicore/eio#923&lt;/a&gt;), &lt;code&gt;?follow&lt;/code&gt; arguments on &lt;code&gt;Path&lt;/code&gt; open functions requested by &lt;a href="https://github.com/samoht"&gt;Thomas Gazagnaire&lt;/a&gt; (&lt;a href="https://github.com/ocaml-multicore/eio/issues/938"&gt;ocaml-multicore/eio#938&lt;/a&gt;), the new &lt;code&gt;Eio_unix.File&lt;/code&gt; module (&lt;a href="https://github.com/ocaml-multicore/eio/issues/937"&gt;ocaml-multicore/eio#937&lt;/a&gt;), and Windows rename support (&lt;a href="https://github.com/ocaml-multicore/eio/issues/934"&gt;ocaml-multicore/eio#934&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;v1.6 also fixes NT path handling and &lt;code&gt;stat&lt;/code&gt; on &lt;code&gt;eio_windows&lt;/code&gt;, where creating files with absolute paths raised &lt;code&gt;Unix.ENOENT&lt;/code&gt;, reported by &lt;a href="https://github.com/kentookura"&gt;Kento Okura&lt;/a&gt; (&lt;a href="https://github.com/ocaml-multicore/eio/issues/932"&gt;ocaml-multicore/eio#932&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Added &lt;code&gt;Path.sync_dir&lt;/code&gt; to flush directory changes without a full &lt;code&gt;fsync&lt;/code&gt;, limited to directories so it can be skipped on Windows; closes &lt;a href="https://github.com/ocaml-multicore/eio/issues/912"&gt;ocaml-multicore/eio#912&lt;/a&gt;, requested by &lt;a href="https://github.com/samoht"&gt;Thomas Gazagnaire&lt;/a&gt; (&lt;a href="https://github.com/ocaml-multicore/eio/issues/943"&gt;ocaml-multicore/eio#943&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Exported &lt;code&gt;Eio_linux.Low_level.Fixed.avail&lt;/code&gt;, returning the current number of free fixed-buffer chunks (&lt;a href="https://github.com/ocaml-multicore/eio/issues/940"&gt;ocaml-multicore/eio#940&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Added an &lt;code&gt;index.mld&lt;/code&gt; overview page for the &lt;code&gt;eio&lt;/code&gt; library and fixed odoc build problems, with &lt;a href="https://github.com/jonludlam"&gt;Jon Ludlam&lt;/a&gt; (&lt;a href="https://github.com/ocaml-multicore/eio/issues/926"&gt;ocaml-multicore/eio#926&lt;/a&gt;, &lt;a href="https://github.com/ocaml-multicore/eio/issues/939"&gt;ocaml-multicore/eio#939&lt;/a&gt;)&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;Group Overview&lt;/h2&gt;
+
+&lt;li&gt;&lt;a href="https://github.com/ocaml-multicore/eio"&gt;ocaml-multicore/eio&lt;/a&gt; released v1.6 (&lt;a href="https://github.com/ocaml-multicore/eio/issues/942"&gt;ocaml-multicore/eio#942&lt;/a&gt;) and merged several API additions and a dead-code cleanup pass&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/ocaml-multicore/domainslib"&gt;ocaml-multicore/domainslib&lt;/a&gt; had a proposed fix discussed for a single-CPU test hang in &lt;a href="https://github.com/ocaml-multicore/domainslib/issues/135"&gt;ocaml-multicore/domainslib#135&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;No recorded activity for &lt;a href="https://github.com/ocaml-multicore/ocaml-uring"&gt;ocaml-multicore/ocaml-uring&lt;/a&gt;, &lt;a href="https://github.com/ocaml-multicore/meio"&gt;ocaml-multicore/meio&lt;/a&gt;, &lt;a href="https://github.com/ocaml-multicore/saturn"&gt;ocaml-multicore/saturn&lt;/a&gt;, &lt;a href="https://github.com/ocaml-multicore/eio-trace"&gt;ocaml-multicore/eio-trace&lt;/a&gt;, &lt;a href="https://github.com/ocaml-multicore/picos"&gt;ocaml-multicore/picos&lt;/a&gt;, &lt;a href="https://github.com/ocaml-multicore/kcas"&gt;ocaml-multicore/kcas&lt;/a&gt;, or &lt;a href="https://github.com/ocaml-multicore/ocaml-iomux"&gt;ocaml-multicore/ocaml-iomux&lt;/a&gt; this week&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;Cross-Repository Work&lt;/h2&gt;
+
+&lt;li&gt;The domainslib hang in &lt;a href="https://github.com/ocaml-multicore/domainslib/issues/135"&gt;ocaml-multicore/domainslib#135&lt;/a&gt; originates in &lt;code&gt;test/kcas_integration.ml&lt;/code&gt;, which integrates &lt;a href="https://github.com/ocaml-multicore/kcas"&gt;ocaml-multicore/kcas&lt;/a&gt; into domainslib's test suite; &lt;a href="https://github.com/sanvila"&gt;Santiago Vila&lt;/a&gt; traced the failure to &lt;code&gt;Domain.recommended_domain_count () - 2&lt;/code&gt; yielding &lt;code&gt;-1&lt;/code&gt; on single-CPU machines, which causes &lt;code&gt;Task.setup_pool&lt;/code&gt; to raise &lt;code&gt;invalid_arg&lt;/code&gt; and the main domain to spin forever in a &lt;code&gt;Retry.later&lt;/code&gt; loop&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;Notable Discussions&lt;/h2&gt;
+
+&lt;li&gt;In &lt;a href="https://github.com/ocaml-multicore/domainslib/issues/135"&gt;ocaml-multicore/domainslib#135&lt;/a&gt;, &lt;a href="https://github.com/sanvila"&gt;Santiago Vila&lt;/a&gt; traced the hang to &lt;code&gt;kcas_integration&lt;/code&gt; computing a negative domain count on single-CPU machines, causing &lt;code&gt;Task.setup_pool&lt;/code&gt; to raise &lt;code&gt;invalid_arg&lt;/code&gt; while the main domain spins in its &lt;code&gt;Retry.later&lt;/code&gt; loop, triggering a 60-minute build timeout seen when packaging for Debian&lt;/li&gt;
+&lt;li&gt;The suggested fix clamps the domain count with &lt;code&gt;max 0 (Domain.recommended_domain_count () - 2)&lt;/code&gt; in &lt;code&gt;test/kcas_integration.ml&lt;/code&gt;, and &lt;a href="https://github.com/sanvila"&gt;Santiago Vila&lt;/a&gt; asked whether a formal pull request is needed for such a trivial change (&lt;a href="https://github.com/ocaml-multicore/domainslib/issues/135"&gt;ocaml-multicore/domainslib#135&lt;/a&gt;)&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;Emerging Trends&lt;/h2&gt;
+
+&lt;li&gt;Windows platform work continues as a recurring theme in eio, with rename support and NT path/&lt;code&gt;stat&lt;/code&gt; fixes landing in v1.6 (&lt;a href="https://github.com/ocaml-multicore/eio/issues/934"&gt;ocaml-multicore/eio#934&lt;/a&gt;, &lt;a href="https://github.com/ocaml-multicore/eio/issues/932"&gt;ocaml-multicore/eio#932&lt;/a&gt;) alongside the long-standing Windows support tracking issue (&lt;a href="https://github.com/ocaml-multicore/eio/issues/125"&gt;ocaml-multicore/eio#125&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Static analysis tooling (&lt;code&gt;dead_code_analyzer&lt;/code&gt;) is being used to drive cleanup of unused internal APIs in eio (&lt;a href="https://github.com/ocaml-multicore/eio/issues/941"&gt;ocaml-multicore/eio#941&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Single-CPU and resource-constrained build environments (e.g. Debian packaging) continue to surface domain-count edge cases across the multicore-tooling stack, as seen in the domainslib/kcas integration hang (&lt;a href="https://github.com/ocaml-multicore/domainslib/issues/135"&gt;ocaml-multicore/domainslib#135&lt;/a&gt;)&lt;/li&gt;
+&lt;/ul&gt;
+</content><link href="https://thicket.dev/"/><summary>Eio shipped v1.6 with Process.Env and Windows rename support; domainslib saw a fix proposed for a single-CPU test hang.</summary><published>2026-09-27T00:00:00+00:00</published></entry><entry><id>https://thicket.dev/groups/multicore/2026/week-38</id><title>Week 38, 2026: Activity this week was confined to ocaml-multicore/eio: a `?follow` option closed a symlink-safety gap, alongside a Windows odoc fix and dead-code cleanup.</title><updated>2026-09-20T00:00:00+00:00</updated><content type="html">
+&lt;style&gt;
+    /* Base styles */
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #333; }
+    h1, h2, h3 { margin-top: 1.5em; margin-bottom: 0.5em; color: #1a1a1a; }
+    h1 { font-size: 1.8em; border-bottom: 2px solid #f0f0f0; padding-bottom: 0.3em; }
+    h2 { font-size: 1.4em; }
+    h3 { font-size: 1.2em; color: #444; }
+    p { margin: 0.8em 0; }
+
+    /* Links */
+    a { color: #0366d6; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Code blocks */
+    code { background: #f6f8fa; padding: 2px 6px; border-radius: 3px; font-family: 'SF Mono', Consolas, monospace; font-size: 0.9em; }
+    pre { background: #f6f8fa; padding: 12px; border-radius: 6px; overflow-x: auto; }
+    pre code { background: none; padding: 0; }
+
+    /* Lists */
+    ul, ol { padding-left: 1.5em; margin: 0.8em 0; }
+    li { margin: 0.3em 0; }
+
+    /* Achievement highlights */
+    .achievement { color: #cc6600; font-weight: 600; }
+
+    /* RUMINANT group links */
+    .ruminant-group-link {
+        color: #6b46c1;
+        font-weight: 500;
+        padding: 2px 6px;
+        background: rgba(107, 70, 193, 0.1);
+        border-radius: 3px;
+        text-decoration: none;
+    }
+    .ruminant-group-link:hover {
+        background: rgba(107, 70, 193, 0.2);
+        text-decoration: none;
+    }
+
+    /* Repository links */
+    .repo-inline { color: #0366d6; font-weight: 500; }
+
+    /* Sections */
+    section { margin: 2em 0; }
+
+    /* Tables */
+    table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+    th, td { padding: 8px 12px; border: 1px solid #ddd; text-align: left; }
+    th { background: #f6f8fa; font-weight: 600; }
+    tr:nth-child(even) { background: #f9f9f9; }
+&lt;/style&gt;
+&lt;h2&gt;New Features&lt;/h2&gt;
+
+&lt;li&gt;&lt;a href="https://github.com/ocaml-multicore/eio"&gt;ocaml-multicore/eio&lt;/a&gt;: Added an optional &lt;code&gt;?follow&lt;/code&gt; parameter to &lt;code&gt;Eio.Path.open_in&lt;/code&gt;, &lt;code&gt;with_open_in&lt;/code&gt;, &lt;code&gt;load&lt;/code&gt;, &lt;code&gt;open_out&lt;/code&gt;, &lt;code&gt;with_open_out&lt;/code&gt;, and &lt;code&gt;save&lt;/code&gt;, letting callers refuse to follow a symlink (raising &lt;code&gt;Fs.Symlink&lt;/code&gt;) when it is the final path component, closing the gap left after &lt;code&gt;O_NOFOLLOW&lt;/code&gt; support was added to other path functions, by &lt;a href="https://github.com/talex5"&gt;Thomas Leonard&lt;/a&gt;, requested by &lt;a href="https://github.com/samoht"&gt;Thomas Gazagnaire&lt;/a&gt; (&lt;a href="https://github.com/ocaml-multicore/eio/pull/938"&gt;ocaml-multicore/eio#938&lt;/a&gt;, fixes &lt;a href="https://github.com/ocaml-multicore/eio/issues/899"&gt;ocaml-multicore/eio#899&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Fixed &lt;code&gt;open_in&lt;/code&gt; on Windows to share the same code path as &lt;code&gt;open_out&lt;/code&gt;, resolving a &lt;code&gt;caml_unix_error&lt;/code&gt;/&lt;code&gt;ELOOP&lt;/code&gt; lookup failure caused by &lt;code&gt;eio_windows_stubs.c&lt;/code&gt; redefining &lt;code&gt;ELOOP&lt;/code&gt; to the Winsock error code before the OCaml unix error mapping runs, by &lt;a href="https://github.com/talex5"&gt;Thomas Leonard&lt;/a&gt; (&lt;a href="https://github.com/ocaml-multicore/eio/pull/938"&gt;ocaml-multicore/eio#938&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Added a &lt;code&gt;make docs&lt;/code&gt; target that drives &lt;code&gt;odoc_driver&lt;/code&gt; to build API documentation for &lt;code&gt;eio&lt;/code&gt;, &lt;code&gt;eio_linux&lt;/code&gt;, &lt;code&gt;eio_posix&lt;/code&gt;, &lt;code&gt;eio_windows&lt;/code&gt;, and &lt;code&gt;eio_main&lt;/code&gt; into &lt;code&gt;_build/odoc/&lt;/code&gt;, working around problems seen with &lt;code&gt;dune build @doc-new&lt;/code&gt; (tracked upstream at &lt;a href="https://github.com/ocaml/dune/issues/16363"&gt;ocaml/dune#16363&lt;/a&gt;), by &lt;a href="https://github.com/talex5"&gt;Thomas Leonard&lt;/a&gt; (&lt;a href="https://github.com/ocaml-multicore/eio/pull/939"&gt;ocaml-multicore/eio#939&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Exported &lt;code&gt;Eio_linux.Low_level.Fixed.avail&lt;/code&gt;, previously internal-only, to the public API, by &lt;a href="https://github.com/talex5"&gt;Thomas Leonard&lt;/a&gt; (&lt;a href="https://github.com/ocaml-multicore/eio/pull/940"&gt;ocaml-multicore/eio#940&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Removed dead code found via &lt;code&gt;dead_code_analyzer&lt;/code&gt; — the unused &lt;code&gt;Bench_stat.get_children&lt;/code&gt;, a &lt;code&gt;Promise.id&lt;/code&gt; export lost during a 2021 refactor, and &lt;code&gt;Switch.run_in&lt;/code&gt;/&lt;code&gt;Switch.or_raise&lt;/code&gt; left over from earlier removed features, by &lt;a href="https://github.com/talex5"&gt;Thomas Leonard&lt;/a&gt; (&lt;a href="https://github.com/ocaml-multicore/eio/pull/941"&gt;ocaml-multicore/eio#941&lt;/a&gt;)&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;Group Overview&lt;/h2&gt;
+
+&lt;li&gt;Of the nine repositories in the multicore group, only &lt;a href="https://github.com/ocaml-multicore/eio"&gt;ocaml-multicore/eio&lt;/a&gt; recorded activity for week 38 (2026-09-14 to 2026-09-20); &lt;a href="https://github.com/ocaml-multicore/domainslib"&gt;ocaml-multicore/domainslib&lt;/a&gt;, &lt;a href="https://github.com/ocaml-multicore/ocaml-uring"&gt;ocaml-multicore/ocaml-uring&lt;/a&gt;, &lt;a href="https://github.com/ocaml-multicore/meio"&gt;ocaml-multicore/meio&lt;/a&gt;, &lt;a href="https://github.com/ocaml-multicore/saturn"&gt;ocaml-multicore/saturn&lt;/a&gt;, &lt;a href="https://github.com/ocaml-multicore/eio-trace"&gt;ocaml-multicore/eio-trace&lt;/a&gt;, &lt;a href="https://github.com/ocaml-multicore/picos"&gt;ocaml-multicore/picos&lt;/a&gt;, &lt;a href="https://github.com/ocaml-multicore/kcas"&gt;ocaml-multicore/kcas&lt;/a&gt; and &lt;a href="https://github.com/ocaml-multicore/ocaml-iomux"&gt;ocaml-multicore/ocaml-iomux&lt;/a&gt; had no recorded changes&lt;/li&gt;
+&lt;li&gt;eio's week centered on closing a symlink-safety gap with the &lt;code&gt;?follow&lt;/code&gt; parameter (&lt;a href="https://github.com/ocaml-multicore/eio/pull/938"&gt;ocaml-multicore/eio#938&lt;/a&gt;), a documentation build fix (&lt;a href="https://github.com/ocaml-multicore/eio/pull/939"&gt;ocaml-multicore/eio#939&lt;/a&gt;), a small API export (&lt;a href="https://github.com/ocaml-multicore/eio/pull/940"&gt;ocaml-multicore/eio#940&lt;/a&gt;), and dead-code removal (&lt;a href="https://github.com/ocaml-multicore/eio/pull/941"&gt;ocaml-multicore/eio#941&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Two Windows/posix draft PRs remained under active review: process spawning (&lt;a href="https://github.com/ocaml-multicore/eio/pull/936"&gt;ocaml-multicore/eio#936&lt;/a&gt;) and device mknod support (&lt;a href="https://github.com/ocaml-multicore/eio/pull/911"&gt;ocaml-multicore/eio#911&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Two long-standing issues were closed: the missing &lt;code&gt;~follow&lt;/code&gt; option (&lt;a href="https://github.com/ocaml-multicore/eio/issues/899"&gt;ocaml-multicore/eio#899&lt;/a&gt;) and the portable environment-variable proposal (&lt;a href="https://github.com/ocaml-multicore/eio/issues/922"&gt;ocaml-multicore/eio#922&lt;/a&gt;), the latter resolved via prior work&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;Notable Discussions&lt;/h2&gt;
+
+&lt;li&gt;&lt;a href="https://github.com/talex5"&gt;Thomas Leonard&lt;/a&gt; traced a Windows CI failure in the &lt;code&gt;?follow&lt;/code&gt; PR to &lt;code&gt;eio_windows_stubs.c&lt;/code&gt; redefining &lt;code&gt;ELOOP&lt;/code&gt; to the Winsock error code, which broke &lt;code&gt;caml_unix_error&lt;/code&gt;'s lookup, and to path resolution differences between saving and loading symlinked paths on Windows (&lt;a href="https://github.com/ocaml-multicore/eio/pull/938"&gt;ocaml-multicore/eio#938&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/talex5"&gt;Thomas Leonard&lt;/a&gt; and &lt;a href="https://github.com/avsm"&gt;Anil Madhavapeddy&lt;/a&gt; discussed the design of the draft device-node support, including whether a cross-platform &lt;code&gt;Eio.Path.mknod&lt;/code&gt; wrapper should be added to avoid duplicating tests across backends (&lt;a href="https://github.com/ocaml-multicore/eio/pull/911"&gt;ocaml-multicore/eio#911&lt;/a&gt;)&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;Emerging Trends&lt;/h2&gt;
+
+&lt;li&gt;&lt;a href="https://github.com/ocaml-multicore/eio/pull/936" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;Windows platform parity&lt;/strong&gt;&lt;/a&gt; remained a recurring theme in eio, spanning draft process-spawning support (&lt;a href="https://github.com/ocaml-multicore/eio/pull/936"&gt;ocaml-multicore/eio#936&lt;/a&gt;), the Windows-specific &lt;code&gt;ELOOP&lt;/code&gt; fix for symlink handling (&lt;a href="https://github.com/ocaml-multicore/eio/pull/938"&gt;ocaml-multicore/eio#938&lt;/a&gt;), and a Windows path-escaping fix in the odoc build (&lt;a href="https://github.com/ocaml-multicore/eio/pull/939"&gt;ocaml-multicore/eio#939&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/ocaml-multicore/eio/pull/938" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;Cross-platform filesystem API hardening&lt;/strong&gt;&lt;/a&gt; continued with the &lt;code&gt;?follow&lt;/code&gt; parameter addition (&lt;a href="https://github.com/ocaml-multicore/eio/pull/938"&gt;ocaml-multicore/eio#938&lt;/a&gt;) following on from earlier &lt;code&gt;O_NOFOLLOW&lt;/code&gt; work, and the in-progress device mknod support (&lt;a href="https://github.com/ocaml-multicore/eio/pull/911"&gt;ocaml-multicore/eio#911&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Routine &lt;a href="https://github.com/ocaml-multicore/eio/pull/941" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;codebase maintenance&lt;/strong&gt;&lt;/a&gt; through dead-code removal guided by static analysis tooling (&lt;a href="https://github.com/ocaml-multicore/eio/pull/941"&gt;ocaml-multicore/eio#941&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;The other eight repositories in the group (domainslib, ocaml-uring, meio, saturn, eio-trace, picos, kcas, ocaml-iomux) had no recorded activity this week&lt;/li&gt;
+&lt;/ul&gt;
+</content><link href="https://thicket.dev/"/><summary>Activity this week was confined to ocaml-multicore/eio: a `?follow` option closed a symlink-safety gap, alongside a Windows odoc fix and dead-code cleanup.</summary><published>2026-09-20T00:00:00+00:00</published></entry><entry><id>https://thicket.dev/groups/multicore/2026/week-37</id><title>Week 37, 2026: Activity this week was confined to ocaml-multicore/eio: Windows rename/NT-path fixes merged and an eio_linux spawn bug was traced to an upstream io_uring kernel issue.</title><updated>2026-09-13T00:00:00+00:00</updated><content type="html">
 &lt;style&gt;
     /* Base styles */
     body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #333; }

@@ -1,5 +1,212 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><id>https://thicket.dev/feeds/repos/ocaml-opam-repository.xml</id><title>ocaml/opam-repository (Weekly)</title><updated>2026-09-13T00:00:00+00:00</updated><author><name>Anil Madhavapeddy</name><email>anil@recoil.org</email></author><link href="https://thicket.dev/feeds/repos/ocaml-opam-repository.xml" rel="self"/><link href="https://thicket.dev/" rel="alternate"/><generator uri="https://lkiesow.github.io/python-feedgen" version="1.0.0">python-feedgen</generator><subtitle>Weekly activity reports for ocaml/opam-repository</subtitle><entry><id>https://thicket.dev/repos/ocaml-opam-repository/2026/week-37</id><title>Week 37, 2026: x509 1.2.0's breaking release cascades through tls, dns, and letsencrypt; opam 2.6.0~rc1 and tyxml 5.0.0 also land.</title><updated>2026-09-13T00:00:00+00:00</updated><content type="html">
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><id>https://thicket.dev/feeds/repos/ocaml-opam-repository.xml</id><title>ocaml/opam-repository (Weekly)</title><updated>2026-10-04T00:00:00+00:00</updated><author><name>Anil Madhavapeddy</name><email>anil@recoil.org</email></author><link href="https://thicket.dev/feeds/repos/ocaml-opam-repository.xml" rel="self"/><link href="https://thicket.dev/" rel="alternate"/><generator uri="https://lkiesow.github.io/python-feedgen" version="1.0.0">python-feedgen</generator><subtitle>Weekly activity reports for ocaml/opam-repository</subtitle><entry><id>https://thicket.dev/repos/ocaml-opam-repository/2026/week-40</id><title>Week 40, 2026: New ohttp/bhttp, jack, rake and reeve packages landed alongside a systematic license-field backfill and a windtrap 0.2.0 breaking rewrite.</title><updated>2026-10-04T00:00:00+00:00</updated><content type="html">
+&lt;style&gt;
+    /* Base styles */
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #333; }
+    h1, h2, h3 { margin-top: 1.5em; margin-bottom: 0.5em; color: #1a1a1a; }
+    h1 { font-size: 1.8em; border-bottom: 2px solid #f0f0f0; padding-bottom: 0.3em; }
+    h2 { font-size: 1.4em; }
+    h3 { font-size: 1.2em; color: #444; }
+    p { margin: 0.8em 0; }
+
+    /* Links */
+    a { color: #0366d6; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Code blocks */
+    code { background: #f6f8fa; padding: 2px 6px; border-radius: 3px; font-family: 'SF Mono', Consolas, monospace; font-size: 0.9em; }
+    pre { background: #f6f8fa; padding: 12px; border-radius: 6px; overflow-x: auto; }
+    pre code { background: none; padding: 0; }
+
+    /* Lists */
+    ul, ol { padding-left: 1.5em; margin: 0.8em 0; }
+    li { margin: 0.3em 0; }
+
+    /* Achievement highlights */
+    .achievement { color: #cc6600; font-weight: 600; }
+
+    /* RUMINANT group links */
+    .ruminant-group-link {
+        color: #6b46c1;
+        font-weight: 500;
+        padding: 2px 6px;
+        background: rgba(107, 70, 193, 0.1);
+        border-radius: 3px;
+        text-decoration: none;
+    }
+    .ruminant-group-link:hover {
+        background: rgba(107, 70, 193, 0.2);
+        text-decoration: none;
+    }
+
+    /* Repository links */
+    .repo-inline { color: #0366d6; font-weight: 500; }
+
+    /* Sections */
+    section { margin: 2em 0; }
+
+    /* Tables */
+    table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+    th, td { padding: 8px 12px; border: 1px solid #ddd; text-align: left; }
+    th { background: #f6f8fa; font-weight: 600; }
+    tr:nth-child(even) { background: #f9f9f9; }
+&lt;/style&gt;
+&lt;h2&gt;Summary&lt;/h2&gt;
+A dune 3.25.0~alpha0 draft and two conflicting ordma re-submissions remain open, while package releases and license cleanup dominated merged work.&lt;/p&gt;
+
+&lt;h2&gt;Activity&lt;/h2&gt;
+
+&lt;li&gt;A draft &lt;a href="https://github.com/ocaml/opam-repository/issues/30850" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;dune 3.25.0~alpha0&lt;/strong&gt;&lt;/a&gt; release covering 16 packages is open but unmerged, bundling breaking changes such as rejecting &lt;code&gt;:&lt;/code&gt; in context names and making generated files read-only by default, from &lt;a href="https://github.com/shonfeder"&gt;Shon Feder&lt;/a&gt; (&lt;a href="https://github.com/ocaml/opam-repository/issues/30850"&gt;#30850&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;A new &lt;a href="https://github.com/ocaml/opam-repository/issues/30854" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;kavel 0.1.0&lt;/strong&gt;&lt;/a&gt; package (client for the Kavel AI image API) from &lt;a href="https://github.com/hanshs474"&gt;@hanshs474&lt;/a&gt; is open and unreviewed (&lt;a href="https://github.com/ocaml/opam-repository/issues/30854"&gt;#30854&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Two competing &lt;a href="https://github.com/ocaml/opam-repository/issues/30260" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;ordma 0.0.6&lt;/strong&gt;&lt;/a&gt; submissions remain open and both fail CI with the same &lt;code&gt;git describe&lt;/code&gt;-in-sandbox syntax error, one from &lt;a href="https://github.com/kit-ty-kate"&gt;Kate&lt;/a&gt; and one from &lt;a href="https://github.com/toolslive"&gt;Romain Slootmaekers&lt;/a&gt;, flagged by &lt;a href="https://github.com/jmid"&gt;Jan Midtgaard&lt;/a&gt; as overlapping (&lt;a href="https://github.com/ocaml/opam-repository/issues/30260"&gt;#30260&lt;/a&gt;, &lt;a href="https://github.com/ocaml/opam-repository/issues/30834"&gt;#30834&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;The &lt;a href="https://github.com/ocaml/opam-repository/issues/30830" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;audio/multimedia cluster&lt;/strong&gt;&lt;/a&gt; from &lt;a href="https://github.com/toots"&gt;Romain Beauxis&lt;/a&gt; landed &lt;code&gt;mm.0.8.7&lt;/code&gt;, 8 &lt;code&gt;ocaml-ffmpeg&lt;/code&gt; packages at 1.4.0, &lt;code&gt;miniyaml.0.1.0&lt;/code&gt; and &lt;code&gt;jack.0.1.0&lt;/code&gt;, with &lt;code&gt;bjack&lt;/code&gt; deprecated in the same sweep (&lt;a href="https://github.com/ocaml/opam-repository/issues/30830"&gt;#30830&lt;/a&gt;, &lt;a href="https://github.com/ocaml/opam-repository/issues/30829"&gt;#30829&lt;/a&gt;, &lt;a href="https://github.com/ocaml/opam-repository/issues/30831"&gt;#30831&lt;/a&gt;, &lt;a href="https://github.com/ocaml/opam-repository/issues/30832"&gt;#30832&lt;/a&gt;, &lt;a href="https://github.com/ocaml/opam-repository/issues/30836"&gt;#30836&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;The &lt;a href="https://github.com/ocaml/opam-repository/issues/30843" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;elm-playground&lt;/strong&gt;&lt;/a&gt; suite from &lt;a href="https://github.com/aryx"&gt;Yoann Padioleau&lt;/a&gt; went through six point releases in-PR (0.3.0 through 0.3.6) resolving dune double-bounds, Windows platform exclusions and CI flakiness across 14 packages, merged after review from &lt;a href="https://github.com/jmid"&gt;Jan Midtgaard&lt;/a&gt; and CI fixes from &lt;a href="https://github.com/mtelvers"&gt;Mark Elvers&lt;/a&gt; (&lt;a href="https://github.com/ocaml/opam-repository/issues/30843"&gt;#30843&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/ocaml/opam-repository/issues/30838" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;Robur/MirageOS releases&lt;/strong&gt;&lt;/a&gt; from &lt;a href="https://github.com/dinosaure"&gt;Calascibetta Romain&lt;/a&gt; covered &lt;code&gt;decompress&lt;/code&gt; 1.6.1, &lt;code&gt;mkernel&lt;/code&gt; 0.0.5, &lt;code&gt;httpcats&lt;/code&gt; 0.3.3 and &lt;code&gt;mrmime&lt;/code&gt; 0.8.0 (&lt;a href="https://github.com/ocaml/opam-repository/issues/30838"&gt;#30838&lt;/a&gt;, &lt;a href="https://github.com/ocaml/opam-repository/issues/30840"&gt;#30840&lt;/a&gt;, &lt;a href="https://github.com/ocaml/opam-repository/issues/30839"&gt;#30839&lt;/a&gt;, &lt;a href="https://github.com/ocaml/opam-repository/issues/30821"&gt;#30821&lt;/a&gt;), alongside &lt;code&gt;tally&lt;/code&gt;/&lt;code&gt;tally-mkernel&lt;/code&gt;/&lt;code&gt;tally-mnet&lt;/code&gt; 0.0.2 from &lt;a href="https://github.com/hannesm"&gt;Hannes Mehnert&lt;/a&gt; (&lt;a href="https://github.com/ocaml/opam-repository/issues/30828"&gt;#30828&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/ocaml/opam-repository/issues/30826" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;Verification-tooling releases&lt;/strong&gt;&lt;/a&gt; included &lt;code&gt;cvc5.1.3.0-3&lt;/code&gt; and &lt;code&gt;smtml.0.31.0&lt;/code&gt; from &lt;a href="https://github.com/filipeom"&gt;Filipe Marques&lt;/a&gt; (&lt;a href="https://github.com/ocaml/opam-repository/issues/30826"&gt;#30826&lt;/a&gt;, &lt;a href="https://github.com/ocaml/opam-repository/issues/30846"&gt;#30846&lt;/a&gt;), &lt;code&gt;bitwuzla-cxx.0.9.1&lt;/code&gt; from &lt;a href="https://github.com/recoules"&gt;Frédéric Recoules&lt;/a&gt; (&lt;a href="https://github.com/ocaml/opam-repository/issues/30822"&gt;#30822&lt;/a&gt;), &lt;code&gt;rocq 9.3.0&lt;/code&gt;/&lt;code&gt;rocq-stdlib 9.2.0&lt;/code&gt; with a new &lt;code&gt;--relocatable&lt;/code&gt; runtime from &lt;a href="https://github.com/gares"&gt;Enrico Tassi&lt;/a&gt; (&lt;a href="https://github.com/ocaml/opam-repository/issues/30776"&gt;#30776&lt;/a&gt;), and Catala 1.3.0 (&lt;code&gt;catala&lt;/code&gt;, &lt;code&gt;catala-lsp&lt;/code&gt;, &lt;code&gt;catala-format&lt;/code&gt;) from &lt;a href="https://github.com/vincent-botbol"&gt;vbot&lt;/a&gt; (&lt;a href="https://github.com/ocaml/opam-repository/issues/30842"&gt;#30842&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/ocaml/opam-repository/issues/30820" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;Post-quantum/crypto packages&lt;/strong&gt;&lt;/a&gt; continued expanding via &lt;code&gt;mldsa&lt;/code&gt;/&lt;code&gt;mlkem&lt;/code&gt;/&lt;code&gt;slhdsa.0.2.0&lt;/code&gt; and &lt;code&gt;hpke.0.4.0&lt;/code&gt; from &lt;a href="https://github.com/thevilledev"&gt;Ville Vesilehto&lt;/a&gt; (&lt;a href="https://github.com/ocaml/opam-repository/issues/30820"&gt;#30820&lt;/a&gt;, &lt;a href="https://github.com/ocaml/opam-repository/issues/30858"&gt;#30858&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;The &lt;a href="https://github.com/ocaml/opam-repository/issues/30855" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;OCaml 5.6 branch cut&lt;/strong&gt;&lt;/a&gt; was reflected in the repository by pointing &lt;code&gt;ocaml-compiler.5.6&lt;/code&gt; and &lt;code&gt;ocaml-variants.5.6.0+trunk&lt;/code&gt; at the new branch, from &lt;a href="https://github.com/Octachron"&gt;Florian Angeletti&lt;/a&gt; (&lt;a href="https://github.com/ocaml/opam-repository/issues/30855"&gt;#30855&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Other releases merged this week: &lt;code&gt;dream-html&lt;/code&gt; 4.0.0 and a follow-up OCaml lower-bound fix (&lt;a href="https://github.com/ocaml/opam-repository/issues/30825"&gt;#30825&lt;/a&gt;, &lt;a href="https://github.com/ocaml/opam-repository/issues/30852"&gt;#30852&lt;/a&gt;), &lt;code&gt;docfd.13.1.2&lt;/code&gt; (&lt;a href="https://github.com/ocaml/opam-repository/issues/30856"&gt;#30856&lt;/a&gt;), &lt;code&gt;mutaml.0.4&lt;/code&gt; (&lt;a href="https://github.com/ocaml/opam-repository/issues/30861"&gt;#30861&lt;/a&gt;), &lt;code&gt;shakuhachi&lt;/code&gt; 0.4.0 with a tarball-location correction (&lt;a href="https://github.com/ocaml/opam-repository/issues/30859"&gt;#30859&lt;/a&gt;), &lt;code&gt;mariadb.2.2.0&lt;/code&gt; (&lt;a href="https://github.com/ocaml/opam-repository/issues/30837"&gt;#30837&lt;/a&gt;), &lt;code&gt;hegel&lt;/code&gt; property-testing packages 0.25.0 (&lt;a href="https://github.com/ocaml/opam-repository/issues/30845"&gt;#30845&lt;/a&gt;), &lt;code&gt;ocurrent&lt;/code&gt; 0.8.0 (10 packages) (&lt;a href="https://github.com/ocaml/opam-repository/issues/30827"&gt;#30827&lt;/a&gt;), &lt;code&gt;ocaml-protoc-plugin&lt;/code&gt; 6.3.0 (&lt;a href="https://github.com/ocaml/opam-repository/issues/30816"&gt;#30816&lt;/a&gt;), &lt;code&gt;ocsipersist&lt;/code&gt; 3.1.2 (8 packages, first release targeting Ocsigen Server 8) and its lwt lower-bound follow-up (&lt;a href="https://github.com/ocaml/opam-repository/issues/30819"&gt;#30819&lt;/a&gt;, &lt;a href="https://github.com/ocaml/opam-repository/issues/30812"&gt;#30812&lt;/a&gt;), &lt;code&gt;segmap.20260927&lt;/code&gt; (&lt;a href="https://github.com/ocaml/opam-repository/issues/30823"&gt;#30823&lt;/a&gt;), &lt;code&gt;linol&lt;/code&gt; 0.12 (&lt;a href="https://github.com/ocaml/opam-repository/issues/30810"&gt;#30810&lt;/a&gt;), and Frama-C/Frama-Clang 0.0.20 (&lt;a href="https://github.com/ocaml/opam-repository/issues/30680"&gt;#30680&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Repository-hygiene PRs moved the &lt;code&gt;ppx_mixins&lt;/code&gt;/&lt;code&gt;soteria&lt;/code&gt; source repository from &lt;code&gt;soteria-tools&lt;/code&gt; to &lt;a href="https://github.com/giltho"&gt;Sacha Ayoun&lt;/a&gt;'s fork after the upstream repo went private (&lt;a href="https://github.com/ocaml/opam-repository/issues/30833"&gt;#30833&lt;/a&gt;, &lt;a href="https://github.com/ocaml/opam-repository/issues/30841"&gt;#30841&lt;/a&gt;)&lt;/li&gt;
+&lt;/ul&gt;
+</content><link href="https://thicket.dev/"/><summary>New ohttp/bhttp, jack, rake and reeve packages landed alongside a systematic license-field backfill and a windtrap 0.2.0 breaking rewrite.</summary><published>2026-10-04T00:00:00+00:00</published></entry><entry><id>https://thicket.dev/repos/ocaml-opam-repository/2026/week-39</id><title>Week 39, 2026: Ocsigen Server 8.0.0's module rename rippled through ocsipersist, while Eio 1.6, windtrap 0.2.0, and new post-quantum crypto packages landed.</title><updated>2026-09-27T00:00:00+00:00</updated><content type="html">
+&lt;style&gt;
+    /* Base styles */
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #333; }
+    h1, h2, h3 { margin-top: 1.5em; margin-bottom: 0.5em; color: #1a1a1a; }
+    h1 { font-size: 1.8em; border-bottom: 2px solid #f0f0f0; padding-bottom: 0.3em; }
+    h2 { font-size: 1.4em; }
+    h3 { font-size: 1.2em; color: #444; }
+    p { margin: 0.8em 0; }
+
+    /* Links */
+    a { color: #0366d6; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Code blocks */
+    code { background: #f6f8fa; padding: 2px 6px; border-radius: 3px; font-family: 'SF Mono', Consolas, monospace; font-size: 0.9em; }
+    pre { background: #f6f8fa; padding: 12px; border-radius: 6px; overflow-x: auto; }
+    pre code { background: none; padding: 0; }
+
+    /* Lists */
+    ul, ol { padding-left: 1.5em; margin: 0.8em 0; }
+    li { margin: 0.3em 0; }
+
+    /* Achievement highlights */
+    .achievement { color: #cc6600; font-weight: 600; }
+
+    /* RUMINANT group links */
+    .ruminant-group-link {
+        color: #6b46c1;
+        font-weight: 500;
+        padding: 2px 6px;
+        background: rgba(107, 70, 193, 0.1);
+        border-radius: 3px;
+        text-decoration: none;
+    }
+    .ruminant-group-link:hover {
+        background: rgba(107, 70, 193, 0.2);
+        text-decoration: none;
+    }
+
+    /* Repository links */
+    .repo-inline { color: #0366d6; font-weight: 500; }
+
+    /* Sections */
+    section { margin: 2em 0; }
+
+    /* Tables */
+    table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+    th, td { padding: 8px 12px; border: 1px solid #ddd; text-align: left; }
+    th { background: #f6f8fa; font-weight: 600; }
+    tr:nth-child(even) { background: #f9f9f9; }
+&lt;/style&gt;
+&lt;h2&gt;Summary&lt;/h2&gt;
+Ocsigen Server 8.0.0's module rename cascaded into ocsipersist bound fixes, alongside sail, rocq, and depexts portability work across distros.&lt;/p&gt;
+
+&lt;h2&gt;Activity&lt;/h2&gt;
+
+&lt;li&gt;Several release PRs opened in the final days of the week were still pending merge as the week closed: zmq/zmq-async/zmq-eio/zmq-lwt 6.0.0 fixing Eio multipart sending and EINTR handling (&lt;a href="https://github.com/ocaml/opam-repository/pull/30824"&gt;#30824&lt;/a&gt;, &lt;a href="https://github.com/andersfugmann"&gt;Anders Peter Fugmann&lt;/a&gt;), dream-html 4.0.0 (&lt;a href="https://github.com/ocaml/opam-repository/pull/30825"&gt;#30825&lt;/a&gt;, &lt;a href="https://github.com/yawaramin"&gt;Yawar Amin&lt;/a&gt;), bitwuzla-cxx 0.9.1 (&lt;a href="https://github.com/ocaml/opam-repository/pull/30822"&gt;#30822&lt;/a&gt;, &lt;a href="https://github.com/recoules"&gt;Frédéric Recoules&lt;/a&gt;), the new segmap package (&lt;a href="https://github.com/ocaml/opam-repository/pull/30823"&gt;#30823&lt;/a&gt;, &lt;a href="https://github.com/fpottier"&gt;François Pottier&lt;/a&gt;), and three post-quantum crypto packages at 0.2.0 (&lt;a href="https://github.com/ocaml/opam-repository/pull/30820"&gt;#30820&lt;/a&gt;, &lt;a href="https://github.com/thevilledev"&gt;Ville Vesilehto&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;yices2's GCC 15 build fix remains open while reviewers debate whether a dedicated &lt;code&gt;conf-gmp-static&lt;/code&gt; package should be split out rather than modifying the widely-shared &lt;code&gt;conf-gmp&lt;/code&gt; (&lt;a href="https://github.com/ocaml/opam-repository/pull/30785"&gt;#30785&lt;/a&gt;, &lt;a href="https://github.com/Kakadu"&gt;Dmitrii Kosarev&lt;/a&gt;, with &lt;a href="https://github.com/mtelvers"&gt;Mark Elvers&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;mysql8's depexts fix for Debian dropping MySQL in favour of MariaDB remains a draft (&lt;a href="https://github.com/ocaml/opam-repository/pull/30808"&gt;#30808&lt;/a&gt;, &lt;a href="https://github.com/Kakadu"&gt;Dmitrii Kosarev&lt;/a&gt;), as does randoml's OCaml 5 compatibility fix, blocked on a &lt;code&gt;caml/compact.h&lt;/code&gt; header removed by the multicore runtime (&lt;a href="https://github.com/ocaml/opam-repository/pull/30751"&gt;#30751&lt;/a&gt;, &lt;a href="https://github.com/Kakadu"&gt;Dmitrii Kosarev&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;The ocsigenserver 8.0.0 module-renaming release (&lt;a href="https://github.com/ocaml/opam-repository/pull/30806"&gt;#30806&lt;/a&gt;) triggered a cascade of bound fixes: ocsipersist's 3.1.1 attempt was withdrawn in favour of 3.1.2 after CI found DBM test portability issues (&lt;a href="https://github.com/ocaml/opam-repository/pull/30818"&gt;#30818&lt;/a&gt;, &lt;a href="https://github.com/ocaml/opam-repository/pull/30819"&gt;#30819&lt;/a&gt;, &lt;a href="https://github.com/balat"&gt;Vincent Balat&lt;/a&gt;), and an &lt;code&gt;ocsigenserver &lt; 8.0.0&lt;/code&gt; upper bound was folded into the main release rather than shipped separately (&lt;a href="https://github.com/ocaml/opam-repository/pull/30809"&gt;#30809&lt;/a&gt;, &lt;a href="https://github.com/ocaml/opam-repository/pull/30812"&gt;#30812&lt;/a&gt;, &lt;a href="https://github.com/ocaml/opam-repository/pull/30811"&gt;#30811&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;rocq 9.3.0 and rocq-stdlib 9.2.0 saw back-and-forth between &lt;a href="https://github.com/gares"&gt;Enrico Tassi&lt;/a&gt;, &lt;a href="https://github.com/silene"&gt;Guillaume Melquiond&lt;/a&gt;, and &lt;a href="https://github.com/proux01"&gt;Pierre Roux&lt;/a&gt; over which repository should hold the stdlib package, plus a FreeBSD build failure later confirmed as a known upstream issue (&lt;a href="https://github.com/ocaml/opam-repository/pull/30776"&gt;#30776&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;hegel's 0.23.0 release was closed after CI failures that &lt;a href="https://github.com/mtelvers"&gt;Mark Elvers&lt;/a&gt; traced to domain-pool exhaustion on 128-core-plus CI machines exceeding OCaml's &lt;code&gt;Max_domains&lt;/code&gt; limit (&lt;a href="https://github.com/ocaml/opam-repository/pull/30789"&gt;#30789&lt;/a&gt;), fixed in the follow-up 0.24.1 release (&lt;a href="https://github.com/ocaml/opam-repository/pull/30805"&gt;#30805&lt;/a&gt;, &lt;a href="https://github.com/echoumcp1"&gt;Ethan Chou&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;frama-clang 0.0.20 needed several rounds of depexts fixes for Clang 21/22 across openSUSE, Alpine and FreeBSD, diagnosed largely by &lt;a href="https://github.com/mtelvers"&gt;Mark Elvers&lt;/a&gt; and applied by &lt;a href="https://github.com/vprevosto"&gt;Virgile Prevosto&lt;/a&gt; and &lt;a href="https://github.com/AllanBlanchard"&gt;Allan Blanchard&lt;/a&gt; (&lt;a href="https://github.com/ocaml/opam-repository/pull/30680"&gt;#30680&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Package archival and maintenance continued: tip-parser, cconv and bigstring were marked unmaintained (&lt;a href="https://github.com/ocaml/opam-repository/pull/30750"&gt;#30750&lt;/a&gt;, &lt;a href="https://github.com/Kakadu"&gt;Dmitrii Kosarev&lt;/a&gt;, with &lt;a href="https://github.com/c-cube"&gt;Simon Cruanes&lt;/a&gt;), ocamldiff 1.1 got a &lt;code&gt;maintenance-intent&lt;/code&gt; after &lt;a href="https://github.com/zoggy"&gt;Zoggy&lt;/a&gt; signed off (&lt;a href="https://github.com/ocaml/opam-repository/pull/30743"&gt;#30743&lt;/a&gt;), janestreet_cpuid v0.17.0 was marked unavailable as OxCaml-only (&lt;a href="https://github.com/ocaml/opam-repository/pull/30734"&gt;#30734&lt;/a&gt;, &lt;a href="https://github.com/Kakadu"&gt;Dmitrii Kosarev&lt;/a&gt;, &lt;a href="https://github.com/raphael-proust"&gt;Raphaël Proust&lt;/a&gt;), and openai-gym was scheduled for archival (&lt;a href="https://github.com/ocaml/opam-repository/pull/30719"&gt;#30719&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;License metadata was backfilled for five older packages (ISO8601, bigstring, cconv, choice, dataframe) under the ongoing tracking issue #18343 (&lt;a href="https://github.com/ocaml/opam-repository/pull/30804"&gt;#30804&lt;/a&gt;, &lt;a href="https://github.com/jmes2build"&gt;James Lee&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;conf-automake and conf-libtool depexts were fixed for RHEL/CentOS and SUSE families, surfaced by libdash 0.5.2's autoreconf build (&lt;a href="https://github.com/ocaml/opam-repository/pull/30791"&gt;#30791&lt;/a&gt;, &lt;a href="https://github.com/ocaml/opam-repository/pull/30792"&gt;#30792&lt;/a&gt;, &lt;a href="https://github.com/mgree"&gt;Michael Greenberg&lt;/a&gt;, &lt;a href="https://github.com/mtelvers"&gt;Mark Elvers&lt;/a&gt;), and conf-dbm gained SUSE/openSUSE support (&lt;a href="https://github.com/ocaml/opam-repository/pull/30811"&gt;#30811&lt;/a&gt;, &lt;a href="https://github.com/jmid"&gt;Jan Midtgaard&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Routine package releases merged smoothly, including cascade 1.2.0 and 1.2.1 (&lt;a href="https://github.com/ocaml/opam-repository/pull/30787"&gt;#30787&lt;/a&gt;, &lt;a href="https://github.com/ocaml/opam-repository/pull/30799"&gt;#30799&lt;/a&gt;, &lt;a href="https://github.com/samoht"&gt;Thomas Gazagnaire&lt;/a&gt;), happy-eyeballs 2.0.2, utcp 0.0.9 and albatross 2.8.2 (&lt;a href="https://github.com/ocaml/opam-repository/pull/30800"&gt;#30800&lt;/a&gt;, &lt;a href="https://github.com/ocaml/opam-repository/pull/30796"&gt;#30796&lt;/a&gt;, &lt;a href="https://github.com/ocaml/opam-repository/pull/30784"&gt;#30784&lt;/a&gt;, &lt;a href="https://github.com/hannesm"&gt;Hannes Mehnert&lt;/a&gt;), mcrunch 0.0.4/0.0.5 with Windows support fixes and flux 0.0.1~beta8 (&lt;a href="https://github.com/ocaml/opam-repository/pull/30783"&gt;#30783&lt;/a&gt;, &lt;a href="https://github.com/ocaml/opam-repository/pull/30786"&gt;#30786&lt;/a&gt;, &lt;a href="https://github.com/ocaml/opam-repository/pull/30779"&gt;#30779&lt;/a&gt;, &lt;a href="https://github.com/dinosaure"&gt;Calascibetta Romain&lt;/a&gt;), nel 1.0.1 with a license fix (&lt;a href="https://github.com/ocaml/opam-repository/pull/30782"&gt;#30782&lt;/a&gt;, &lt;a href="https://github.com/xvw"&gt;Xavier Van de Woestyne&lt;/a&gt;), verdict 0.1.4 (&lt;a href="https://github.com/ocaml/opam-repository/pull/30773"&gt;#30773&lt;/a&gt;, &lt;a href="https://github.com/jonesmelton"&gt;Jones Melton&lt;/a&gt;), and ozstd 0.2 with new &lt;code&gt;bytes&lt;/code&gt; bindings (&lt;a href="https://github.com/ocaml/opam-repository/pull/30777"&gt;#30777&lt;/a&gt;, &lt;a href="https://github.com/dx3mod"&gt;Михаил&lt;/a&gt;)&lt;/li&gt;
+&lt;/ul&gt;
+</content><link href="https://thicket.dev/"/><summary>Ocsigen Server 8.0.0's module rename rippled through ocsipersist, while Eio 1.6, windtrap 0.2.0, and new post-quantum crypto packages landed.</summary><published>2026-09-27T00:00:00+00:00</published></entry><entry><id>https://thicket.dev/repos/ocaml-opam-repository/2026/week-38</id><title>Week 38, 2026: opam 2.6.0 was self-published to the repository alongside a cluster of new cryptography packages and MCP tooling releases.</title><updated>2026-09-20T00:00:00+00:00</updated><content type="html">
+&lt;style&gt;
+    /* Base styles */
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #333; }
+    h1, h2, h3 { margin-top: 1.5em; margin-bottom: 0.5em; color: #1a1a1a; }
+    h1 { font-size: 1.8em; border-bottom: 2px solid #f0f0f0; padding-bottom: 0.3em; }
+    h2 { font-size: 1.4em; }
+    h3 { font-size: 1.2em; color: #444; }
+    p { margin: 0.8em 0; }
+
+    /* Links */
+    a { color: #0366d6; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Code blocks */
+    code { background: #f6f8fa; padding: 2px 6px; border-radius: 3px; font-family: 'SF Mono', Consolas, monospace; font-size: 0.9em; }
+    pre { background: #f6f8fa; padding: 12px; border-radius: 6px; overflow-x: auto; }
+    pre code { background: none; padding: 0; }
+
+    /* Lists */
+    ul, ol { padding-left: 1.5em; margin: 0.8em 0; }
+    li { margin: 0.3em 0; }
+
+    /* Achievement highlights */
+    .achievement { color: #cc6600; font-weight: 600; }
+
+    /* RUMINANT group links */
+    .ruminant-group-link {
+        color: #6b46c1;
+        font-weight: 500;
+        padding: 2px 6px;
+        background: rgba(107, 70, 193, 0.1);
+        border-radius: 3px;
+        text-decoration: none;
+    }
+    .ruminant-group-link:hover {
+        background: rgba(107, 70, 193, 0.2);
+        text-decoration: none;
+    }
+
+    /* Repository links */
+    .repo-inline { color: #0366d6; font-weight: 500; }
+
+    /* Sections */
+    section { margin: 2em 0; }
+
+    /* Tables */
+    table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+    th, td { padding: 8px 12px; border: 1px solid #ddd; text-align: left; }
+    th { background: #f6f8fa; font-weight: 600; }
+    tr:nth-child(even) { background: #f9f9f9; }
+&lt;/style&gt;
+&lt;h2&gt;Summary&lt;/h2&gt;
+Newly opened PRs cover a post-quantum crypto suite and a rocq 9.3.0 release, while Kakadu worked through a batch of OCaml-5 compatibility fixes.&lt;/p&gt;
+
+&lt;h2&gt;Activity&lt;/h2&gt;
+
+&lt;li&gt;Newly opened PRs awaiting merge include a &lt;a href="https://github.com/ocaml/opam-repository/pull/30778" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;post-quantum crypto package trio&lt;/strong&gt;&lt;/a&gt; &lt;code&gt;mldsa&lt;/code&gt;/&lt;code&gt;mlkem&lt;/code&gt;/&lt;code&gt;slhdsa&lt;/code&gt; (FIPS 203/204/205) from &lt;a href="https://github.com/thevilledev"&gt;Ville Vesilehto&lt;/a&gt; (&lt;a href="https://github.com/ocaml/opam-repository/pull/30778"&gt;#30778&lt;/a&gt;), an updated &lt;code&gt;rocq&lt;/code&gt; 9.3.0/&lt;code&gt;rocq-stdlib&lt;/code&gt; 9.2.0 release under discussion with &lt;a href="https://github.com/SkySkimmer"&gt;Gaëtan Gilbert&lt;/a&gt; about the &lt;code&gt;--relocatable&lt;/code&gt; build flag by &lt;a href="https://github.com/gares"&gt;Enrico Tassi&lt;/a&gt; (&lt;a href="https://github.com/ocaml/opam-repository/pull/30776"&gt;#30776&lt;/a&gt;), an autotools fix for &lt;code&gt;ollvm&lt;/code&gt; still being debugged across FreeBSD and Cygwin by &lt;a href="https://github.com/Kakadu"&gt;Dmitrii Kosarev&lt;/a&gt; (&lt;a href="https://github.com/ocaml/opam-repository/pull/30741"&gt;#30741&lt;/a&gt;), and maintenance-intent proposals for &lt;code&gt;tip-parser&lt;/code&gt; and &lt;code&gt;randoml&lt;/code&gt; from Kakadu (&lt;a href="https://github.com/ocaml/opam-repository/pull/30750"&gt;#30750&lt;/a&gt;, &lt;a href="https://github.com/ocaml/opam-repository/pull/30751"&gt;#30751&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/Kakadu"&gt;Dmitrii Kosarev&lt;/a&gt; worked through a batch of OCaml-5 compatibility fixes and archival proposals, merging bound fixes for &lt;code&gt;synopsis&lt;/code&gt; (&lt;a href="https://github.com/ocaml/opam-repository/pull/30752"&gt;#30752&lt;/a&gt;), &lt;code&gt;cohttp_async_websocket&lt;/code&gt; (&lt;a href="https://github.com/ocaml/opam-repository/pull/30754"&gt;#30754&lt;/a&gt;), &lt;code&gt;ocamlmig&lt;/code&gt;'s cmdliner bound (&lt;a href="https://github.com/ocaml/opam-repository/pull/30742"&gt;#30742&lt;/a&gt;), &lt;code&gt;Gadelac&lt;/code&gt; (&lt;a href="https://github.com/ocaml/opam-repository/pull/30733"&gt;#30733&lt;/a&gt;), and &lt;code&gt;earlybird&lt;/code&gt; 4.11 (&lt;a href="https://github.com/ocaml/opam-repository/pull/30735"&gt;#30735&lt;/a&gt;), while also releasing &lt;code&gt;ppx_optcomp_nobase&lt;/code&gt; 0.17.1 (&lt;a href="https://github.com/ocaml/opam-repository/pull/30744"&gt;#30744&lt;/a&gt;) and an &lt;code&gt;ocamldiff&lt;/code&gt; maintenance-intent (&lt;a href="https://github.com/ocaml/opam-repository/pull/30743"&gt;#30743&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;The &lt;code&gt;janestreet_cpuid.v0.17.0&lt;/code&gt; package was found to rely on the OxCaml-only &lt;code&gt;caml_alloc_local&lt;/code&gt; runtime function, with &lt;a href="https://github.com/jmid"&gt;Jan Midtgaard&lt;/a&gt; and &lt;a href="https://github.com/Kakadu"&gt;Dmitrii Kosarev&lt;/a&gt; tracing a compile-time-vs-runtime failure split across GCC versions, and &lt;a href="https://github.com/avsm"&gt;Anil Madhavapeddy&lt;/a&gt; flagging the potential impact on &lt;a href="https://github.com/oxcaml/opam-repository"&gt;oxcaml/opam-repository&lt;/a&gt; (&lt;a href="https://github.com/ocaml/opam-repository/pull/30734"&gt;#30734&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/mtelvers"&gt;Mark Elvers&lt;/a&gt; diagnosed a FreeBSD build failure in &lt;code&gt;ollvm&lt;/code&gt; caused by a hardcoded &lt;code&gt;make&lt;/code&gt; instead of &lt;code&gt;$(MAKE)&lt;/code&gt; in &lt;code&gt;Makefile.am&lt;/code&gt; interacting badly with BSD make's directory-listing behavior (&lt;a href="https://github.com/ocaml/opam-repository/pull/30741"&gt;#30741&lt;/a&gt;), and fixed the &lt;code&gt;conf-sdl2&lt;/code&gt; openSUSE Tumbleweed depext after the distro renamed its SDL2 devel package (&lt;a href="https://github.com/ocaml/opam-repository/pull/30767"&gt;#30767&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/hannesm"&gt;Hannes Mehnert&lt;/a&gt; pushed a wave of robur/mirage releases updated for x509 1.2.0, including &lt;code&gt;tls&lt;/code&gt; (&lt;a href="https://github.com/ocaml/opam-repository/pull/30725"&gt;#30725&lt;/a&gt;), &lt;code&gt;dns&lt;/code&gt; (&lt;a href="https://github.com/ocaml/opam-repository/pull/30726"&gt;#30726&lt;/a&gt;), &lt;code&gt;letsencrypt&lt;/code&gt; (&lt;a href="https://github.com/ocaml/opam-repository/pull/30727"&gt;#30727&lt;/a&gt;), &lt;code&gt;albatross&lt;/code&gt; (&lt;a href="https://github.com/ocaml/opam-repository/pull/30728"&gt;#30728&lt;/a&gt;), &lt;code&gt;asn1-combinators&lt;/code&gt; (&lt;a href="https://github.com/ocaml/opam-repository/pull/30731"&gt;#30731&lt;/a&gt;), &lt;code&gt;http-lwt-client&lt;/code&gt; (&lt;a href="https://github.com/ocaml/opam-repository/pull/30729"&gt;#30729&lt;/a&gt;), and &lt;code&gt;http-mirage-client&lt;/code&gt; (&lt;a href="https://github.com/ocaml/opam-repository/pull/30730"&gt;#30730&lt;/a&gt;), alongside &lt;a href="https://github.com/dinosaure"&gt;Calascibetta Romain&lt;/a&gt;'s &lt;code&gt;miou&lt;/code&gt; 0.10.1 epoll-detection fix (&lt;a href="https://github.com/ocaml/opam-repository/pull/30732"&gt;#30732&lt;/a&gt;) and a &lt;code&gt;tally&lt;/code&gt;/&lt;code&gt;tally-mkernel&lt;/code&gt; metrics package from robur (&lt;a href="https://github.com/ocaml/opam-repository/pull/30746"&gt;#30746&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/kit-ty-kate"&gt;Kate&lt;/a&gt; tightened &lt;code&gt;dose3&lt;/code&gt;/&lt;code&gt;dose3-extra&lt;/code&gt; upper bounds for compatibility with the latest &lt;code&gt;cudf&lt;/code&gt; (&lt;a href="https://github.com/ocaml/opam-repository/pull/30739"&gt;#30739&lt;/a&gt;) after publishing &lt;code&gt;cudf.0.11~rc1&lt;/code&gt; (&lt;a href="https://github.com/ocaml/opam-repository/pull/30737"&gt;#30737&lt;/a&gt;), and published &lt;code&gt;spdx_licenses&lt;/code&gt; 1.6.0 (&lt;a href="https://github.com/ocaml/opam-repository/pull/30748"&gt;#30748&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;New packages were published this week including &lt;code&gt;jsonkit&lt;/code&gt;/&lt;code&gt;jsonkit-melange&lt;/code&gt; JSON codec PPXs by &lt;a href="https://github.com/pedrobslisboa"&gt;Pedro Lisboa&lt;/a&gt; (&lt;a href="https://github.com/ocaml/opam-repository/pull/30761"&gt;#30761&lt;/a&gt;), &lt;code&gt;keynub-licdongle&lt;/code&gt; USB license-dongle bindings by &lt;a href="https://github.com/ab-tools"&gt;@ab-tools&lt;/a&gt;, fixed for OCaml 4.08/4.12 test compatibility after review by &lt;a href="https://github.com/jmid"&gt;Jan Midtgaard&lt;/a&gt; (&lt;a href="https://github.com/ocaml/opam-repository/pull/30765"&gt;#30765&lt;/a&gt;), &lt;code&gt;ozstd&lt;/code&gt; Zstandard bindings by &lt;a href="https://github.com/dx3mod"&gt;Михаил&lt;/a&gt; (&lt;a href="https://github.com/ocaml/opam-repository/pull/30757"&gt;#30757&lt;/a&gt;, &lt;a href="https://github.com/ocaml/opam-repository/pull/30763"&gt;#30763&lt;/a&gt;, &lt;a href="https://github.com/ocaml/opam-repository/pull/30777"&gt;#30777&lt;/a&gt;), &lt;code&gt;hegel&lt;/code&gt; property-based testing with Antithesis support by &lt;a href="https://github.com/echoumcp1"&gt;Ethan Chou&lt;/a&gt; (&lt;a href="https://github.com/ocaml/opam-repository/pull/30736"&gt;#30736&lt;/a&gt;), &lt;code&gt;aho-corasick&lt;/code&gt; string matching by &lt;a href="https://github.com/thevilledev"&gt;Ville Vesilehto&lt;/a&gt; (&lt;a href="https://github.com/ocaml/opam-repository/pull/30724"&gt;#30724&lt;/a&gt;), &lt;code&gt;passe&lt;/code&gt; password hashing by &lt;a href="https://github.com/syaiful6"&gt;Syaiful Bahri&lt;/a&gt; (&lt;a href="https://github.com/ocaml/opam-repository/pull/30738"&gt;#30738&lt;/a&gt;), and &lt;code&gt;binaryen&lt;/code&gt; bindings by &lt;a href="https://github.com/ospencer"&gt;Oscar Spencer&lt;/a&gt; (&lt;a href="https://github.com/ocaml/opam-repository/pull/30740"&gt;#30740&lt;/a&gt;, &lt;a href="https://github.com/ocaml/opam-repository/pull/30755"&gt;#30755&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/vbergeron"&gt;Virgile Robles&lt;/a&gt; published &lt;code&gt;boulodrome&lt;/code&gt;, an MCP server exposing Rocq/Coq proof assistance via Petanque (&lt;a href="https://github.com/ocaml/opam-repository/pull/30759"&gt;#30759&lt;/a&gt;, &lt;a href="https://github.com/ocaml/opam-repository/pull/30760"&gt;#30760&lt;/a&gt;); &lt;a href="https://github.com/mtelvers"&gt;Mark Elvers&lt;/a&gt; traced a build issue affecting it and &lt;code&gt;moonpool&lt;/code&gt; back to dune's &lt;code&gt;(optional)&lt;/code&gt;-library semantics interacting with opam &lt;code&gt;depopts&lt;/code&gt; (&lt;a href="https://github.com/ocaml/opam-repository/pull/30749"&gt;#30749&lt;/a&gt;, &lt;a href="https://github.com/ocaml/opam-repository/pull/30760"&gt;#30760&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/jonesmelton"&gt;Jones Melton&lt;/a&gt; iterated the &lt;code&gt;verdict&lt;/code&gt; Eio-native TypeSafe AI client package through several releases before a macOS sandbox test failure was addressed with an &lt;code&gt;x-ci-accept-failures&lt;/code&gt; suggestion from &lt;a href="https://github.com/jmid"&gt;Jan Midtgaard&lt;/a&gt; (&lt;a href="https://github.com/ocaml/opam-repository/pull/30771"&gt;#30771&lt;/a&gt;, &lt;a href="https://github.com/ocaml/opam-repository/pull/30772"&gt;#30772&lt;/a&gt;, &lt;a href="https://github.com/ocaml/opam-repository/pull/30773"&gt;#30773&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/aryx"&gt;Yoann Padioleau&lt;/a&gt; published the &lt;code&gt;ocaml-elm-playground&lt;/code&gt; package suite (&lt;code&gt;elm_core&lt;/code&gt;, &lt;code&gt;elm_playground&lt;/code&gt;, &lt;code&gt;elm_playground_native&lt;/code&gt;, &lt;code&gt;elm_playground_web&lt;/code&gt;, &lt;code&gt;elm_system&lt;/code&gt;) 0.2.1, exposing a conf-sdl2 depext gap on openSUSE that &lt;a href="https://github.com/mtelvers"&gt;Mark Elvers&lt;/a&gt; then fixed (&lt;a href="https://github.com/ocaml/opam-repository/pull/30758"&gt;#30758&lt;/a&gt;, &lt;a href="https://github.com/ocaml/opam-repository/pull/30756"&gt;#30756&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/sim642"&gt;Simmo Saan&lt;/a&gt; released &lt;code&gt;ppx_deriving&lt;/code&gt; 6.2.0 with a new &lt;code&gt;pp&lt;/code&gt; deriver/extension and polymorphic-variant &lt;code&gt;show&lt;/code&gt; support (&lt;a href="https://github.com/ocaml/opam-repository/pull/30722"&gt;#30722&lt;/a&gt;)&lt;/li&gt;
+&lt;/ul&gt;
+</content><link href="https://thicket.dev/"/><summary>opam 2.6.0 was self-published to the repository alongside a cluster of new cryptography packages and MCP tooling releases.</summary><published>2026-09-20T00:00:00+00:00</published></entry><entry><id>https://thicket.dev/repos/ocaml-opam-repository/2026/week-37</id><title>Week 37, 2026: x509 1.2.0's breaking release cascades through tls, dns, and letsencrypt; opam 2.6.0~rc1 and tyxml 5.0.0 also land.</title><updated>2026-09-13T00:00:00+00:00</updated><content type="html">
 &lt;style&gt;
     /* Base styles */
     body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #333; }

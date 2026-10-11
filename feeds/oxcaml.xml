@@ -1,5 +1,293 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><id>https://thicket.dev/feeds/oxcaml.xml</id><title>OxCaml (Weekly)</title><updated>2026-09-13T00:00:00+00:00</updated><author><name>Anil Madhavapeddy</name><email>anil@recoil.org</email></author><link href="https://thicket.dev/feeds/oxcaml.xml" rel="self"/><link href="https://thicket.dev/" rel="alternate"/><generator uri="https://lkiesow.github.io/python-feedgen" version="1.0.0">python-feedgen</generator><subtitle>Oxidised OCaml</subtitle><entry><id>https://thicket.dev/groups/oxcaml/2026/week-37</id><title>Week 37, 2026: oxcaml/oxcaml drove all recorded group activity: DWARF-5 debug support, void-record typing, and heavy LTO/Merlin-diagnostics prototyping.</title><updated>2026-09-13T00:00:00+00:00</updated><content type="html">
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><id>https://thicket.dev/feeds/oxcaml.xml</id><title>OxCaml (Weekly)</title><updated>2026-10-04T00:00:00+00:00</updated><author><name>Anil Madhavapeddy</name><email>anil@recoil.org</email></author><link href="https://thicket.dev/feeds/oxcaml.xml" rel="self"/><link href="https://thicket.dev/" rel="alternate"/><generator uri="https://lkiesow.github.io/python-feedgen" version="1.0.0">python-feedgen</generator><subtitle>Oxidised OCaml</subtitle><entry><id>https://thicket.dev/groups/oxcaml/2026/week-40</id><title>Week 40, 2026: OxCaml's reaper/LTO effort and kind-system generalization advanced this week; the other four group repositories had no recorded activity.</title><updated>2026-10-04T00:00:00+00:00</updated><content type="html">
+&lt;style&gt;
+    /* Base styles */
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #333; }
+    h1, h2, h3 { margin-top: 1.5em; margin-bottom: 0.5em; color: #1a1a1a; }
+    h1 { font-size: 1.8em; border-bottom: 2px solid #f0f0f0; padding-bottom: 0.3em; }
+    h2 { font-size: 1.4em; }
+    h3 { font-size: 1.2em; color: #444; }
+    p { margin: 0.8em 0; }
+
+    /* Links */
+    a { color: #0366d6; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Code blocks */
+    code { background: #f6f8fa; padding: 2px 6px; border-radius: 3px; font-family: 'SF Mono', Consolas, monospace; font-size: 0.9em; }
+    pre { background: #f6f8fa; padding: 12px; border-radius: 6px; overflow-x: auto; }
+    pre code { background: none; padding: 0; }
+
+    /* Lists */
+    ul, ol { padding-left: 1.5em; margin: 0.8em 0; }
+    li { margin: 0.3em 0; }
+
+    /* Achievement highlights */
+    .achievement { color: #cc6600; font-weight: 600; }
+
+    /* RUMINANT group links */
+    .ruminant-group-link {
+        color: #6b46c1;
+        font-weight: 500;
+        padding: 2px 6px;
+        background: rgba(107, 70, 193, 0.1);
+        border-radius: 3px;
+        text-decoration: none;
+    }
+    .ruminant-group-link:hover {
+        background: rgba(107, 70, 193, 0.2);
+        text-decoration: none;
+    }
+
+    /* Repository links */
+    .repo-inline { color: #0366d6; font-weight: 500; }
+
+    /* Sections */
+    section { margin: 2em 0; }
+
+    /* Tables */
+    table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+    th, td { padding: 8px 12px; border: 1px solid #ddd; text-align: left; }
+    th { background: #f6f8fa; font-weight: 600; }
+    tr:nth-child(even) { background: #f9f9f9; }
+&lt;/style&gt;
+&lt;h2&gt;New Features&lt;/h2&gt;
+
+&lt;li&gt;Runtime support for &lt;a href="https://github.com/oxcaml/oxcaml/issues/7299" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;stack-allocating bigstring blocks&lt;/strong&gt;&lt;/a&gt; was added, including new &lt;code&gt;Bigarray.Array1.is_stack&lt;/code&gt; and &lt;code&gt;Bigarray.Array1.unsafe_smart_globalize&lt;/code&gt; externals, by &lt;a href="https://github.com/dvulakh"&gt;David Vulakh&lt;/a&gt; (&lt;a href="https://github.com/oxcaml/oxcaml/issues/7299"&gt;oxcaml/oxcaml#7299&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;The kind of &lt;code&gt;option&lt;/code&gt;'s type parameter was widened from &lt;code&gt;value_or_null&lt;/code&gt; to &lt;code&gt;any&lt;/code&gt; for &lt;code&gt;t&lt;/code&gt;, &lt;code&gt;none&lt;/code&gt;, &lt;code&gt;bind&lt;/code&gt;, &lt;code&gt;join&lt;/code&gt;, &lt;code&gt;is_none&lt;/code&gt;, and &lt;code&gt;is_some&lt;/code&gt;, letting &lt;code&gt;option&lt;/code&gt; hold a broader range of unboxed representations, by &lt;a href="https://github.com/lukemaurer"&gt;Luke Maurer&lt;/a&gt; (&lt;a href="https://github.com/oxcaml/oxcaml/issues/5462"&gt;oxcaml/oxcaml#5462&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;A new &lt;code&gt;box&lt;/code&gt; &lt;a href="https://github.com/oxcaml/oxcaml/issues/6956" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;kind constructor&lt;/strong&gt;&lt;/a&gt; (&lt;code&gt;k box&lt;/code&gt;) was introduced to represent the boxed version of a kind, laying groundwork for further unboxed-types work, by &lt;a href="https://github.com/rtjoa"&gt;Ryan Tjoa&lt;/a&gt; (&lt;a href="https://github.com/oxcaml/oxcaml/issues/6956"&gt;oxcaml/oxcaml#6956&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;New &lt;a href="https://github.com/oxcaml/oxcaml/issues/7076" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;Datalog-based CFG validators&lt;/strong&gt;&lt;/a&gt; were added for &lt;code&gt;Cfg_liveness&lt;/code&gt;, &lt;code&gt;Cfg_dominators&lt;/code&gt;, and dead-code elimination, exposed through new &lt;code&gt;-cfg-liveness-validate&lt;/code&gt;, &lt;code&gt;-cfg-dominators-validate&lt;/code&gt;, and &lt;code&gt;-cfg-eliminate-dead-code-validate&lt;/code&gt; flags, by &lt;a href="https://github.com/hwasilewskijs"&gt;@hwasilewskijs&lt;/a&gt; (&lt;a href="https://github.com/oxcaml/oxcaml/issues/7076"&gt;oxcaml/oxcaml#7076&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Fixed a &lt;a href="https://github.com/oxcaml/oxcaml/issues/7354" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;miscompilation&lt;/strong&gt;&lt;/a&gt; where tupled calls were incorrectly promoted to known-arity calls, by &lt;a href="https://github.com/Ekdohibs"&gt;Nathanaëlle Courant&lt;/a&gt; (&lt;a href="https://github.com/oxcaml/oxcaml/issues/7354"&gt;oxcaml/oxcaml#7354&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;Gc.major_slice N&lt;/code&gt; now correctly &lt;a href="https://github.com/oxcaml/oxcaml/issues/7158" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;advances the GC&lt;/strong&gt;&lt;/a&gt; when &lt;code&gt;N &gt; 0&lt;/code&gt;, even during the idle phase, by &lt;a href="https://github.com/NickBarnes"&gt;Nick Barnes&lt;/a&gt; (&lt;a href="https://github.com/oxcaml/oxcaml/issues/7158"&gt;oxcaml/oxcaml#7158&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Fixed &lt;a href="https://github.com/oxcaml/oxcaml/issues/7214" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;quadratic block splitting&lt;/strong&gt;&lt;/a&gt; during register allocation, by &lt;a href="https://github.com/stedolan"&gt;Stephen Dolan&lt;/a&gt; (&lt;a href="https://github.com/oxcaml/oxcaml/issues/7214"&gt;oxcaml/oxcaml#7214&lt;/a&gt;), alongside a per-function parameter-handling fix by &lt;a href="https://github.com/xclerc"&gt;Xavier Clerc&lt;/a&gt; (&lt;a href="https://github.com/oxcaml/oxcaml/issues/7350"&gt;oxcaml/oxcaml#7350&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Register allocators now use &lt;a href="https://github.com/oxcaml/oxcaml/issues/7341" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;different costs for hot and cold blocks&lt;/strong&gt;&lt;/a&gt;, improving allocation decisions for branch-heavy code, by &lt;a href="https://github.com/xclerc"&gt;Xavier Clerc&lt;/a&gt; (&lt;a href="https://github.com/oxcaml/oxcaml/issues/7341"&gt;oxcaml/oxcaml#7341&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;A &lt;a href="https://github.com/oxcaml/oxcaml/issues/7176" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;peephole optimization&lt;/strong&gt;&lt;/a&gt; makes the &lt;code&gt;#int&lt;/code&gt; array length primitive as fast as the standard array length primitive, by &lt;a href="https://github.com/chambart"&gt;Pierre Chambart&lt;/a&gt; (&lt;a href="https://github.com/oxcaml/oxcaml/issues/7176"&gt;oxcaml/oxcaml#7176&lt;/a&gt;), and a new Cmm peephole optimization for sign-extending constants was added by &lt;a href="https://github.com/jra4"&gt;James Rayman&lt;/a&gt; (&lt;a href="https://github.com/oxcaml/oxcaml/issues/7413"&gt;oxcaml/oxcaml#7413&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;The &lt;a href="https://github.com/oxcaml/oxcaml/issues/7160" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;old GC compaction algorithm&lt;/strong&gt;&lt;/a&gt; and its switching mechanism were removed in favor of the newer algorithm required for huge pages, by &lt;a href="https://github.com/NickBarnes"&gt;Nick Barnes&lt;/a&gt; (&lt;a href="https://github.com/oxcaml/oxcaml/issues/7160"&gt;oxcaml/oxcaml#7160&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;make test-typing&lt;/code&gt; was added as a new &lt;a href="https://github.com/oxcaml/oxcaml/issues/7366" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;Makefile target&lt;/strong&gt;&lt;/a&gt;, and the Nix &lt;code&gt;ocl&lt;/code&gt; shell gained &lt;code&gt;ocamlmerlin&lt;/code&gt; and &lt;code&gt;dot-merlin-reader&lt;/code&gt;, both by &lt;a href="https://github.com/johnyob"&gt;Alistair&lt;/a&gt; (&lt;a href="https://github.com/oxcaml/oxcaml/issues/7366"&gt;oxcaml/oxcaml#7366&lt;/a&gt;, &lt;a href="https://github.com/oxcaml/oxcaml/issues/7380"&gt;oxcaml/oxcaml#7380&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;No new-feature activity was recorded this week in &lt;a href="https://github.com/oxcaml/opam-repository"&gt;oxcaml/opam-repository&lt;/a&gt;, &lt;a href="https://github.com/oxcaml/merlin"&gt;oxcaml/merlin&lt;/a&gt;, &lt;a href="https://github.com/oxcaml/js_of_ocaml"&gt;oxcaml/js&lt;em&gt;of&lt;/em&gt;ocaml&lt;/a&gt;, or &lt;a href="https://github.com/janestreet/opam-repository"&gt;janestreet/opam-repository&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;Group Overview&lt;/h2&gt;
+
+&lt;li&gt;All recorded activity in the group this week came from &lt;a href="https://github.com/oxcaml/oxcaml"&gt;oxcaml/oxcaml&lt;/a&gt;; &lt;a href="https://github.com/oxcaml/opam-repository"&gt;oxcaml/opam-repository&lt;/a&gt;, &lt;a href="https://github.com/oxcaml/merlin"&gt;oxcaml/merlin&lt;/a&gt;, &lt;a href="https://github.com/oxcaml/js_of_ocaml"&gt;oxcaml/js&lt;em&gt;of&lt;/em&gt;ocaml&lt;/a&gt;, and &lt;a href="https://github.com/janestreet/opam-repository"&gt;janestreet/opam-repository&lt;/a&gt; had no summarized activity for week 40&lt;/li&gt;
+&lt;li&gt;oxcaml/oxcaml activity centered on the reaper/link-time-optimization (LTO) pipeline, with &lt;a href="https://github.com/spiessimon"&gt;Simon Spies&lt;/a&gt; and &lt;a href="https://github.com/Ekdohibs"&gt;Nathanaëlle Courant&lt;/a&gt; landing a sequence of query-resolution, traversal-order, and slot/arity-metadata fixes (&lt;a href="https://github.com/oxcaml/oxcaml/issues/7222"&gt;oxcaml/oxcaml#7222&lt;/a&gt;, &lt;a href="https://github.com/oxcaml/oxcaml/issues/7383"&gt;oxcaml/oxcaml#7383&lt;/a&gt;, &lt;a href="https://github.com/oxcaml/oxcaml/issues/7389"&gt;oxcaml/oxcaml#7389&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;The kind system continued generalizing toward &lt;code&gt;any&lt;/code&gt; and generalized sort variables, including the &lt;code&gt;option&lt;/code&gt; kind widening (&lt;a href="https://github.com/oxcaml/oxcaml/issues/5462"&gt;oxcaml/oxcaml#5462&lt;/a&gt;) and the new &lt;code&gt;box&lt;/code&gt; kind constructor (&lt;a href="https://github.com/oxcaml/oxcaml/issues/6956"&gt;oxcaml/oxcaml#6956&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Forty-nine PRs were opened this week spanning typing, reaper/LTO, zero-alloc, and runtime work, with &lt;a href="https://github.com/lthls"&gt;Vincent Laviron&lt;/a&gt; opening a discussion on what is blocking broader adoption of the reaper (&lt;a href="https://github.com/oxcaml/oxcaml/issues/7392"&gt;oxcaml/oxcaml#7392&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Register allocation and GC runtime work from &lt;a href="https://github.com/xclerc"&gt;Xavier Clerc&lt;/a&gt;, &lt;a href="https://github.com/stedolan"&gt;Stephen Dolan&lt;/a&gt;, and &lt;a href="https://github.com/NickBarnes"&gt;Nick Barnes&lt;/a&gt; continued trimming legacy code paths while improving allocation and collection performance&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;Cross-Repository Work&lt;/h2&gt;
+
+&lt;li&gt;&lt;a href="https://github.com/jvanburen"&gt;Jacob Van Buren&lt;/a&gt; opened build-speed PRs targeting the js&lt;em&gt;of&lt;/em&gt;ocaml and ppxlib components vendored within oxcaml/oxcaml's build (&lt;a href="https://github.com/oxcaml/oxcaml/issues/7368"&gt;oxcaml/oxcaml#7368&lt;/a&gt;, &lt;a href="https://github.com/oxcaml/oxcaml/issues/7369"&gt;oxcaml/oxcaml#7369&lt;/a&gt;, &lt;a href="https://github.com/oxcaml/oxcaml/issues/7425"&gt;oxcaml/oxcaml#7425&lt;/a&gt;, &lt;a href="https://github.com/oxcaml/oxcaml/issues/7426"&gt;oxcaml/oxcaml#7426&lt;/a&gt;, &lt;a href="https://github.com/oxcaml/oxcaml/issues/7427"&gt;oxcaml/oxcaml#7427&lt;/a&gt;), touching build infrastructure shared with &lt;a href="https://github.com/oxcaml/js_of_ocaml"&gt;oxcaml/js&lt;em&gt;of&lt;/em&gt;ocaml&lt;/a&gt; even though no commits landed in that repository itself this week&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/johnyob"&gt;Alistair&lt;/a&gt; added &lt;code&gt;ocamlmerlin&lt;/code&gt; and &lt;code&gt;dot-merlin-reader&lt;/code&gt; to the Nix &lt;code&gt;ocl&lt;/code&gt; development shell (&lt;a href="https://github.com/oxcaml/oxcaml/issues/7380"&gt;oxcaml/oxcaml#7380&lt;/a&gt;), keeping the oxcaml/oxcaml development environment aligned with &lt;a href="https://github.com/oxcaml/merlin"&gt;oxcaml/merlin&lt;/a&gt; tooling despite no recorded changes in the merlin repository this week&lt;/li&gt;
+&lt;li&gt;No commits or pull requests were recorded in &lt;a href="https://github.com/oxcaml/opam-repository"&gt;oxcaml/opam-repository&lt;/a&gt; or &lt;a href="https://github.com/janestreet/opam-repository"&gt;janestreet/opam-repository&lt;/a&gt; this week, so no package-release coordination with those repositories is visible&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;Notable Discussions&lt;/h2&gt;
+
+&lt;li&gt;&lt;a href="https://github.com/lthls"&gt;Vincent Laviron&lt;/a&gt; opened an issue to identify what is blocking adoption of &lt;a href="https://github.com/oxcaml/oxcaml/issues/7392" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;the reaper&lt;/strong&gt;&lt;/a&gt;, noting reported concerns about compilation-speed overhead relative to &lt;code&gt;O3&lt;/code&gt; and asking what overhead would be acceptable (&lt;a href="https://github.com/oxcaml/oxcaml/issues/7392"&gt;oxcaml/oxcaml#7392&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;On &lt;a href="https://github.com/mshinwell"&gt;Mark Shinwell&lt;/a&gt;'s issue investigating how close Simplify can get to classic mode in compile time, &lt;a href="https://github.com/Ekdohibs"&gt;Nathanaëlle Courant&lt;/a&gt; reported that &lt;a href="https://github.com/oxcaml/oxcaml/issues/6626"&gt;oxcaml/oxcaml#6626&lt;/a&gt; increased flambda2 time by 20% and total compilation time by 4% when compiling OxCaml itself (&lt;a href="https://github.com/oxcaml/oxcaml/issues/6621"&gt;oxcaml/oxcaml#6621&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;On &lt;a href="https://github.com/NickBarnes"&gt;Nick Barnes&lt;/a&gt;'s &lt;code&gt;Gc.major_slice&lt;/code&gt; fix, &lt;a href="https://github.com/stedolan"&gt;Stephen Dolan&lt;/a&gt; confirmed the semantic distinction between an auto-sized slice (&lt;code&gt;Gc.major_slice 0&lt;/code&gt;) and an explicit nonzero slice, which the fix ensures always makes progress (&lt;a href="https://github.com/oxcaml/oxcaml/issues/7158"&gt;oxcaml/oxcaml#7158&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;On the new GC marking/sweeping/compaction speed benchmark, &lt;a href="https://github.com/stedolan"&gt;Stephen Dolan&lt;/a&gt; suggested using &lt;code&gt;Float.Array&lt;/code&gt;/&lt;code&gt;floatarray&lt;/code&gt; instead of regular arrays so the benchmark's behavior stays stable across no-flat-float configurations, with &lt;a href="https://github.com/NickBarnes"&gt;Nick Barnes&lt;/a&gt; agreeing to land the test and iterate (&lt;a href="https://github.com/oxcaml/oxcaml/issues/7161"&gt;oxcaml/oxcaml#7161&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;On the &lt;code&gt;box&lt;/code&gt; kind PR, &lt;a href="https://github.com/jbachurski"&gt;Jakub Bachurski&lt;/a&gt; suggested leaving a &lt;code&gt;CR-someday&lt;/code&gt; comment to flag a subtlety preserved through a significant refactor, rather than relying on a mental note (&lt;a href="https://github.com/oxcaml/oxcaml/issues/6956"&gt;oxcaml/oxcaml#6956&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;On stack-allocating bigstring blocks, &lt;a href="https://github.com/TheNumbat"&gt;Max Slater&lt;/a&gt; pushed back on adding bigstring-specific functions directly to the runtime, suggesting &lt;code&gt;sub_local&lt;/code&gt; should either apply to all bigarrays or live in &lt;code&gt;Base_bigstring&lt;/code&gt; (&lt;a href="https://github.com/oxcaml/oxcaml/issues/7299"&gt;oxcaml/oxcaml#7299&lt;/a&gt;)&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;Emerging Trends&lt;/h2&gt;
+
+&lt;li&gt;The &lt;a href="https://github.com/oxcaml/oxcaml/issues/7222" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;reaper / link-time-optimization&lt;/strong&gt;&lt;/a&gt; initiative accounted for a large share of merged work this week, with &lt;a href="https://github.com/spiessimon"&gt;Simon Spies&lt;/a&gt; and &lt;a href="https://github.com/Ekdohibs"&gt;Nathanaëlle Courant&lt;/a&gt; landing a sequence of incremental PRs on query resolution, traversal order, and slot/arity metadata (&lt;a href="https://github.com/oxcaml/oxcaml/issues/7222"&gt;oxcaml/oxcaml#7222&lt;/a&gt;, &lt;a href="https://github.com/oxcaml/oxcaml/issues/7224"&gt;oxcaml/oxcaml#7224&lt;/a&gt;, &lt;a href="https://github.com/oxcaml/oxcaml/issues/7234"&gt;oxcaml/oxcaml#7234&lt;/a&gt;, &lt;a href="https://github.com/oxcaml/oxcaml/issues/7235"&gt;oxcaml/oxcaml#7235&lt;/a&gt;, &lt;a href="https://github.com/oxcaml/oxcaml/issues/7383"&gt;oxcaml/oxcaml#7383&lt;/a&gt;, &lt;a href="https://github.com/oxcaml/oxcaml/issues/7385"&gt;oxcaml/oxcaml#7385&lt;/a&gt;, &lt;a href="https://github.com/oxcaml/oxcaml/issues/7389"&gt;oxcaml/oxcaml#7389&lt;/a&gt;, &lt;a href="https://github.com/oxcaml/oxcaml/issues/7390"&gt;oxcaml/oxcaml#7390&lt;/a&gt;), tracked at a higher level by open issues on LTO merging and enabling the reaper (&lt;a href="https://github.com/oxcaml/oxcaml/issues/7216"&gt;oxcaml/oxcaml#7216&lt;/a&gt;, &lt;a href="https://github.com/oxcaml/oxcaml/issues/7392"&gt;oxcaml/oxcaml#7392&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;The &lt;a href="https://github.com/oxcaml/oxcaml/issues/5462" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;kind system&lt;/strong&gt;&lt;/a&gt; continued generalizing toward &lt;code&gt;any&lt;/code&gt; and generalized sort variables, seen in the &lt;code&gt;option&lt;/code&gt; kind widening (&lt;a href="https://github.com/oxcaml/oxcaml/issues/5462"&gt;oxcaml/oxcaml#5462&lt;/a&gt;), the new &lt;code&gt;box&lt;/code&gt; kind constructor (&lt;a href="https://github.com/oxcaml/oxcaml/issues/6956"&gt;oxcaml/oxcaml#6956&lt;/a&gt;), and generalized sort variables in primitive applications and module representation (&lt;a href="https://github.com/oxcaml/oxcaml/issues/7243"&gt;oxcaml/oxcaml#7243&lt;/a&gt;, &lt;a href="https://github.com/oxcaml/oxcaml/issues/7431"&gt;oxcaml/oxcaml#7431&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Several PRs this week are labeled &lt;a href="https://github.com/oxcaml/oxcaml/issues/7368" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;"100% vibe"&lt;/strong&gt;&lt;/a&gt;, indicating AI-assisted authorship of changes such as fixing missing CMI aliases (&lt;a href="https://github.com/oxcaml/oxcaml/issues/7368"&gt;oxcaml/oxcaml#7368&lt;/a&gt;), optimizing &lt;code&gt;int or_null&lt;/code&gt; equality (&lt;a href="https://github.com/oxcaml/oxcaml/issues/7377"&gt;oxcaml/oxcaml#7377&lt;/a&gt;), and a prototype feedback-directed-optimization implementation explicitly described as "vibe-coded" (&lt;a href="https://github.com/oxcaml/oxcaml/issues/7395"&gt;oxcaml/oxcaml#7395&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Runtime work continued trimming legacy code paths, with removal of the old compaction algorithm (&lt;a href="https://github.com/oxcaml/oxcaml/issues/7160"&gt;oxcaml/oxcaml#7160&lt;/a&gt;), the old instrumented runtime (&lt;a href="https://github.com/oxcaml/oxcaml/issues/7375"&gt;oxcaml/oxcaml#7375&lt;/a&gt;), and the runtime_stdlib build phase (&lt;a href="https://github.com/oxcaml/oxcaml/issues/7405"&gt;oxcaml/oxcaml#7405&lt;/a&gt;), alongside new GC instrumentation work (&lt;a href="https://github.com/oxcaml/oxcaml/issues/7085"&gt;oxcaml/oxcaml#7085&lt;/a&gt;, &lt;a href="https://github.com/oxcaml/oxcaml/issues/7161"&gt;oxcaml/oxcaml#7161&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Development activity within the group remained concentrated in the single oxcaml/oxcaml repository, with the four other group repositories showing no recorded changes this week&lt;/li&gt;
+&lt;/ul&gt;
+</content><link href="https://thicket.dev/"/><summary>OxCaml's reaper/LTO effort and kind-system generalization advanced this week; the other four group repositories had no recorded activity.</summary><published>2026-10-04T00:00:00+00:00</published></entry><entry><id>https://thicket.dev/groups/oxcaml/2026/week-39</id><title>Week 39, 2026: A link-time-optimization push and stdlib statefulness annotations dominated oxcaml/oxcaml; opam-repository shipped compiler release ox7.</title><updated>2026-09-27T00:00:00+00:00</updated><content type="html">
+&lt;style&gt;
+    /* Base styles */
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #333; }
+    h1, h2, h3 { margin-top: 1.5em; margin-bottom: 0.5em; color: #1a1a1a; }
+    h1 { font-size: 1.8em; border-bottom: 2px solid #f0f0f0; padding-bottom: 0.3em; }
+    h2 { font-size: 1.4em; }
+    h3 { font-size: 1.2em; color: #444; }
+    p { margin: 0.8em 0; }
+
+    /* Links */
+    a { color: #0366d6; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Code blocks */
+    code { background: #f6f8fa; padding: 2px 6px; border-radius: 3px; font-family: 'SF Mono', Consolas, monospace; font-size: 0.9em; }
+    pre { background: #f6f8fa; padding: 12px; border-radius: 6px; overflow-x: auto; }
+    pre code { background: none; padding: 0; }
+
+    /* Lists */
+    ul, ol { padding-left: 1.5em; margin: 0.8em 0; }
+    li { margin: 0.3em 0; }
+
+    /* Achievement highlights */
+    .achievement { color: #cc6600; font-weight: 600; }
+
+    /* RUMINANT group links */
+    .ruminant-group-link {
+        color: #6b46c1;
+        font-weight: 500;
+        padding: 2px 6px;
+        background: rgba(107, 70, 193, 0.1);
+        border-radius: 3px;
+        text-decoration: none;
+    }
+    .ruminant-group-link:hover {
+        background: rgba(107, 70, 193, 0.2);
+        text-decoration: none;
+    }
+
+    /* Repository links */
+    .repo-inline { color: #0366d6; font-weight: 500; }
+
+    /* Sections */
+    section { margin: 2em 0; }
+
+    /* Tables */
+    table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+    th, td { padding: 8px 12px; border: 1px solid #ddd; text-align: left; }
+    th { background: #f6f8fa; font-weight: 600; }
+    tr:nth-child(even) { background: #f9f9f9; }
+&lt;/style&gt;
+&lt;h2&gt;New Features&lt;/h2&gt;
+
+&lt;li&gt;AES intrinsics for amd64 enabled by default in oxcaml/oxcaml, with tests against the C intrinsics, implemented by &lt;a href="https://github.com/TheNumbat"&gt;Max Slater&lt;/a&gt; (&lt;a href="https://github.com/oxcaml/oxcaml/issues/7241"&gt;oxcaml/oxcaml#7241&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;New &lt;code&gt;-syntax-quotations&lt;/code&gt; / &lt;code&gt;-no-syntax-quotations&lt;/code&gt; compiler flags for &lt;code&gt;ocamlc&lt;/code&gt;, &lt;code&gt;ocamlopt&lt;/code&gt;, &lt;code&gt;ocaml&lt;/code&gt;, &lt;code&gt;ocamlnat&lt;/code&gt;, &lt;code&gt;ocamldoc&lt;/code&gt; and &lt;code&gt;ocamldep&lt;/code&gt;, added by &lt;a href="https://github.com/jvanburen"&gt;Jacob Van Buren&lt;/a&gt; (&lt;a href="https://github.com/oxcaml/oxcaml/issues/7286"&gt;oxcaml/oxcaml#7286&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;A new &lt;a href="https://github.com/oxcaml/oxcaml/issues/5810" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;SSA intermediate representation&lt;/strong&gt;&lt;/a&gt; between Cmm and CFG, merged via &lt;code&gt;Cfg_selectgen&lt;/code&gt;, contributed by &lt;a href="https://github.com/ttebbi-janestreet"&gt;@ttebbi-janestreet&lt;/a&gt; (&lt;a href="https://github.com/oxcaml/oxcaml/issues/5810"&gt;oxcaml/oxcaml#5810&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;The &lt;code&gt;js_of_ocaml&lt;/code&gt;, &lt;code&gt;ppxlib&lt;/code&gt;, &lt;code&gt;ppxlib_jane&lt;/code&gt; and &lt;code&gt;ocaml-compiler-libs&lt;/code&gt; dependencies were vendored in-tree under &lt;code&gt;external/&lt;/code&gt; in oxcaml/oxcaml, consolidated by &lt;a href="https://github.com/rricard"&gt;Robin Ricard&lt;/a&gt; (&lt;a href="https://github.com/oxcaml/oxcaml/issues/7074"&gt;oxcaml/oxcaml#7074&lt;/a&gt;, &lt;a href="https://github.com/oxcaml/oxcaml/issues/7073"&gt;oxcaml/oxcaml#7073&lt;/a&gt;, &lt;a href="https://github.com/oxcaml/oxcaml/issues/7071"&gt;oxcaml/oxcaml#7071&lt;/a&gt;, &lt;a href="https://github.com/oxcaml/oxcaml/issues/7014"&gt;oxcaml/oxcaml#7014&lt;/a&gt;, &lt;a href="https://github.com/oxcaml/oxcaml/issues/7228"&gt;oxcaml/oxcaml#7228&lt;/a&gt;, &lt;a href="https://github.com/oxcaml/oxcaml/issues/7011"&gt;oxcaml/oxcaml#7011&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;New &lt;strong class="achievement"&gt;oxcaml-compiler.5.4.0-ox7&lt;/strong&gt; package added to oxcaml/opam-repository by &lt;a href="https://github.com/dra27"&gt;David Allsopp&lt;/a&gt;, packaging the OxCaml compiler built against &lt;code&gt;ocaml-variants.5.4.0+ox&lt;/code&gt; with flambda2, runtime5, stack-checks, poll-insertion and multidomain support; the &lt;strong class="achievement"&gt;oxcaml.latest&lt;/strong&gt; meta-package's bound was updated to match (&lt;a href="https://github.com/oxcaml/opam-repository/commit/f1bd228dda31430bf6271f0f9adb2e604c6957ca"&gt;f1bd228&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Fixed a &lt;a href="https://github.com/oxcaml/oxcaml/issues/7290" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;segfault&lt;/strong&gt;&lt;/a&gt; when printing mixed blocks with unboxed fields in the native toplevel, by &lt;a href="https://github.com/rtjoa"&gt;Ryan Tjoa&lt;/a&gt; (&lt;a href="https://github.com/oxcaml/oxcaml/issues/7290"&gt;oxcaml/oxcaml#7290&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Fixed a race where &lt;code&gt;caml_state-&gt;preemption&lt;/code&gt; could be left set after a deferred preemption, corrupting another systhread's state, by &lt;a href="https://github.com/glittershark"&gt;Aspen Smith&lt;/a&gt; (&lt;a href="https://github.com/oxcaml/oxcaml/issues/7307"&gt;oxcaml/oxcaml#7307&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Fixed misaligned &lt;a href="https://github.com/oxcaml/oxcaml/issues/7318" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;relocations on arm64&lt;/strong&gt;&lt;/a&gt; causing build failures, by &lt;a href="https://github.com/xclerc"&gt;Xavier Clerc&lt;/a&gt; (&lt;a href="https://github.com/oxcaml/oxcaml/issues/7318"&gt;oxcaml/oxcaml#7318&lt;/a&gt;)&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;Group Overview&lt;/h2&gt;
+
+&lt;li&gt;oxcaml/oxcaml opened 86 PRs this week, dominated by a link-time-optimization (LTO) push for the reaper and a stdlib statefulness-annotation series (&lt;a href="https://github.com/oxcaml/oxcaml/issues/7260"&gt;oxcaml/oxcaml#7260&lt;/a&gt;, &lt;a href="https://github.com/oxcaml/oxcaml/issues/7308"&gt;oxcaml/oxcaml#7308&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;oxcaml/opam-repository added the &lt;a href="https://github.com/oxcaml/opam-repository/issues/60" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;oxcaml-compiler.5.4.0-ox7&lt;/strong&gt;&lt;/a&gt; release by &lt;a href="https://github.com/dra27"&gt;David Allsopp&lt;/a&gt; and carried one open patch-fix PR from &lt;a href="https://github.com/shunueda"&gt;Shun Ueda&lt;/a&gt; awaiting review (&lt;a href="https://github.com/oxcaml/opam-repository/issues/60"&gt;oxcaml/opam-repository#60&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;oxcaml/merlin, oxcaml/js&lt;em&gt;of&lt;/em&gt;ocaml, and janestreet/opam-repository had no recorded commit or issue/PR activity in this period&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;Cross-Repository Work&lt;/h2&gt;
+
+&lt;li&gt;oxcaml/opam-repository's new &lt;strong class="achievement"&gt;oxcaml-compiler.5.4.0-ox7&lt;/strong&gt; package directly packages the OxCaml compiler release built from oxcaml/oxcaml, with the &lt;strong class="achievement"&gt;oxcaml.latest&lt;/strong&gt; meta-package bound bumped to track it (&lt;a href="https://github.com/oxcaml/opam-repository/commit/f1bd228dda31430bf6271f0f9adb2e604c6957ca"&gt;f1bd228&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;oxcaml/oxcaml continued pulling &lt;code&gt;js_of_ocaml&lt;/code&gt; upstream changes into its newly vendored &lt;code&gt;external/&lt;/code&gt; copy and incorporating upstream review suggestions onto the OxCaml patches, by &lt;a href="https://github.com/rricard"&gt;Robin Ricard&lt;/a&gt; (&lt;a href="https://github.com/oxcaml/oxcaml/issues/7322"&gt;oxcaml/oxcaml#7322&lt;/a&gt;, &lt;a href="https://github.com/oxcaml/oxcaml/issues/7344"&gt;oxcaml/oxcaml#7344&lt;/a&gt;, &lt;a href="https://github.com/oxcaml/oxcaml/issues/7351"&gt;oxcaml/oxcaml#7351&lt;/a&gt;), a dependency that previously lived in the separate oxcaml/js&lt;em&gt;of&lt;/em&gt;ocaml and janestreet/opam-repository-adjacent packaging&lt;/li&gt;
+&lt;li&gt;A Merlin-facing bug (a spurious duplicate type-translation error) was fixed directly in the oxcaml/oxcaml fork rather than upstream oxcaml/merlin, by &lt;a href="https://github.com/mdempsky"&gt;Matthew Dempsky&lt;/a&gt; (&lt;a href="https://github.com/oxcaml/oxcaml/issues/7153"&gt;oxcaml/oxcaml#7153&lt;/a&gt;)&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;Notable Discussions&lt;/h2&gt;
+
+&lt;li&gt;On the module-inclusion-check PR in oxcaml/oxcaml, &lt;a href="https://github.com/lpw25"&gt;Leo White&lt;/a&gt; and &lt;a href="https://github.com/dkalinichenko-js"&gt;@dkalinichenko-js&lt;/a&gt; discussed when stale variance information should be recomputed, weighing the cost of re-running variance computation on large types against correctness risks from bidirectional typechecking (&lt;a href="https://github.com/oxcaml/oxcaml/issues/7295"&gt;oxcaml/oxcaml#7295&lt;/a&gt;, see also &lt;a href="https://github.com/oxcaml/oxcaml/issues/7281"&gt;oxcaml/oxcaml#7281&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;On a layout-polymorphism PR in oxcaml/oxcaml, &lt;a href="https://github.com/ccasin"&gt;Chris Casinghino&lt;/a&gt; worked through counterexamples showing a single pattern-jkind level is insufficient, comparing a dedicated structural traversal for &lt;code&gt;moregen_occur&lt;/code&gt; against bubbling up the existing level check from &lt;code&gt;check_type_jkind&lt;/code&gt; (&lt;a href="https://github.com/oxcaml/oxcaml/issues/7178"&gt;oxcaml/oxcaml#7178&lt;/a&gt;)&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;Emerging Trends&lt;/h2&gt;
+
+&lt;li&gt;&lt;a href="https://github.com/oxcaml/oxcaml/issues/7260" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;Link-time optimization&lt;/strong&gt;&lt;/a&gt; is the dominant theme of the week in oxcaml/oxcaml, with &lt;a href="https://github.com/spiessimon"&gt;Simon Spies&lt;/a&gt;, &lt;a href="https://github.com/mshinwell"&gt;Mark Shinwell&lt;/a&gt;, &lt;a href="https://github.com/lukemaurer"&gt;Luke Maurer&lt;/a&gt;, &lt;a href="https://github.com/xclerc"&gt;Xavier Clerc&lt;/a&gt; and &lt;a href="https://github.com/Ekdohibs"&gt;Nathanaëlle Courant&lt;/a&gt; collectively opening or merging over 15 PRs building out the reaper's whole-program solve/rebuild pipeline and linker-level dead-code elimination (&lt;a href="https://github.com/oxcaml/oxcaml/issues/7260"&gt;oxcaml/oxcaml#7260&lt;/a&gt;, &lt;a href="https://github.com/oxcaml/oxcaml/issues/7289"&gt;oxcaml/oxcaml#7289&lt;/a&gt;, &lt;a href="https://github.com/oxcaml/oxcaml/issues/7324"&gt;oxcaml/oxcaml#7324&lt;/a&gt;, &lt;a href="https://github.com/oxcaml/oxcaml/issues/7231"&gt;oxcaml/oxcaml#7231&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;A multi-part &lt;a href="https://github.com/oxcaml/oxcaml/issues/7308" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;statefulness-annotation&lt;/strong&gt;&lt;/a&gt; effort for the standard library by &lt;a href="https://github.com/dkalinichenko-js"&gt;@dkalinichenko-js&lt;/a&gt; is systematically working through every intrinsic and module, flipping the stdlib's default modality (&lt;a href="https://github.com/oxcaml/oxcaml/issues/7308"&gt;oxcaml/oxcaml#7308&lt;/a&gt;-&lt;a href="https://github.com/oxcaml/oxcaml/issues/7314"&gt;oxcaml/oxcaml#7314&lt;/a&gt;, &lt;a href="https://github.com/oxcaml/oxcaml/issues/7319"&gt;oxcaml/oxcaml#7319&lt;/a&gt;, &lt;a href="https://github.com/oxcaml/oxcaml/issues/7338"&gt;oxcaml/oxcaml#7338&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Several oxcaml/oxcaml PRs this week are explicitly labeled "100% vibe", with some bodies noting AI-assisted generation or review (e.g. &lt;a href="https://github.com/oxcaml/oxcaml/issues/6995"&gt;oxcaml/oxcaml#6995&lt;/a&gt; notes "🤖 Generated with Claude Code"; &lt;a href="https://github.com/oxcaml/oxcaml/issues/7318"&gt;oxcaml/oxcaml#7318&lt;/a&gt; notes review "by Fable and Astra"), suggesting growing use of AI tooling in day-to-day compiler development (&lt;a href="https://github.com/oxcaml/oxcaml/issues/7299"&gt;oxcaml/oxcaml#7299&lt;/a&gt;, &lt;a href="https://github.com/oxcaml/oxcaml/issues/7324"&gt;oxcaml/oxcaml#7324&lt;/a&gt;, &lt;a href="https://github.com/oxcaml/oxcaml/issues/7339"&gt;oxcaml/oxcaml#7339&lt;/a&gt;, &lt;a href="https://github.com/oxcaml/oxcaml/issues/7353"&gt;oxcaml/oxcaml#7353&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Continued consolidation of external dependencies (&lt;code&gt;js_of_ocaml&lt;/code&gt;, &lt;code&gt;ppxlib&lt;/code&gt;, &lt;code&gt;ppxlib_jane&lt;/code&gt;, &lt;code&gt;ocaml-compiler-libs&lt;/code&gt;) directly into oxcaml/oxcaml under &lt;code&gt;external/&lt;/code&gt;, paired with oxcaml/opam-repository's incremental oxcaml-compiler release cadence (this week's ox7) requiring a matching version-bound bump in &lt;a href="https://github.com/oxcaml/oxcaml/issues/7074" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;oxcaml.latest&lt;/strong&gt;&lt;/a&gt; (&lt;a href="https://github.com/oxcaml/oxcaml/issues/7074"&gt;oxcaml/oxcaml#7074&lt;/a&gt;, &lt;a href="https://github.com/oxcaml/opam-repository/commit/f1bd228dda31430bf6271f0f9adb2e604c6957ca"&gt;f1bd228&lt;/a&gt;)&lt;/li&gt;
+&lt;/ul&gt;
+</content><link href="https://thicket.dev/"/><summary>A link-time-optimization push and stdlib statefulness annotations dominated oxcaml/oxcaml; opam-repository shipped compiler release ox7.</summary><published>2026-09-27T00:00:00+00:00</published></entry><entry><id>https://thicket.dev/groups/oxcaml/2026/week-38</id><title>Week 38, 2026: OxCaml's compiler saw heavy reaper/LTO restructuring and mode/kind-axis expansion this week; the other four group repositories had no activity.</title><updated>2026-09-20T00:00:00+00:00</updated><content type="html">
+&lt;style&gt;
+    /* Base styles */
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #333; }
+    h1, h2, h3 { margin-top: 1.5em; margin-bottom: 0.5em; color: #1a1a1a; }
+    h1 { font-size: 1.8em; border-bottom: 2px solid #f0f0f0; padding-bottom: 0.3em; }
+    h2 { font-size: 1.4em; }
+    h3 { font-size: 1.2em; color: #444; }
+    p { margin: 0.8em 0; }
+
+    /* Links */
+    a { color: #0366d6; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Code blocks */
+    code { background: #f6f8fa; padding: 2px 6px; border-radius: 3px; font-family: 'SF Mono', Consolas, monospace; font-size: 0.9em; }
+    pre { background: #f6f8fa; padding: 12px; border-radius: 6px; overflow-x: auto; }
+    pre code { background: none; padding: 0; }
+
+    /* Lists */
+    ul, ol { padding-left: 1.5em; margin: 0.8em 0; }
+    li { margin: 0.3em 0; }
+
+    /* Achievement highlights */
+    .achievement { color: #cc6600; font-weight: 600; }
+
+    /* RUMINANT group links */
+    .ruminant-group-link {
+        color: #6b46c1;
+        font-weight: 500;
+        padding: 2px 6px;
+        background: rgba(107, 70, 193, 0.1);
+        border-radius: 3px;
+        text-decoration: none;
+    }
+    .ruminant-group-link:hover {
+        background: rgba(107, 70, 193, 0.2);
+        text-decoration: none;
+    }
+
+    /* Repository links */
+    .repo-inline { color: #0366d6; font-weight: 500; }
+
+    /* Sections */
+    section { margin: 2em 0; }
+
+    /* Tables */
+    table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+    th, td { padding: 8px 12px; border: 1px solid #ddd; text-align: left; }
+    th { background: #f6f8fa; font-weight: 600; }
+    tr:nth-child(even) { background: #f9f9f9; }
+&lt;/style&gt;
+&lt;h2&gt;New Features&lt;/h2&gt;
+
+&lt;li&gt;Layout-polymorphic records and variants: &lt;a href="https://github.com/joe-kerrigan"&gt;Joe Kerrigan&lt;/a&gt; merged support for record and variant representations that depend on an unresolved sort, removing the earlier restriction that raised &lt;code&gt;Layout_poly_variable_representation&lt;/code&gt; (&lt;a href="https://github.com/oxcaml/oxcaml/issues/7152"&gt;oxcaml/oxcaml#7152&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Kind-template module coercions: &lt;a href="https://github.com/jbachurski"&gt;Jakub Bachurski&lt;/a&gt; merged support for coercing modules through layout-polymorphic ("kind-template") signatures (&lt;a href="https://github.com/oxcaml/oxcaml/issues/6792"&gt;oxcaml/oxcaml#6792&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Forwarding &lt;code&gt;[@inlined]&lt;/code&gt; on stubs: &lt;a href="https://github.com/bclement-ocp"&gt;Basile Clément&lt;/a&gt; fixed &lt;code&gt;[@inlined]&lt;/code&gt; handling on stub functions such as functor coercions and unboxable-function wrappers, adding &lt;code&gt;-stubs-forward-inlining&lt;/code&gt;/&lt;code&gt;-no-stubs-forward-inlining&lt;/code&gt; flags and closing the longstanding issue on &lt;code&gt;@inlined&lt;/code&gt; and functors (&lt;a href="https://github.com/oxcaml/oxcaml/issues/6037"&gt;oxcaml/oxcaml#6037&lt;/a&gt;, &lt;a href="https://github.com/oxcaml/oxcaml/issues/6618"&gt;oxcaml/oxcaml#6618&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Mode-error reporting during subsumption: &lt;a href="https://github.com/ainageorges"&gt;@ainageorges&lt;/a&gt; merged changes to how mode errors are reported during subsumption checks, improving diagnostic clarity (&lt;a href="https://github.com/oxcaml/oxcaml/issues/6227"&gt;oxcaml/oxcaml#6227&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Functor mode variables in &lt;code&gt;.cmi&lt;/code&gt; files: &lt;a href="https://github.com/ainageorges"&gt;@ainageorges&lt;/a&gt; merged support for serialising functor mode variables into compiled interfaces (&lt;a href="https://github.com/oxcaml/oxcaml/issues/7157"&gt;oxcaml/oxcaml#7157&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Double-rounding fix in blambda: &lt;a href="https://github.com/hwasilewskijs"&gt;@hwasilewskijs&lt;/a&gt; merged a fix for double-rounding bugs in blambda's float arithmetic (&lt;a href="https://github.com/oxcaml/oxcaml/issues/7064"&gt;oxcaml/oxcaml#7064&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Dwarf shapes for unboxed types: &lt;a href="https://github.com/rtjoa"&gt;Ryan Tjoa&lt;/a&gt; merged fixes to dwarf shapes for unboxed versions of types and &lt;code&gt;unit#&lt;/code&gt; (&lt;a href="https://github.com/oxcaml/oxcaml/issues/6969"&gt;oxcaml/oxcaml#6969&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Magic-number bump toward release 5.4.0-ox8: &lt;a href="https://github.com/dra27-js"&gt;David Allsopp&lt;/a&gt; merged the compiler's magic-number bump for the upcoming 5.4.0-ox8 build (&lt;a href="https://github.com/oxcaml/oxcaml/issues/7208"&gt;oxcaml/oxcaml#7208&lt;/a&gt;), with a follow-up Merlin mapping fix kept ready for -ox9 (&lt;a href="https://github.com/oxcaml/oxcaml/issues/7249"&gt;oxcaml/oxcaml#7249&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;No new-feature activity was recorded this week in oxcaml/opam-repository, oxcaml/merlin, oxcaml/js&lt;em&gt;of&lt;/em&gt;ocaml, or janestreet/opam-repository&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;Group Overview&lt;/h2&gt;
+
+&lt;li&gt;All recorded activity in the group this week came from &lt;a href="https://github.com/oxcaml/oxcaml"&gt;oxcaml/oxcaml&lt;/a&gt;; &lt;a href="https://github.com/oxcaml/opam-repository"&gt;oxcaml/opam-repository&lt;/a&gt;, &lt;a href="https://github.com/oxcaml/merlin"&gt;oxcaml/merlin&lt;/a&gt;, &lt;a href="https://github.com/oxcaml/js_of_ocaml"&gt;oxcaml/js&lt;em&gt;of&lt;/em&gt;ocaml&lt;/a&gt;, and &lt;a href="https://github.com/janestreet/opam-repository"&gt;janestreet/opam-repository&lt;/a&gt; had no summarized activity for week 38&lt;/li&gt;
+&lt;li&gt;oxcaml/oxcaml activity centered on restructuring the reaper/link-time-optimization (LTO) pipeline into staged traverse/solve/rebuild phases, expanding the mode/kind axis system ahead of planned exclusivity/separate-mode support, and extending layout polymorphism to records, variants, and module coercions, ahead of a 5.4.0-ox8 magic-number bump (&lt;a href="https://github.com/oxcaml/oxcaml/issues/7208"&gt;oxcaml/oxcaml#7208&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/spiessimon"&gt;Simon Spies&lt;/a&gt; and &lt;a href="https://github.com/bclement-ocp"&gt;Basile Clément&lt;/a&gt; drove the bulk of the reaper/LTO restructuring, while &lt;a href="https://github.com/gavinleroy"&gt;Gavin Gray&lt;/a&gt; continued a long-running series exposing structured mode/modality/uniqueness diagnostics through the compiler for eventual Merlin consumption&lt;/li&gt;
+&lt;li&gt;Runtime/backend correctness and debug-info work continued from &lt;a href="https://github.com/NickBarnes"&gt;Nick Barnes&lt;/a&gt;, &lt;a href="https://github.com/mshinwell"&gt;Mark Shinwell&lt;/a&gt;, &lt;a href="https://github.com/rtjoa"&gt;Ryan Tjoa&lt;/a&gt;, and &lt;a href="https://github.com/xclerc"&gt;Xavier Clerc&lt;/a&gt;, alongside mode/kind-system design work from &lt;a href="https://github.com/mdempsky"&gt;Matthew Dempsky&lt;/a&gt;, &lt;a href="https://github.com/wrsturgeon"&gt;Will Sturgeon&lt;/a&gt;, and &lt;a href="https://github.com/ainageorges"&gt;@ainageorges&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;Cross-Repository Work&lt;/h2&gt;
+
+&lt;li&gt;The 5.4.0-ox8 magic-number bump merged in oxcaml/oxcaml (&lt;a href="https://github.com/oxcaml/oxcaml/issues/7208"&gt;oxcaml/oxcaml#7208&lt;/a&gt;) required a companion compiler-magic mapping fix so the &lt;a href="https://github.com/oxcaml/merlin"&gt;oxcaml/merlin&lt;/a&gt; tool stays compatible with the new compiler build, kept ready for -ox9 (&lt;a href="https://github.com/oxcaml/oxcaml/issues/7249"&gt;oxcaml/oxcaml#7249&lt;/a&gt;), even though no PRs landed in the oxcaml/merlin repository itself this week&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/gavinleroy"&gt;Gavin Gray&lt;/a&gt;'s ongoing series exposing structured mode, modality, and uniqueness diagnostics through the compiler API is explicitly aimed at consumption by &lt;a href="https://github.com/oxcaml/merlin"&gt;oxcaml/merlin&lt;/a&gt;'s editor tooling, laying groundwork for future merlin-side integration (&lt;a href="https://github.com/oxcaml/oxcaml/issues/6801"&gt;oxcaml/oxcaml#6801&lt;/a&gt;, &lt;a href="https://github.com/oxcaml/oxcaml/issues/6941"&gt;oxcaml/oxcaml#6941&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;A user reported that Merlin-lib and ocaml-lsp-server installs against OxCaml 5.2.0minus40 fail to read &lt;code&gt;.cmi&lt;/code&gt; files (&lt;a href="https://github.com/oxcaml/oxcaml/issues/7187"&gt;oxcaml/oxcaml#7187&lt;/a&gt;), another instance of the tooling-compatibility surface between oxcaml/oxcaml and the Merlin ecosystem&lt;/li&gt;
+&lt;li&gt;No commits or pull requests were recorded in &lt;a href="https://github.com/oxcaml/opam-repository"&gt;oxcaml/opam-repository&lt;/a&gt;, &lt;a href="https://github.com/oxcaml/js_of_ocaml"&gt;oxcaml/js&lt;em&gt;of&lt;/em&gt;ocaml&lt;/a&gt;, or &lt;a href="https://github.com/janestreet/opam-repository"&gt;janestreet/opam-repository&lt;/a&gt; this week, so no package-release coordination between the compiler and those repositories is visible&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;Notable Discussions&lt;/h2&gt;
+
+&lt;li&gt;On &lt;code&gt;-align-loops&lt;/code&gt; (&lt;a href="https://github.com/oxcaml/oxcaml/issues/6682"&gt;oxcaml/oxcaml#6682&lt;/a&gt;), reviewers pushed back on the initial approach and asked for &lt;code&gt;is_loop_header&lt;/code&gt; to be computed at the end of the CFG pipeline (from dominators and back edges) rather than redefining the loop-header check itself, since reordering later in the pipeline makes early heuristics unreliable; the discussion also cited an AMD Zen4 frontend fetch-width penalty as the motivating performance rationale&lt;/li&gt;
+&lt;li&gt;On the Linux LLDB debugger tests (&lt;a href="https://github.com/oxcaml/oxcaml/issues/7183"&gt;oxcaml/oxcaml#7183&lt;/a&gt;), review (including an automated Claude review request) found that the existing LLDB references were stale artifacts that never matched OxCaml's symbols, flagged an under-guarded conditional that could leave a dangling &lt;code&gt;lldb&lt;/code&gt; symlink shadowing the system debugger, and called out inconsistent CI guards between the macOS and Linux ARM64 jobs as blocking issues before merge&lt;/li&gt;
+&lt;li&gt;On kind-template module coercions (&lt;a href="https://github.com/oxcaml/oxcaml/issues/6792"&gt;oxcaml/oxcaml#6792&lt;/a&gt;), reviewers debated whether mode-checking for a coerced value belongs in &lt;code&gt;Includemod&lt;/code&gt; (module-level) or &lt;code&gt;Includecore&lt;/code&gt; (value-level); the author ultimately agreed the check should be deferred until it is known whether a coercion instantiates a template, adjusting the implementation accordingly&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;Emerging Trends&lt;/h2&gt;
+
+&lt;li&gt;The reaper/link-time-optimization pipeline drew the heaviest sustained investment of the week, with &lt;a href="https://github.com/spiessimon"&gt;Simon Spies&lt;/a&gt; decomposing it into staged traverse/solve/rebuild phases across more than a dozen PRs and &lt;a href="https://github.com/bclement-ocp"&gt;Basile Clément&lt;/a&gt; building out its datalog execution engine (&lt;a href="https://github.com/oxcaml/oxcaml/issues/7181"&gt;oxcaml/oxcaml#7181&lt;/a&gt;, &lt;a href="https://github.com/oxcaml/oxcaml/issues/7203"&gt;oxcaml/oxcaml#7203&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Foundational mode/kind-system work continued to expand the axis system ahead of planned exclusivity/separate-mode support, including new borrowability/borrowedness axes (&lt;a href="https://github.com/oxcaml/oxcaml/issues/7255"&gt;oxcaml/oxcaml#7255&lt;/a&gt;) and an explicit &lt;code&gt;alloc&lt;/code&gt;/&lt;code&gt;noalloc&lt;/code&gt;/&lt;code&gt;noalloc_strict&lt;/code&gt; axis (&lt;a href="https://github.com/oxcaml/oxcaml/issues/7162"&gt;oxcaml/oxcaml#7162&lt;/a&gt;), alongside &lt;a href="https://github.com/gavinleroy"&gt;Gavin Gray&lt;/a&gt;'s long-running effort to expose structured mode/modality/uniqueness diagnostics through Merlin across more than twenty open PRs&lt;/li&gt;
+&lt;li&gt;Newly opened design-tracking issues from &lt;a href="https://github.com/Ekdohibs"&gt;Nathanaëlle Courant&lt;/a&gt; and others (&lt;a href="https://github.com/oxcaml/oxcaml/issues/7215"&gt;oxcaml/oxcaml#7215&lt;/a&gt;-&lt;a href="https://github.com/oxcaml/oxcaml/issues/7220"&gt;oxcaml/oxcaml#7220&lt;/a&gt;) sketch a roadmap for reworking block representation, merging LTO, and defunctionalising the simplifier/reaper, suggesting coordinated planning for further Flambda 2 restructuring alongside a longstanding open call for improved Flambda 2 testing infrastructure (&lt;a href="https://github.com/oxcaml/oxcaml/issues/4699"&gt;oxcaml/oxcaml#4699&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Development activity within the group remained concentrated in the single oxcaml/oxcaml repository, with the four other group repositories showing no recorded changes this week&lt;/li&gt;
+&lt;/ul&gt;
+</content><link href="https://thicket.dev/"/><summary>OxCaml's compiler saw heavy reaper/LTO restructuring and mode/kind-axis expansion this week; the other four group repositories had no activity.</summary><published>2026-09-20T00:00:00+00:00</published></entry><entry><id>https://thicket.dev/groups/oxcaml/2026/week-37</id><title>Week 37, 2026: oxcaml/oxcaml drove all recorded group activity: DWARF-5 debug support, void-record typing, and heavy LTO/Merlin-diagnostics prototyping.</title><updated>2026-09-13T00:00:00+00:00</updated><content type="html">
 &lt;style&gt;
     /* Base styles */
     body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #333; }
@@ -6693,7 +6981,7 @@
 &lt;li&gt;&lt;strong class="achievement"&gt;Performance optimization&lt;/strong&gt; focus on instruction selection, register allocation, and runtime efficiency improvements across multiple commits&lt;/li&gt;
 &lt;li&gt;&lt;strong class="achievement"&gt;Code organization&lt;/strong&gt; improvements with better separation of target-specific and generic compiler components for maintainability&lt;/li&gt;
 &lt;/ul&gt;
-</content><link href="https://thicket.dev/"/><summary>Major compiler backend refactoring in oxcaml/oxcaml with new instruction selection code and type system advances</summary><published>2025-04-06T00:00:00+00:00</published></entry><entry><id>https://thicket.dev/groups/oxcaml/2025/week-13</id><title>Week 13, 2025: Major development focus on oxcaml compiler with 35 commits introducing portable continuations and ARM64 enhancements, plus Merlin OCaml integration update</title><updated>2026-09-14T19:36:07.771415+00:00</updated><content type="html">
+</content><link href="https://thicket.dev/"/><summary>Major compiler backend refactoring in oxcaml/oxcaml with new instruction selection code and type system advances</summary><published>2025-04-06T00:00:00+00:00</published></entry><entry><id>https://thicket.dev/groups/oxcaml/2025/week-13</id><title>Week 13, 2025: Major development focus on oxcaml compiler with 35 commits introducing portable continuations and ARM64 enhancements, plus Merlin OCaml integration update</title><updated>2026-10-11T07:15:15.995832+00:00</updated><content type="html">
 &lt;style&gt;
     /* Base styles */
     body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #333; }

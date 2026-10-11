@@ -1,5 +1,194 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><id>https://thicket.dev/feeds/repos/ocsigen-js_of_ocaml.xml</id><title>ocsigen/js_of_ocaml (Weekly)</title><updated>2026-09-13T00:00:00+00:00</updated><author><name>Anil Madhavapeddy</name><email>anil@recoil.org</email></author><link href="https://thicket.dev/feeds/repos/ocsigen-js_of_ocaml.xml" rel="self"/><link href="https://thicket.dev/" rel="alternate"/><generator uri="https://lkiesow.github.io/python-feedgen" version="1.0.0">python-feedgen</generator><subtitle>Weekly activity reports for ocsigen/js_of_ocaml</subtitle><entry><id>https://thicket.dev/repos/ocsigen-js_of_ocaml/2026/week-37</id><title>Week 37, 2026: Introcaml runtime-introspection build support merged alongside a Safari 17 static-field bug fix and several Wasm/bigarray correctness fixes.</title><updated>2026-09-13T00:00:00+00:00</updated><content type="html">
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><id>https://thicket.dev/feeds/repos/ocsigen-js_of_ocaml.xml</id><title>ocsigen/js_of_ocaml (Weekly)</title><updated>2026-10-04T00:00:00+00:00</updated><author><name>Anil Madhavapeddy</name><email>anil@recoil.org</email></author><link href="https://thicket.dev/feeds/repos/ocsigen-js_of_ocaml.xml" rel="self"/><link href="https://thicket.dev/" rel="alternate"/><generator uri="https://lkiesow.github.io/python-feedgen" version="1.0.0">python-feedgen</generator><subtitle>Weekly activity reports for ocsigen/js_of_ocaml</subtitle><entry><id>https://thicket.dev/repos/ocsigen-js_of_ocaml/2026/week-40</id><title>Week 40, 2026: Correctness fixes for CPS effects, `land` normalization and ref unboxing merged while a recursive-descent JS parser advanced in draft (#2467).</title><updated>2026-10-04T00:00:00+00:00</updated><content type="html">
+&lt;style&gt;
+    /* Base styles */
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #333; }
+    h1, h2, h3 { margin-top: 1.5em; margin-bottom: 0.5em; color: #1a1a1a; }
+    h1 { font-size: 1.8em; border-bottom: 2px solid #f0f0f0; padding-bottom: 0.3em; }
+    h2 { font-size: 1.4em; }
+    h3 { font-size: 1.2em; color: #444; }
+    p { margin: 0.8em 0; }
+
+    /* Links */
+    a { color: #0366d6; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Code blocks */
+    code { background: #f6f8fa; padding: 2px 6px; border-radius: 3px; font-family: 'SF Mono', Consolas, monospace; font-size: 0.9em; }
+    pre { background: #f6f8fa; padding: 12px; border-radius: 6px; overflow-x: auto; }
+    pre code { background: none; padding: 0; }
+
+    /* Lists */
+    ul, ol { padding-left: 1.5em; margin: 0.8em 0; }
+    li { margin: 0.3em 0; }
+
+    /* Achievement highlights */
+    .achievement { color: #cc6600; font-weight: 600; }
+
+    /* RUMINANT group links */
+    .ruminant-group-link {
+        color: #6b46c1;
+        font-weight: 500;
+        padding: 2px 6px;
+        background: rgba(107, 70, 193, 0.1);
+        border-radius: 3px;
+        text-decoration: none;
+    }
+    .ruminant-group-link:hover {
+        background: rgba(107, 70, 193, 0.2);
+        text-decoration: none;
+    }
+
+    /* Repository links */
+    .repo-inline { color: #0366d6; font-weight: 500; }
+
+    /* Sections */
+    section { margin: 2em 0; }
+
+    /* Tables */
+    table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+    th, td { padding: 8px 12px; border: 1px solid #ddd; text-align: left; }
+    th { background: #f6f8fa; font-weight: 600; }
+    tr:nth-child(even) { background: #f9f9f9; }
+&lt;/style&gt;
+&lt;h2&gt;Summary&lt;/h2&gt;
+Twenty PRs opened spanning a recursive-descent JS parser, Wasm performance work and conversion-placement optimization, alongside a release-prep issue.&lt;/p&gt;
+
+&lt;h2&gt;Activity&lt;/h2&gt;
+
+&lt;li&gt;A &lt;a href="https://github.com/ocsigen/js_of_ocaml/pull/2467" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;recursive-descent JavaScript parser&lt;/strong&gt;&lt;/a&gt; was opened in draft by &lt;a href="https://github.com/hhugo"&gt;@hhugo&lt;/a&gt; to replace the Menhir-based &lt;code&gt;Parse_js&lt;/code&gt;, improving ECMA-262 conformance, error messages and robustness against pathological input, and dropping the &lt;code&gt;menhirLib&lt;/code&gt; runtime dependency (&lt;a href="https://github.com/ocsigen/js_of_ocaml/pull/2467"&gt;#2467&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Following review discussion on &lt;a href="https://github.com/ocsigen/js_of_ocaml/pull/2471"&gt;#2471&lt;/a&gt;, &lt;a href="https://github.com/hhugo"&gt;@hhugo&lt;/a&gt; opened a PR splitting &lt;code&gt;Parse_info&lt;/code&gt; printers into &lt;code&gt;Parse_info.Debug.to_string&lt;/code&gt; (raw stored columns, for debug output) and &lt;code&gt;Parse_info.Diagnostic.to_string&lt;/code&gt; (1-based columns with source excerpt, for user-facing errors) (&lt;a href="https://github.com/ocsigen/js_of_ocaml/pull/2491"&gt;#2491&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;A cluster of &lt;a href="https://github.com/ocsigen/js_of_ocaml/pull/2478" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;Wasm backend performance and correctness&lt;/strong&gt;&lt;/a&gt; PRs were opened by &lt;a href="https://github.com/vouillon"&gt;Jérôme Vouillon&lt;/a&gt;, including range analysis (&lt;a href="https://github.com/ocsigen/js_of_ocaml/pull/2478"&gt;#2478&lt;/a&gt;), runtime performance improvements (&lt;a href="https://github.com/ocsigen/js_of_ocaml/pull/2470"&gt;#2470&lt;/a&gt;), optimized placement of boxing/tagging/normalization conversions (&lt;a href="https://github.com/ocsigen/js_of_ocaml/pull/2479"&gt;#2479&lt;/a&gt;), debug counters for representation conversions (&lt;a href="https://github.com/ocsigen/js_of_ocaml/pull/2476"&gt;#2476&lt;/a&gt;), additional bytecode optimization hints pending an upstream OCaml change (&lt;a href="https://github.com/ocsigen/js_of_ocaml/pull/2488"&gt;#2488&lt;/a&gt;), inlining improvements (&lt;a href="https://github.com/ocsigen/js_of_ocaml/pull/2477"&gt;#2477&lt;/a&gt;), and refined typing (&lt;a href="https://github.com/ocsigen/js_of_ocaml/pull/2485"&gt;#2485&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/vouillon"&gt;Jérôme Vouillon&lt;/a&gt; merged a series of smaller fixes and cleanups this week: Wasm code generation improvements (&lt;a href="https://github.com/ocsigen/js_of_ocaml/pull/2475"&gt;#2475&lt;/a&gt;), a general clean-up (&lt;a href="https://github.com/ocsigen/js_of_ocaml/pull/2474"&gt;#2474&lt;/a&gt;), small generated-code improvements (&lt;a href="https://github.com/ocsigen/js_of_ocaml/pull/2472"&gt;#2472&lt;/a&gt;), and OCaml 5.6 compatibility updates (&lt;a href="https://github.com/ocsigen/js_of_ocaml/pull/2469"&gt;#2469&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;A new &lt;a href="https://github.com/ocsigen/js_of_ocaml/pull/2481" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;digestif benchmark&lt;/strong&gt;&lt;/a&gt; was merged, exercising a mix of 32-bit and 64-bit integer arithmetic and higher-order functions typical of hashing code, by &lt;a href="https://github.com/vouillon"&gt;Jérôme Vouillon&lt;/a&gt; (&lt;a href="https://github.com/ocsigen/js_of_ocaml/pull/2481"&gt;#2481&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;The long-running effort to &lt;a href="https://github.com/ocsigen/js_of_ocaml/pull/2373" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;use the Wax library for runtime files&lt;/strong&gt;&lt;/a&gt; continued, with &lt;a href="https://github.com/vouillon"&gt;Jérôme Vouillon&lt;/a&gt; switching to &lt;code&gt;Ocaml_version.current&lt;/code&gt; and removing an undocumented &lt;code&gt;name-wasm-functions&lt;/code&gt; variable (&lt;a href="https://github.com/ocsigen/js_of_ocaml/pull/2373"&gt;#2373&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/hhugo"&gt;@hhugo&lt;/a&gt; opened an issue to &lt;a href="https://github.com/ocsigen/js_of_ocaml/issues/2468" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;prepare the next release&lt;/strong&gt;&lt;/a&gt;, covering changelog clean-up and computing improvement numbers since the last release, and asked &lt;a href="https://github.com/vouillon"&gt;Jérôme Vouillon&lt;/a&gt; whether any further work should be included (&lt;a href="https://github.com/ocsigen/js_of_ocaml/issues/2468"&gt;#2468&lt;/a&gt;)&lt;/li&gt;
+&lt;/ul&gt;
+</content><link href="https://thicket.dev/"/><summary>Correctness fixes for CPS effects, `land` normalization and ref unboxing merged while a recursive-descent JS parser advanced in draft (#2467).</summary><published>2026-10-04T00:00:00+00:00</published></entry><entry><id>https://thicket.dev/repos/ocsigen-js_of_ocaml/2026/week-39</id><title>Week 39, 2026: Compiler internals saw extensive performance refactoring and effect-handler fixes, while a from-scratch JS parser PR and OxCaml 5.4 prep opened.</title><updated>2026-09-27T00:00:00+00:00</updated><content type="html">
+&lt;style&gt;
+    /* Base styles */
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #333; }
+    h1, h2, h3 { margin-top: 1.5em; margin-bottom: 0.5em; color: #1a1a1a; }
+    h1 { font-size: 1.8em; border-bottom: 2px solid #f0f0f0; padding-bottom: 0.3em; }
+    h2 { font-size: 1.4em; }
+    h3 { font-size: 1.2em; color: #444; }
+    p { margin: 0.8em 0; }
+
+    /* Links */
+    a { color: #0366d6; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Code blocks */
+    code { background: #f6f8fa; padding: 2px 6px; border-radius: 3px; font-family: 'SF Mono', Consolas, monospace; font-size: 0.9em; }
+    pre { background: #f6f8fa; padding: 12px; border-radius: 6px; overflow-x: auto; }
+    pre code { background: none; padding: 0; }
+
+    /* Lists */
+    ul, ol { padding-left: 1.5em; margin: 0.8em 0; }
+    li { margin: 0.3em 0; }
+
+    /* Achievement highlights */
+    .achievement { color: #cc6600; font-weight: 600; }
+
+    /* RUMINANT group links */
+    .ruminant-group-link {
+        color: #6b46c1;
+        font-weight: 500;
+        padding: 2px 6px;
+        background: rgba(107, 70, 193, 0.1);
+        border-radius: 3px;
+        text-decoration: none;
+    }
+    .ruminant-group-link:hover {
+        background: rgba(107, 70, 193, 0.2);
+        text-decoration: none;
+    }
+
+    /* Repository links */
+    .repo-inline { color: #0366d6; font-weight: 500; }
+
+    /* Sections */
+    section { margin: 2em 0; }
+
+    /* Tables */
+    table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+    th, td { padding: 8px 12px; border: 1px solid #ddd; text-align: left; }
+    th { background: #f6f8fa; font-weight: 600; }
+    tr:nth-child(even) { background: #f9f9f9; }
+&lt;/style&gt;
+&lt;h2&gt;Summary&lt;/h2&gt;
+Eight new PRs opened including a ground-up JS parser rewrite, alongside merged effect-handling, OxCaml, and GC-tuning work.&lt;/p&gt;
+
+&lt;h2&gt;Activity&lt;/h2&gt;
+
+&lt;li&gt;Eight PRs opened this week remain under review: a ground-up recursive-descent JavaScript parser replacing the Menhir-based grammar, targeting test262 conformance and clearer error messages, by &lt;a href="https://github.com/hhugo"&gt;@hhugo&lt;/a&gt; (&lt;a href="https://github.com/ocsigen/js_of_ocaml/issues/2467"&gt;#2467&lt;/a&gt;); a fix so the &lt;code&gt;Form&lt;/code&gt; library's serialization skips &lt;code&gt;button&lt;/code&gt; inputs, matching native form submission, by &lt;a href="https://github.com/balat"&gt;Vincent Balat&lt;/a&gt; (&lt;a href="https://github.com/ocsigen/js_of_ocaml/issues/2466"&gt;#2466&lt;/a&gt;); GC-tuning work on space overhead and on avoiding collection while reading debug events, by &lt;a href="https://github.com/hhugo"&gt;@hhugo&lt;/a&gt; (&lt;a href="https://github.com/ocsigen/js_of_ocaml/issues/2450"&gt;#2450&lt;/a&gt;, &lt;a href="https://github.com/ocsigen/js_of_ocaml/issues/2451"&gt;#2451&lt;/a&gt;); sharing-preservation work in &lt;code&gt;Eval&lt;/code&gt; and &lt;code&gt;Specialize_js&lt;/code&gt;, by &lt;a href="https://github.com/hhugo"&gt;@hhugo&lt;/a&gt; (&lt;a href="https://github.com/ocsigen/js_of_ocaml/issues/2453"&gt;#2453&lt;/a&gt;); and effect-handling groundwork from &lt;a href="https://github.com/vouillon"&gt;Jérôme Vouillon&lt;/a&gt; extending &lt;code&gt;--effects=double-translation&lt;/code&gt; to &lt;code&gt;wasm_of_ocaml&lt;/code&gt; (&lt;a href="https://github.com/ocsigen/js_of_ocaml/issues/2443"&gt;#2443&lt;/a&gt;), scoping double-translation to functions that may run below a handler (&lt;a href="https://github.com/ocsigen/js_of_ocaml/issues/2440"&gt;#2440&lt;/a&gt;), and preparing for OxCaml 5.4 (&lt;a href="https://github.com/ocsigen/js_of_ocaml/issues/2439"&gt;#2439&lt;/a&gt;).&lt;/li&gt;
+&lt;li&gt;The effect-handler and double-translation work merged this week spans correctness fixes (&lt;a href="https://github.com/ocsigen/js_of_ocaml/issues/2434"&gt;#2434&lt;/a&gt;, &lt;a href="https://github.com/ocsigen/js_of_ocaml/issues/2441"&gt;#2441&lt;/a&gt;, &lt;a href="https://github.com/ocsigen/js_of_ocaml/issues/2455"&gt;#2455&lt;/a&gt;), partial-application and exact-call specialization (&lt;a href="https://github.com/ocsigen/js_of_ocaml/issues/2437"&gt;#2437&lt;/a&gt;, &lt;a href="https://github.com/ocsigen/js_of_ocaml/issues/2458"&gt;#2458&lt;/a&gt;), and supporting cleanup (&lt;a href="https://github.com/ocsigen/js_of_ocaml/issues/2442"&gt;#2442&lt;/a&gt;, &lt;a href="https://github.com/ocsigen/js_of_ocaml/issues/2444"&gt;#2444&lt;/a&gt;), all by &lt;a href="https://github.com/vouillon"&gt;Jérôme Vouillon&lt;/a&gt;, continuing the push toward Wasm effect-handler parity with the CPS backend.&lt;/li&gt;
+&lt;li&gt;OxCaml interoperability continued with runtime fixes merged this week (&lt;a href="https://github.com/ocsigen/js_of_ocaml/issues/2461"&gt;#2461&lt;/a&gt;, &lt;a href="https://github.com/ocsigen/js_of_ocaml/issues/2460"&gt;#2460&lt;/a&gt;, &lt;a href="https://github.com/ocsigen/js_of_ocaml/issues/2436"&gt;#2436&lt;/a&gt;, &lt;a href="https://github.com/ocsigen/js_of_ocaml/issues/2342"&gt;#2342&lt;/a&gt;) by &lt;a href="https://github.com/vouillon"&gt;Jérôme Vouillon&lt;/a&gt;, alongside the newly opened OxCaml 5.4 preparation (&lt;a href="https://github.com/ocsigen/js_of_ocaml/issues/2439"&gt;#2439&lt;/a&gt;).&lt;/li&gt;
+&lt;li&gt;Longer-running optimization proposals from &lt;a href="https://github.com/vouillon"&gt;Jérôme Vouillon&lt;/a&gt; remain open, covering more precise Wasm value and function types (&lt;a href="https://github.com/ocsigen/js_of_ocaml/issues/1907"&gt;#1907&lt;/a&gt;, &lt;a href="https://github.com/ocsigen/js_of_ocaml/issues/1908"&gt;#1908&lt;/a&gt;), exception handling (&lt;a href="https://github.com/ocsigen/js_of_ocaml/issues/2098"&gt;#2098&lt;/a&gt;), parameter unboxing (&lt;a href="https://github.com/ocsigen/js_of_ocaml/issues/1953"&gt;#1953&lt;/a&gt;), a static-evaluation experiment (&lt;a href="https://github.com/ocsigen/js_of_ocaml/issues/2153"&gt;#2153&lt;/a&gt;), splitting the Wasm toplevel function and extracting its loops into helpers to ease V8 optimization (&lt;a href="https://github.com/ocsigen/js_of_ocaml/issues/2423"&gt;#2423&lt;/a&gt;, &lt;a href="https://github.com/ocsigen/js_of_ocaml/issues/2245"&gt;#2245&lt;/a&gt;), dropping &lt;code&gt;wasm-opt --opt 1&lt;/code&gt; (&lt;a href="https://github.com/ocsigen/js_of_ocaml/issues/2238"&gt;#2238&lt;/a&gt;), forcing a major GC after parsing when debug info was loaded (&lt;a href="https://github.com/ocsigen/js_of_ocaml/issues/2259"&gt;#2259&lt;/a&gt;), and migrating runtime files to Wax (&lt;a href="https://github.com/ocsigen/js_of_ocaml/issues/2373"&gt;#2373&lt;/a&gt;).&lt;/li&gt;
+&lt;/ul&gt;
+</content><link href="https://thicket.dev/"/><summary>Compiler internals saw extensive performance refactoring and effect-handler fixes, while a from-scratch JS parser PR and OxCaml 5.4 prep opened.</summary><published>2026-09-27T00:00:00+00:00</published></entry><entry><id>https://thicket.dev/repos/ocsigen-js_of_ocaml/2026/week-38</id><title>Week 38, 2026: Base64-encoded binary string constants shrank bundle size, while wasm effects work and Introcaml introspection prototypes advanced.</title><updated>2026-09-20T00:00:00+00:00</updated><content type="html">
+&lt;style&gt;
+    /* Base styles */
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #333; }
+    h1, h2, h3 { margin-top: 1.5em; margin-bottom: 0.5em; color: #1a1a1a; }
+    h1 { font-size: 1.8em; border-bottom: 2px solid #f0f0f0; padding-bottom: 0.3em; }
+    h2 { font-size: 1.4em; }
+    h3 { font-size: 1.2em; color: #444; }
+    p { margin: 0.8em 0; }
+
+    /* Links */
+    a { color: #0366d6; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Code blocks */
+    code { background: #f6f8fa; padding: 2px 6px; border-radius: 3px; font-family: 'SF Mono', Consolas, monospace; font-size: 0.9em; }
+    pre { background: #f6f8fa; padding: 12px; border-radius: 6px; overflow-x: auto; }
+    pre code { background: none; padding: 0; }
+
+    /* Lists */
+    ul, ol { padding-left: 1.5em; margin: 0.8em 0; }
+    li { margin: 0.3em 0; }
+
+    /* Achievement highlights */
+    .achievement { color: #cc6600; font-weight: 600; }
+
+    /* RUMINANT group links */
+    .ruminant-group-link {
+        color: #6b46c1;
+        font-weight: 500;
+        padding: 2px 6px;
+        background: rgba(107, 70, 193, 0.1);
+        border-radius: 3px;
+        text-decoration: none;
+    }
+    .ruminant-group-link:hover {
+        background: rgba(107, 70, 193, 0.2);
+        text-decoration: none;
+    }
+
+    /* Repository links */
+    .repo-inline { color: #0366d6; font-weight: 500; }
+
+    /* Sections */
+    section { margin: 2em 0; }
+
+    /* Tables */
+    table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+    th, td { padding: 8px 12px; border: 1px solid #ddd; text-align: left; }
+    th { background: #f6f8fa; font-weight: 600; }
+    tr:nth-child(even) { background: #f9f9f9; }
+&lt;/style&gt;
+&lt;h2&gt;Summary&lt;/h2&gt;
+Wasm effects fixes, partial-application specialization, and string interning were opened; Introcaml introspection prototypes continue.&lt;/p&gt;
+
+&lt;h2&gt;Activity&lt;/h2&gt;
+
+&lt;li&gt;Four &lt;a href="https://github.com/ocsigen/js_of_ocaml/issues/2434" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;new PRs opened&lt;/strong&gt;&lt;/a&gt; this week continue wasm/effects and runtime-specialization work by &lt;a href="https://github.com/vouillon"&gt;Jérôme Vouillon&lt;/a&gt;: effect-related fixes tagged &lt;code&gt;wasm&lt;/code&gt; (&lt;a href="https://github.com/ocsigen/js_of_ocaml/issues/2434"&gt;#2434&lt;/a&gt;), specialization of direct partial applications in double-translation mode to avoid an extra &lt;code&gt;caml_call_gen_direct&lt;/code&gt; frame (&lt;a href="https://github.com/ocsigen/js_of_ocaml/issues/2437"&gt;#2437&lt;/a&gt;), and interning of string constants in the Wasm compiler to reduce bundle size by reusing strings already used elsewhere in the program (&lt;a href="https://github.com/ocsigen/js_of_ocaml/issues/2436"&gt;#2436&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/hhugo"&gt;@hhugo&lt;/a&gt; opened a draft PR storing the &lt;a href="https://github.com/ocsigen/js_of_ocaml/issues/2433" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;Introcaml block descriptor in the header word&lt;/strong&gt;&lt;/a&gt; instead of an Array-subclass instance, motivated by V8 microbenchmarks showing the subclass allocation path is 20-200x slower than a plain array literal, built on top of the ongoing introspection prototype (&lt;a href="https://github.com/ocsigen/js_of_ocaml/issues/2433"&gt;#2433&lt;/a&gt;, on top of &lt;a href="https://github.com/ocsigen/js_of_ocaml/issues/2431"&gt;#2431&lt;/a&gt; and &lt;a href="https://github.com/ocsigen/js_of_ocaml/issues/2430"&gt;#2430&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Ongoing draft work on &lt;a href="https://github.com/ocsigen/js_of_ocaml/issues/2409" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;Introcaml runtime introspection support in JavaScript&lt;/strong&gt;&lt;/a&gt; continues, prototyping the design proposed by &lt;a href="https://github.com/let-def"&gt;Frédéric Bour&lt;/a&gt; in &lt;a href="https://github.com/ocsigen/js_of_ocaml/issues/2409"&gt;#2409&lt;/a&gt;, including block descriptor embedding, an &lt;code&gt;--enable/--disable introspection&lt;/code&gt; flag, and a benchmark image build variant, by &lt;a href="https://github.com/hhugo"&gt;@hhugo&lt;/a&gt; (&lt;a href="https://github.com/ocsigen/js_of_ocaml/issues/2430"&gt;#2430&lt;/a&gt;, &lt;a href="https://github.com/ocsigen/js_of_ocaml/issues/2431"&gt;#2431&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Merged work this week includes the &lt;a href="https://github.com/ocsigen/js_of_ocaml/issues/2432" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;base64 string constant encoding&lt;/strong&gt;&lt;/a&gt; (&lt;a href="https://github.com/ocsigen/js_of_ocaml/issues/2432"&gt;#2432&lt;/a&gt;) and &lt;strong class="achievement"&gt;weak-symbol runtime stubs&lt;/strong&gt; (&lt;a href="https://github.com/ocsigen/js_of_ocaml/issues/2435"&gt;#2435&lt;/a&gt;) described above, plus a &lt;strong class="achievement"&gt;test snapshot refresh&lt;/strong&gt; for &lt;code&gt;stdlib.cma.5.6.expected.js&lt;/code&gt; to track &lt;code&gt;String.hash&lt;/code&gt; signature-position and &lt;code&gt;Set.union&lt;/code&gt;/&lt;code&gt;Set.inter&lt;/code&gt; physical-equality changes on OCaml trunk, keeping the effects CI job green without a jsoo regression, by &lt;a href="https://github.com/hhugo"&gt;@hhugo&lt;/a&gt; (&lt;a href="https://github.com/ocsigen/js_of_ocaml/issues/2438"&gt;#2438&lt;/a&gt;)&lt;/li&gt;
+&lt;/ul&gt;
+</content><link href="https://thicket.dev/"/><summary>Base64-encoded binary string constants shrank bundle size, while wasm effects work and Introcaml introspection prototypes advanced.</summary><published>2026-09-20T00:00:00+00:00</published></entry><entry><id>https://thicket.dev/repos/ocsigen-js_of_ocaml/2026/week-37</id><title>Week 37, 2026: Introcaml runtime-introspection build support merged alongside a Safari 17 static-field bug fix and several Wasm/bigarray correctness fixes.</title><updated>2026-09-13T00:00:00+00:00</updated><content type="html">
 &lt;style&gt;
     /* Base styles */
     body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #333; }

@@ -1,5 +1,188 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><id>https://thicket.dev/feeds/ecosystem.xml</id><title>OCaml Ecosystem (Weekly)</title><updated>2026-09-13T00:00:00+00:00</updated><author><name>Anil Madhavapeddy</name><email>anil@recoil.org</email></author><link href="https://thicket.dev/feeds/ecosystem.xml" rel="self"/><link href="https://thicket.dev/" rel="alternate"/><generator uri="https://lkiesow.github.io/python-feedgen" version="1.0.0">python-feedgen</generator><subtitle>Package repositories and community infrastructure</subtitle><entry><id>https://thicket.dev/groups/ecosystem/2026/week-37</id><title>Week 37, 2026: x509 1.2.0's breaking release cascaded through opam-repository's TLS stack while ocaml.org fixed a doc-page OOM incident.</title><updated>2026-09-13T00:00:00+00:00</updated><content type="html">
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><id>https://thicket.dev/feeds/ecosystem.xml</id><title>OCaml Ecosystem (Weekly)</title><updated>2026-10-04T00:00:00+00:00</updated><author><name>Anil Madhavapeddy</name><email>anil@recoil.org</email></author><link href="https://thicket.dev/feeds/ecosystem.xml" rel="self"/><link href="https://thicket.dev/" rel="alternate"/><generator uri="https://lkiesow.github.io/python-feedgen" version="1.0.0">python-feedgen</generator><subtitle>Package repositories and community infrastructure</subtitle><entry><id>https://thicket.dev/groups/ecosystem/2026/week-40</id><title>Week 40, 2026: New OHTTP/JACK opam packages and a license-field backfill landed, while ocaml.org hardened then disabled its MCP endpoint in production.</title><updated>2026-10-04T00:00:00+00:00</updated><content type="html">
+&lt;style&gt;
+    /* Base styles */
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #333; }
+    h1, h2, h3 { margin-top: 1.5em; margin-bottom: 0.5em; color: #1a1a1a; }
+    h1 { font-size: 1.8em; border-bottom: 2px solid #f0f0f0; padding-bottom: 0.3em; }
+    h2 { font-size: 1.4em; }
+    h3 { font-size: 1.2em; color: #444; }
+    p { margin: 0.8em 0; }
+
+    /* Links */
+    a { color: #0366d6; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Code blocks */
+    code { background: #f6f8fa; padding: 2px 6px; border-radius: 3px; font-family: 'SF Mono', Consolas, monospace; font-size: 0.9em; }
+    pre { background: #f6f8fa; padding: 12px; border-radius: 6px; overflow-x: auto; }
+    pre code { background: none; padding: 0; }
+
+    /* Lists */
+    ul, ol { padding-left: 1.5em; margin: 0.8em 0; }
+    li { margin: 0.3em 0; }
+
+    /* Achievement highlights */
+    .achievement { color: #cc6600; font-weight: 600; }
+
+    /* RUMINANT group links */
+    .ruminant-group-link {
+        color: #6b46c1;
+        font-weight: 500;
+        padding: 2px 6px;
+        background: rgba(107, 70, 193, 0.1);
+        border-radius: 3px;
+        text-decoration: none;
+    }
+    .ruminant-group-link:hover {
+        background: rgba(107, 70, 193, 0.2);
+        text-decoration: none;
+    }
+
+    /* Repository links */
+    .repo-inline { color: #0366d6; font-weight: 500; }
+
+    /* Sections */
+    section { margin: 2em 0; }
+
+    /* Tables */
+    table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+    th, td { padding: 8px 12px; border: 1px solid #ddd; text-align: left; }
+    th { background: #f6f8fa; font-weight: 600; }
+    tr:nth-child(even) { background: #f9f9f9; }
+&lt;/style&gt;
+&lt;h2&gt;New Features&lt;/h2&gt;
+
+&lt;li&gt;&lt;a href="https://github.com/ocaml/opam-repository"&gt;ocaml/opam-repository&lt;/a&gt; gained a new &lt;a href="https://github.com/ocaml/opam-repository/issues/30860" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;Oblivious HTTP (RFC 9458)&lt;/strong&gt;&lt;/a&gt; stack from &lt;a href="https://github.com/thevilledev"&gt;Ville Vesilehto&lt;/a&gt; — &lt;code&gt;bhttp&lt;/code&gt;, &lt;code&gt;ohttp&lt;/code&gt;, and relay/client packages built on the recently-added &lt;code&gt;hpke&lt;/code&gt; package (&lt;a href="https://github.com/ocaml/opam-repository/issues/30860"&gt;ocaml/opam-repository#30860&lt;/a&gt;, &lt;a href="https://github.com/ocaml/opam-repository/issues/30858"&gt;ocaml/opam-repository#30858&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/ocaml/opam-repository"&gt;ocaml/opam-repository&lt;/a&gt; added new &lt;a href="https://github.com/ocaml/opam-repository/issues/30832" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;JACK audio bindings&lt;/strong&gt;&lt;/a&gt; (&lt;code&gt;jack.0.1.0&lt;/code&gt;, deprecating &lt;code&gt;bjack&lt;/code&gt;) from &lt;a href="https://github.com/toots"&gt;Romain Beauxis&lt;/a&gt; (&lt;a href="https://github.com/ocaml/opam-repository/issues/30832"&gt;ocaml/opam-repository#30832&lt;/a&gt;) and a new pure-OCaml &lt;strong class="achievement"&gt;SLATEC/LAPACK port&lt;/strong&gt; &lt;code&gt;reeve.0.1.0&lt;/code&gt; from &lt;a href="https://github.com/Zaneham"&gt;Zane Hambly&lt;/a&gt; (&lt;a href="https://github.com/ocaml/opam-repository/issues/30857"&gt;ocaml/opam-repository#30857&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/ocaml/opam-repository/issues/30817" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;windtrap 0.2.0&lt;/strong&gt;&lt;/a&gt;, a complete breaking rewrite unifying unit, expect, snapshot, property and stateful/mutation testing under one runner, shipped on &lt;a href="https://github.com/ocaml/opam-repository"&gt;ocaml/opam-repository&lt;/a&gt; from &lt;a href="https://github.com/tmattio"&gt;Thibaut Mattio&lt;/a&gt; (&lt;a href="https://github.com/ocaml/opam-repository/issues/30817"&gt;ocaml/opam-repository#30817&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/ocaml/ocaml.org"&gt;ocaml/ocaml.org&lt;/a&gt; migrated &lt;code&gt;data-packer&lt;/code&gt; from the Jane Street &lt;code&gt;bin_prot&lt;/code&gt;/ppx stack to stdlib &lt;a href="https://github.com/ocaml/ocaml.org/issues/3824" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;Marshal&lt;/strong&gt;&lt;/a&gt;, dropping seven ppx packages from the switch closure and shrinking the embedded blob by roughly 1.3%, from &lt;a href="https://github.com/cuihtlauac"&gt;Cuihtlauac Alvarado&lt;/a&gt; (&lt;a href="https://github.com/ocaml/ocaml.org/issues/3824"&gt;ocaml/ocaml.org#3824&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/ocaml/ocaml.org"&gt;ocaml/ocaml.org&lt;/a&gt; &lt;strong class="achievement"&gt;disabled its &lt;code&gt;/mcp&lt;/code&gt; endpoint in production&lt;/strong&gt; (code stays in tree, re-enablable via &lt;code&gt;OCAMLORG_MCP_ENABLED&lt;/code&gt;) after a cluster of hardening fixes — raised rate limiting, removed a dead SSRF allowlist, and documented Origin-validation behaviour — from &lt;a href="https://github.com/cuihtlauac"&gt;Cuihtlauac Alvarado&lt;/a&gt; (&lt;a href="https://github.com/ocaml/ocaml.org/issues/3832"&gt;ocaml/ocaml.org#3832&lt;/a&gt;, &lt;a href="https://github.com/ocaml/ocaml.org/issues/3815"&gt;ocaml/ocaml.org#3815&lt;/a&gt;, &lt;a href="https://github.com/ocaml/ocaml.org/issues/3816"&gt;ocaml/ocaml.org#3816&lt;/a&gt;, &lt;a href="https://github.com/ocaml/ocaml.org/issues/3817"&gt;ocaml/ocaml.org#3817&lt;/a&gt;, &lt;a href="https://github.com/ocaml/ocaml.org/issues/3818"&gt;ocaml/ocaml.org#3818&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/mtelvers"&gt;Mark Elvers&lt;/a&gt; pinned &lt;code&gt;gluten&lt;/code&gt;/&lt;code&gt;gluten-lwt&lt;/code&gt;/&lt;code&gt;gluten-lwt-unix&lt;/code&gt; on &lt;a href="https://github.com/ocaml/ocaml.org"&gt;ocaml/ocaml.org&lt;/a&gt; to a fork fixing a socket file-descriptor leak on early client disconnect (&lt;a href="https://github.com/ocaml/ocaml.org/issues/3831"&gt;ocaml/ocaml.org#3831&lt;/a&gt;)&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;Group Overview&lt;/h2&gt;
+
+&lt;li&gt;&lt;a href="https://github.com/ocaml/opam-repository"&gt;ocaml/opam-repository&lt;/a&gt; added new packages (Oblivious HTTP stack, JACK bindings, &lt;code&gt;reeve&lt;/code&gt; SLATEC/LAPACK port, &lt;code&gt;rake&lt;/code&gt;, &lt;code&gt;miniyaml&lt;/code&gt;) and a breaking &lt;code&gt;windtrap 0.2.0&lt;/code&gt; testing-library rewrite (&lt;a href="https://github.com/ocaml/opam-repository/issues/30860"&gt;ocaml/opam-repository#30860&lt;/a&gt;, &lt;a href="https://github.com/ocaml/opam-repository/issues/30832"&gt;ocaml/opam-repository#30832&lt;/a&gt;, &lt;a href="https://github.com/ocaml/opam-repository/issues/30857"&gt;ocaml/opam-repository#30857&lt;/a&gt;, &lt;a href="https://github.com/ocaml/opam-repository/issues/30817"&gt;ocaml/opam-repository#30817&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;A systematic &lt;a href="https://github.com/ocaml/opam-repository/issues/18343" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;license-field backfill&lt;/strong&gt;&lt;/a&gt; against &lt;a href="https://github.com/ocaml/opam-repository/issues/18343"&gt;ocaml/opam-repository#18343&lt;/a&gt; continued, with &lt;a href="https://github.com/jmes2build"&gt;James Lee&lt;/a&gt; submitting three more batches covering roughly 98 files (&lt;a href="https://github.com/ocaml/opam-repository/issues/30835"&gt;ocaml/opam-repository#30835&lt;/a&gt;, &lt;a href="https://github.com/ocaml/opam-repository/issues/30848"&gt;ocaml/opam-repository#30848&lt;/a&gt;, &lt;a href="https://github.com/ocaml/opam-repository/issues/30849"&gt;ocaml/opam-repository#30849&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/ocaml/ocaml.org"&gt;ocaml/ocaml.org&lt;/a&gt; hardened its experimental &lt;code&gt;/mcp&lt;/code&gt; endpoint and then disabled it in production the same week (&lt;a href="https://github.com/ocaml/ocaml.org/issues/3815"&gt;ocaml/ocaml.org#3815&lt;/a&gt;–&lt;a href="https://github.com/ocaml/ocaml.org/issues/3818"&gt;ocaml/ocaml.org#3818&lt;/a&gt;, &lt;a href="https://github.com/ocaml/ocaml.org/issues/3832"&gt;ocaml/ocaml.org#3832&lt;/a&gt;), and migrated &lt;code&gt;data-packer&lt;/code&gt; off the Jane Street &lt;code&gt;bin_prot&lt;/code&gt; stack onto stdlib Marshal (&lt;a href="https://github.com/ocaml/ocaml.org/issues/3824"&gt;ocaml/ocaml.org#3824&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/ocaml/ocaml.org"&gt;ocaml/ocaml.org&lt;/a&gt; cleared a large batch of long-standing documentation and infrastructure issues, some open since 2019–2024, as part of a backlog triage led by &lt;a href="https://github.com/cuihtlauac"&gt;Cuihtlauac Alvarado&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;Cross-Repository Work&lt;/h2&gt;
+
+&lt;li&gt;&lt;a href="https://github.com/mtelvers"&gt;Mark Elvers&lt;/a&gt; worked across both repositories this week: on &lt;a href="https://github.com/ocaml/opam-repository"&gt;ocaml/opam-repository&lt;/a&gt; he diagnosed a ppc64 write/rename-ordering CI failure for the &lt;code&gt;elm-playground&lt;/code&gt; submission and reviewed &lt;code&gt;conf-python3-sympy&lt;/code&gt; depexts (&lt;a href="https://github.com/ocaml/opam-repository/issues/30843"&gt;ocaml/opam-repository#30843&lt;/a&gt;, &lt;a href="https://github.com/ocaml/opam-repository/issues/30844"&gt;ocaml/opam-repository#30844&lt;/a&gt;), while on &lt;a href="https://github.com/ocaml/ocaml.org"&gt;ocaml/ocaml.org&lt;/a&gt; he fixed a socket file-descriptor leak via a &lt;code&gt;gluten&lt;/code&gt; fork pin and cleaned up a reverted blog post (&lt;a href="https://github.com/ocaml/ocaml.org/issues/3831"&gt;ocaml/ocaml.org#3831&lt;/a&gt;, &lt;a href="https://github.com/ocaml/ocaml.org/issues/3830"&gt;ocaml/ocaml.org#3830&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Both repositories independently pushed back on unattributed AI-generated content this week: on &lt;a href="https://github.com/ocaml/opam-repository"&gt;ocaml/opam-repository&lt;/a&gt;, &lt;a href="https://github.com/jmid"&gt;Jan Midtgaard&lt;/a&gt; criticized vague, repeated AI-generated review comments on the &lt;code&gt;elm-playground&lt;/code&gt; submission (&lt;a href="https://github.com/ocaml/opam-repository/issues/30843"&gt;ocaml/opam-repository#30843&lt;/a&gt;), while &lt;a href="https://github.com/ocaml/ocaml.org"&gt;ocaml/ocaml.org&lt;/a&gt; added AI-assistance disclaimers to AI-drafted tool pages and stripped a leaked AI-chat artifact from the OCaml-CI tutorial (&lt;a href="https://github.com/ocaml/ocaml.org/issues/3808"&gt;ocaml/ocaml.org#3808&lt;/a&gt;, &lt;a href="https://github.com/ocaml/ocaml.org/issues/3823"&gt;ocaml/ocaml.org#3823&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;OCaml version tracking moved in parallel but asynchronously across the group: &lt;a href="https://github.com/ocaml/opam-repository"&gt;ocaml/opam-repository&lt;/a&gt; pointed its &lt;code&gt;ocaml-compiler.5.6&lt;/code&gt;/&lt;code&gt;ocaml-variants.5.6.0+trunk&lt;/code&gt; packages at the new 5.6 branch cut (&lt;a href="https://github.com/ocaml/opam-repository/issues/30855"&gt;ocaml/opam-repository#30855&lt;/a&gt;), while &lt;a href="https://github.com/ocaml/ocaml.org"&gt;ocaml/ocaml.org&lt;/a&gt; opened a PR to upgrade its own build to the still-earlier OCaml 5.4.1 (&lt;a href="https://github.com/ocaml/ocaml.org/issues/3822"&gt;ocaml/ocaml.org#3822&lt;/a&gt;)&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;Notable Discussions&lt;/h2&gt;
+
+&lt;li&gt;On &lt;a href="https://github.com/ocaml/opam-repository/issues/18343"&gt;ocaml/opam-repository#18343&lt;/a&gt;, &lt;a href="https://github.com/jmes2build"&gt;James Lee&lt;/a&gt; raised a process question after finding 998 opam files across 378 packages still lacking a &lt;code&gt;license:&lt;/code&gt; field; &lt;a href="https://github.com/hannesm"&gt;Hannes Mehnert&lt;/a&gt; and &lt;a href="https://github.com/kit-ty-kate"&gt;Kate&lt;/a&gt; advised against inferring unverifiable licenses and confirmed SPDX &lt;code&gt;LicenseRef-&lt;/code&gt;/&lt;code&gt;AdditionRef-&lt;/code&gt; prefixes can express custom terms, as used for the &lt;code&gt;ssl&lt;/code&gt; OpenSSL exemption (&lt;a href="https://github.com/ocaml/opam-repository/issues/30849"&gt;ocaml/opam-repository#30849&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;On &lt;a href="https://github.com/ocaml/opam-repository/issues/30843"&gt;ocaml/opam-repository#30843&lt;/a&gt;, &lt;a href="https://github.com/jmid"&gt;Jan Midtgaard&lt;/a&gt; pushed back on AI-generated PR commentary left on the &lt;code&gt;elm-playground&lt;/code&gt; submission as unattributed, vague, and repeated verbatim across packages; &lt;a href="https://github.com/aryx"&gt;Yoann Padioleau&lt;/a&gt; acknowledged the feedback&lt;/li&gt;
+&lt;li&gt;On &lt;a href="https://github.com/ocaml/ocaml.org/issues/2845"&gt;ocaml/ocaml.org#2845&lt;/a&gt;, &lt;a href="https://github.com/paiv"&gt;Pavel Ivashkov&lt;/a&gt; reopened "Body is lacking dark mode styles" after &lt;a href="https://github.com/cuihtlauac"&gt;Cuihtlauac Alvarado&lt;/a&gt; closed it as fixed, clarifying the light background sits behind the &lt;code&gt;body&lt;/code&gt; element itself rather than on it&lt;/li&gt;
+&lt;li&gt;On &lt;a href="https://github.com/ocaml/ocaml.org/issues/3803"&gt;ocaml/ocaml.org#3803&lt;/a&gt;, &lt;a href="https://github.com/Octachron"&gt;Florian Angeletti&lt;/a&gt; pushed back on an "anonymous binder" explanation as too technical for the tutorial's audience and debated with &lt;a href="https://github.com/cuihtlauac"&gt;Cuihtlauac Alvarado&lt;/a&gt; where to introduce "type parameter" in the language tour&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;Emerging Trends&lt;/h2&gt;
+
+&lt;li&gt;The &lt;a href="https://github.com/ocaml/opam-repository/issues/18343" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;license-field backfill&lt;/strong&gt;&lt;/a&gt; against &lt;a href="https://github.com/ocaml/opam-repository/issues/18343"&gt;ocaml/opam-repository#18343&lt;/a&gt; is now a recurring weekly contribution from &lt;a href="https://github.com/jmes2build"&gt;James Lee&lt;/a&gt;, spanning four PRs so far and establishing reusable SPDX conventions for ambiguous licenses&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/ocaml/opam-repository/issues/30820" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;Cryptography and post-quantum packages&lt;/strong&gt;&lt;/a&gt; keep accumulating on opam-repository from a small set of authors: &lt;a href="https://github.com/thevilledev"&gt;Ville Vesilehto&lt;/a&gt;'s &lt;code&gt;mldsa&lt;/code&gt;/&lt;code&gt;mlkem&lt;/code&gt;/&lt;code&gt;slhdsa&lt;/code&gt; (&lt;a href="https://github.com/ocaml/opam-repository/issues/30820"&gt;ocaml/opam-repository#30820&lt;/a&gt;) and &lt;code&gt;hpke&lt;/code&gt; (&lt;a href="https://github.com/ocaml/opam-repository/issues/30858"&gt;ocaml/opam-repository#30858&lt;/a&gt;) directly enabled this week's new Oblivious HTTP stack (&lt;a href="https://github.com/ocaml/opam-repository/issues/30860"&gt;ocaml/opam-repository#30860&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/ocaml/ocaml.org"&gt;ocaml/ocaml.org&lt;/a&gt;'s &lt;code&gt;/mcp&lt;/code&gt; endpoint went through a full &lt;a href="https://github.com/ocaml/ocaml.org/issues/3815" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;harden-then-roll-back cycle&lt;/strong&gt;&lt;/a&gt; within the same week — rate-limit, SSRF, and Origin-validation fixes (&lt;a href="https://github.com/ocaml/ocaml.org/issues/3815"&gt;ocaml/ocaml.org#3815&lt;/a&gt;–&lt;a href="https://github.com/ocaml/ocaml.org/issues/3818"&gt;ocaml/ocaml.org#3818&lt;/a&gt;) landed before the endpoint was disabled in production (&lt;a href="https://github.com/ocaml/ocaml.org/issues/3832"&gt;ocaml/ocaml.org#3832&lt;/a&gt;), suggesting the feature remains experimental&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/ocaml/ocaml.org/issues/3824" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;Dependency-reduction and hygiene work&lt;/strong&gt;&lt;/a&gt; appeared on both repositories: &lt;a href="https://github.com/ocaml/ocaml.org"&gt;ocaml/ocaml.org&lt;/a&gt; removed the Jane Street &lt;code&gt;bin_prot&lt;/code&gt;/ppx stack from &lt;code&gt;data-packer&lt;/code&gt; (&lt;a href="https://github.com/ocaml/ocaml.org/issues/3824"&gt;ocaml/ocaml.org#3824&lt;/a&gt;) and four unused dependencies (&lt;a href="https://github.com/ocaml/ocaml.org/issues/3820"&gt;ocaml/ocaml.org#3820&lt;/a&gt;), while &lt;a href="https://github.com/ocaml/opam-repository"&gt;ocaml/opam-repository&lt;/a&gt; saw routine source-repository relocation and tag-stability maintenance (&lt;code&gt;ppx_mixins&lt;/code&gt;/&lt;code&gt;soteria&lt;/code&gt; moved to a fork, &lt;a href="https://github.com/ocaml/opam-repository/issues/30833"&gt;ocaml/opam-repository#30833&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Explicit &lt;a href="https://github.com/ocaml/ocaml.org/issues/3806" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;AI-content scrutiny&lt;/strong&gt;&lt;/a&gt; surfaced independently on both repositories: &lt;a href="https://github.com/ocaml/ocaml.org"&gt;ocaml/ocaml.org&lt;/a&gt; added disclaimers to AI-drafted tool pages and stripped a leaked AI-chat artifact from a tutorial (&lt;a href="https://github.com/ocaml/ocaml.org/issues/3806"&gt;ocaml/ocaml.org#3806&lt;/a&gt;, &lt;a href="https://github.com/ocaml/ocaml.org/issues/3808"&gt;ocaml/ocaml.org#3808&lt;/a&gt;, &lt;a href="https://github.com/ocaml/ocaml.org/issues/3823"&gt;ocaml/ocaml.org#3823&lt;/a&gt;), while &lt;a href="https://github.com/ocaml/opam-repository"&gt;ocaml/opam-repository&lt;/a&gt; reviewers pushed back on vague AI-generated PR commentary (&lt;a href="https://github.com/ocaml/opam-repository/issues/30843"&gt;ocaml/opam-repository#30843&lt;/a&gt;)&lt;/li&gt;
+&lt;/ul&gt;
+</content><link href="https://thicket.dev/"/><summary>New OHTTP/JACK opam packages and a license-field backfill landed, while ocaml.org hardened then disabled its MCP endpoint in production.</summary><published>2026-10-04T00:00:00+00:00</published></entry><entry><id>https://thicket.dev/groups/ecosystem/2026/week-38</id><title>Week 38, 2026: opam 2.6.0 shipped on opam-repository and was announced on ocaml.org, alongside a cluster of new cryptography and MCP-tooling packages.</title><updated>2026-09-20T00:00:00+00:00</updated><content type="html">
+&lt;style&gt;
+    /* Base styles */
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #333; }
+    h1, h2, h3 { margin-top: 1.5em; margin-bottom: 0.5em; color: #1a1a1a; }
+    h1 { font-size: 1.8em; border-bottom: 2px solid #f0f0f0; padding-bottom: 0.3em; }
+    h2 { font-size: 1.4em; }
+    h3 { font-size: 1.2em; color: #444; }
+    p { margin: 0.8em 0; }
+
+    /* Links */
+    a { color: #0366d6; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Code blocks */
+    code { background: #f6f8fa; padding: 2px 6px; border-radius: 3px; font-family: 'SF Mono', Consolas, monospace; font-size: 0.9em; }
+    pre { background: #f6f8fa; padding: 12px; border-radius: 6px; overflow-x: auto; }
+    pre code { background: none; padding: 0; }
+
+    /* Lists */
+    ul, ol { padding-left: 1.5em; margin: 0.8em 0; }
+    li { margin: 0.3em 0; }
+
+    /* Achievement highlights */
+    .achievement { color: #cc6600; font-weight: 600; }
+
+    /* RUMINANT group links */
+    .ruminant-group-link {
+        color: #6b46c1;
+        font-weight: 500;
+        padding: 2px 6px;
+        background: rgba(107, 70, 193, 0.1);
+        border-radius: 3px;
+        text-decoration: none;
+    }
+    .ruminant-group-link:hover {
+        background: rgba(107, 70, 193, 0.2);
+        text-decoration: none;
+    }
+
+    /* Repository links */
+    .repo-inline { color: #0366d6; font-weight: 500; }
+
+    /* Sections */
+    section { margin: 2em 0; }
+
+    /* Tables */
+    table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+    th, td { padding: 8px 12px; border: 1px solid #ddd; text-align: left; }
+    th { background: #f6f8fa; font-weight: 600; }
+    tr:nth-child(even) { background: #f9f9f9; }
+&lt;/style&gt;
+&lt;h2&gt;New Features&lt;/h2&gt;
+
+&lt;li&gt;&lt;a href="https://github.com/ocaml/opam-repository/issues/30747" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;opam 2.6.0&lt;/strong&gt;&lt;/a&gt; was published as 8 self-hosted packages on opam-repository by &lt;a href="https://github.com/kit-ty-kate"&gt;Kate&lt;/a&gt; (&lt;a href="https://github.com/ocaml/opam-repository/issues/30747"&gt;ocaml/opam-repository#30747&lt;/a&gt;), with &lt;code&gt;opam update&lt;/code&gt; banners rewritten to flag pre-release users and highlight Windows performance gains (&lt;a href="https://github.com/ocaml/opam-repository/issues/30762"&gt;ocaml/opam-repository#30762&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;New &lt;a href="https://github.com/ocaml/opam-repository/issues/30768" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;post-quantum and modern cryptography&lt;/strong&gt;&lt;/a&gt; primitives landed on opam-repository: &lt;code&gt;curve448&lt;/code&gt;/&lt;code&gt;ed448&lt;/code&gt; (RFC 7748/8032, &lt;a href="https://github.com/ocaml/opam-repository/issues/30768"&gt;ocaml/opam-repository#30768&lt;/a&gt;), &lt;code&gt;ascon&lt;/code&gt; (NIST SP 800-232, &lt;a href="https://github.com/ocaml/opam-repository/issues/30774"&gt;ocaml/opam-repository#30774&lt;/a&gt;), and &lt;code&gt;hpke&lt;/code&gt; (RFC 9180, &lt;a href="https://github.com/ocaml/opam-repository/issues/30775"&gt;ocaml/opam-repository#30775&lt;/a&gt;), all by &lt;a href="https://github.com/thevilledev"&gt;Ville Vesilehto&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;moonpool&lt;/code&gt; 0.12 added ambient-context support and &lt;code&gt;lwt.6&lt;/code&gt; compatibility by &lt;a href="https://github.com/c-cube"&gt;Simon Cruanes&lt;/a&gt; (&lt;a href="https://github.com/ocaml/opam-repository/issues/30749"&gt;ocaml/opam-repository#30749&lt;/a&gt;); &lt;code&gt;uucd&lt;/code&gt;/&lt;code&gt;uucp&lt;/code&gt;/&lt;code&gt;uunf&lt;/code&gt;/&lt;code&gt;uuseg&lt;/code&gt; were updated for Unicode 18.0.0 by &lt;a href="https://github.com/dbuenzli"&gt;Daniel Bünzli&lt;/a&gt; (&lt;a href="https://github.com/ocaml/opam-repository/issues/30764"&gt;ocaml/opam-repository#30764&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;ocaml.org published the &lt;a href="https://github.com/ocaml/ocaml.org/pull/3772" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;OCaml 5.5.1&lt;/strong&gt;&lt;/a&gt; release page, including a security note referencing OSEC-2026-18 for &lt;code&gt;Marshal&lt;/code&gt; (&lt;a href="https://github.com/ocaml/ocaml.org/pull/3772"&gt;ocaml/ocaml.org#3772&lt;/a&gt;), and the &lt;strong class="achievement"&gt;opam 2.6.0&lt;/strong&gt; release announcement page by &lt;a href="https://github.com/kit-ty-kate"&gt;Kate&lt;/a&gt; (&lt;a href="https://github.com/ocaml/ocaml.org/pull/3774"&gt;ocaml/ocaml.org#3774&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;ocaml.org switched its default package-documentation backend from &lt;code&gt;sage.ci.dev&lt;/code&gt; to &lt;code&gt;dill.caelum.ci.dev&lt;/code&gt; (&lt;a href="https://github.com/ocaml/ocaml.org/pull/3776"&gt;ocaml/ocaml.org#3776&lt;/a&gt;) and fixed a stale four-year-old ppx documentation link on the Metaprogramming tutorial by &lt;a href="https://github.com/khalidbelk"&gt;Khalid&lt;/a&gt; (&lt;a href="https://github.com/ocaml/ocaml.org/pull/3769"&gt;ocaml/ocaml.org#3769&lt;/a&gt;)&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;Group Overview&lt;/h2&gt;
+
+&lt;li&gt;&lt;a href="https://github.com/ocaml/opam-repository"&gt;ocaml/opam-repository&lt;/a&gt; rolled out &lt;a href="https://github.com/ocaml/opam-repository/issues/30747" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;opam 2.6.0&lt;/strong&gt;&lt;/a&gt; as self-hosted packages (&lt;a href="https://github.com/ocaml/opam-repository/issues/30747"&gt;ocaml/opam-repository#30747&lt;/a&gt;) and shipped a cluster of new cryptography packages, including a post-quantum &lt;code&gt;mldsa&lt;/code&gt;/&lt;code&gt;mlkem&lt;/code&gt;/&lt;code&gt;slhdsa&lt;/code&gt; suite awaiting merge (&lt;a href="https://github.com/ocaml/opam-repository/issues/30778"&gt;ocaml/opam-repository#30778&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/ocaml/ocaml.org"&gt;ocaml/ocaml.org&lt;/a&gt; published release-announcement pages for &lt;a href="https://github.com/ocaml/ocaml.org/pull/3772" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;OCaml 5.5.1&lt;/strong&gt;&lt;/a&gt; (&lt;a href="https://github.com/ocaml/ocaml.org/pull/3772"&gt;ocaml/ocaml.org#3772&lt;/a&gt;) and &lt;strong class="achievement"&gt;opam 2.6.0&lt;/strong&gt; (&lt;a href="https://github.com/ocaml/ocaml.org/pull/3774"&gt;ocaml/ocaml.org#3774&lt;/a&gt;) in the same week those releases shipped on opam-repository&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/Kakadu"&gt;Dmitrii Kosarev&lt;/a&gt; worked through a batch of OCaml-5 compatibility fixes and archival proposals on opam-repository (&lt;a href="https://github.com/ocaml/opam-repository/issues/30752"&gt;ocaml/opam-repository#30752&lt;/a&gt;, &lt;a href="https://github.com/ocaml/opam-repository/issues/30754"&gt;ocaml/opam-repository#30754&lt;/a&gt;, &lt;a href="https://github.com/ocaml/opam-repository/issues/30742"&gt;ocaml/opam-repository#30742&lt;/a&gt;), while &lt;a href="https://github.com/mtelvers"&gt;Mark Elvers&lt;/a&gt; root-caused platform-specific CI failures spanning FreeBSD, openSUSE, and dune build ordering (&lt;a href="https://github.com/ocaml/opam-repository/issues/30741"&gt;ocaml/opam-repository#30741&lt;/a&gt;, &lt;a href="https://github.com/ocaml/opam-repository/issues/30767"&gt;ocaml/opam-repository#30767&lt;/a&gt;, &lt;a href="https://github.com/ocaml/opam-repository/issues/30749"&gt;ocaml/opam-repository#30749&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/cuihtlauac"&gt;Cuihtlauac Alvarado&lt;/a&gt; opened a proposal on ocaml.org to host a public &lt;a href="https://github.com/ocaml/ocaml.org/issues/3775" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;MCP server&lt;/strong&gt;&lt;/a&gt; exposing package documentation and dependency data to LLM assistants (&lt;a href="https://github.com/ocaml/ocaml.org/issues/3775"&gt;ocaml/ocaml.org#3775&lt;/a&gt;)&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;Cross-Repository Work&lt;/h2&gt;
+
+&lt;li&gt;&lt;a href="https://github.com/ocaml/opam-repository/issues/30747" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;opam 2.6.0&lt;/strong&gt;&lt;/a&gt; shipped on opam-repository as 8 self-hosted packages (&lt;a href="https://github.com/ocaml/opam-repository/issues/30747"&gt;ocaml/opam-repository#30747&lt;/a&gt;) and was announced the same week on ocaml.org by the same author, &lt;a href="https://github.com/kit-ty-kate"&gt;Kate&lt;/a&gt; (&lt;a href="https://github.com/ocaml/ocaml.org/pull/3774"&gt;ocaml/ocaml.org#3774&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/ocaml/opam-repository/issues/30759" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;MCP (Model Context Protocol) tooling&lt;/strong&gt;&lt;/a&gt; advanced on both repositories: opam-repository gained &lt;code&gt;boulodrome&lt;/code&gt;, an MCP server for Rocq/Coq proof assistance (&lt;a href="https://github.com/ocaml/opam-repository/issues/30759"&gt;ocaml/opam-repository#30759&lt;/a&gt;), and an Eio-native LLM client package &lt;code&gt;verdict&lt;/code&gt; (&lt;a href="https://github.com/ocaml/opam-repository/issues/30773"&gt;ocaml/opam-repository#30773&lt;/a&gt;), while &lt;a href="https://github.com/cuihtlauac"&gt;Cuihtlauac Alvarado&lt;/a&gt; proposed hosting a public MCP server on ocaml.org that would expose package documentation and dependency data, explicitly built on the same &lt;code&gt;dill.caelum.ci.dev&lt;/code&gt; doc-server backend that ocaml.org's config was updated to reference this week (&lt;a href="https://github.com/ocaml/ocaml.org/issues/3775"&gt;ocaml/ocaml.org#3775&lt;/a&gt;, &lt;a href="https://github.com/ocaml/ocaml.org/pull/3776"&gt;ocaml/ocaml.org#3776&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;The &lt;code&gt;janestreet_cpuid.v0.17.0&lt;/code&gt; compatibility issue on opam-repository was flagged by &lt;a href="https://github.com/avsm"&gt;Anil Madhavapeddy&lt;/a&gt; as potentially relevant to the separate &lt;a href="https://github.com/oxcaml/opam-repository"&gt;oxcaml/opam-repository&lt;/a&gt; fork (&lt;a href="https://github.com/ocaml/opam-repository/issues/30734"&gt;ocaml/opam-repository#30734&lt;/a&gt;)&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;Notable Discussions&lt;/h2&gt;
+
+&lt;li&gt;&lt;a href="https://github.com/cuihtlauac"&gt;Cuihtlauac Alvarado&lt;/a&gt; proposed hosting a public, read-only &lt;a href="https://github.com/ocaml/ocaml.org/issues/3775" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;MCP server&lt;/strong&gt;&lt;/a&gt; on ocaml.org exposing package documentation search and dependency/reverse-dependency data over Streamable HTTP, with a phased backlog and a follow-up capacity analysis noting MCP's POST-based transport would bypass the existing Varnish edge cache (&lt;a href="https://github.com/ocaml/ocaml.org/issues/3775"&gt;ocaml/ocaml.org#3775&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/kit-ty-kate"&gt;Kate&lt;/a&gt; proposed a bot on opam-repository that comments on merged PRs once packages are live on opam.ocaml.org, mirroring a feature on winget-pkgs (&lt;a href="https://github.com/ocaml/opam-repository/issues/30766"&gt;ocaml/opam-repository#30766&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Cross-platform build debugging on the &lt;code&gt;ollvm&lt;/code&gt; autotools fix surfaced separate FreeBSD and Windows/Cygwin issues, root-caused by &lt;a href="https://github.com/mtelvers"&gt;Mark Elvers&lt;/a&gt; (&lt;a href="https://github.com/ocaml/opam-repository/issues/30741"&gt;ocaml/opam-repository#30741&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;On the ocaml.org 5.5.1 release PR, &lt;a href="https://github.com/Octachron"&gt;Florian Angeletti&lt;/a&gt; raised the idea of an auto-linking feature for PR/issue references in release notes (&lt;a href="https://github.com/ocaml/ocaml.org/pull/3772"&gt;ocaml/ocaml.org#3772&lt;/a&gt;)&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;Emerging Trends&lt;/h2&gt;
+
+&lt;li&gt;&lt;a href="https://github.com/ocaml/opam-repository/issues/30768" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;Cryptography and MCP tooling&lt;/strong&gt;&lt;/a&gt; are growing in parallel across the group: opam-repository shipped &lt;code&gt;curve448&lt;/code&gt;/&lt;code&gt;ed448&lt;/code&gt;, &lt;code&gt;ascon&lt;/code&gt;, &lt;code&gt;hpke&lt;/code&gt;, and an opened post-quantum suite (&lt;a href="https://github.com/ocaml/opam-repository/issues/30768"&gt;ocaml/opam-repository#30768&lt;/a&gt;, &lt;a href="https://github.com/ocaml/opam-repository/issues/30774"&gt;ocaml/opam-repository#30774&lt;/a&gt;, &lt;a href="https://github.com/ocaml/opam-repository/issues/30775"&gt;ocaml/opam-repository#30775&lt;/a&gt;, &lt;a href="https://github.com/ocaml/opam-repository/issues/30778"&gt;ocaml/opam-repository#30778&lt;/a&gt;), while both repos saw MCP-related work — &lt;code&gt;boulodrome&lt;/code&gt; and &lt;code&gt;verdict&lt;/code&gt; on opam-repository, and the hosted MCP server proposal on ocaml.org (&lt;a href="https://github.com/ocaml/opam-repository/issues/30759"&gt;ocaml/opam-repository#30759&lt;/a&gt;, &lt;a href="https://github.com/ocaml/ocaml.org/issues/3775"&gt;ocaml/ocaml.org#3775&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/ocaml/opam-repository/issues/30747" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;opam 2.6.0's rollout&lt;/strong&gt;&lt;/a&gt; continued to track closely between repositories, with the package release and repository UX nudges on opam-repository (&lt;a href="https://github.com/ocaml/opam-repository/issues/30747"&gt;ocaml/opam-repository#30747&lt;/a&gt;, &lt;a href="https://github.com/ocaml/opam-repository/issues/30762"&gt;ocaml/opam-repository#30762&lt;/a&gt;) matched by the same-week announcement page on ocaml.org (&lt;a href="https://github.com/ocaml/ocaml.org/pull/3774"&gt;ocaml/ocaml.org#3774&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Reviewers on opam-repository increasingly root-caused platform-specific CI failures rather than skipping them, covering FreeBSD make semantics, openSUSE package renames, and dune &lt;code&gt;(optional)&lt;/code&gt;-library build ordering, largely by &lt;a href="https://github.com/mtelvers"&gt;Mark Elvers&lt;/a&gt; (&lt;a href="https://github.com/ocaml/opam-repository/issues/30741"&gt;ocaml/opam-repository#30741&lt;/a&gt;, &lt;a href="https://github.com/ocaml/opam-repository/issues/30767"&gt;ocaml/opam-repository#30767&lt;/a&gt;, &lt;a href="https://github.com/ocaml/opam-repository/issues/30749"&gt;ocaml/opam-repository#30749&lt;/a&gt;)&lt;/li&gt;
+&lt;/ul&gt;
+</content><link href="https://thicket.dev/"/><summary>opam 2.6.0 shipped on opam-repository and was announced on ocaml.org, alongside a cluster of new cryptography and MCP-tooling packages.</summary><published>2026-09-20T00:00:00+00:00</published></entry><entry><id>https://thicket.dev/groups/ecosystem/2026/week-37</id><title>Week 37, 2026: x509 1.2.0's breaking release cascaded through opam-repository's TLS stack while ocaml.org fixed a doc-page OOM incident.</title><updated>2026-09-13T00:00:00+00:00</updated><content type="html">
 &lt;style&gt;
     /* Base styles */
     body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #333; }

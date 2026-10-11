@@ -1,5 +1,280 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><id>https://thicket.dev/feeds/core.xml</id><title>OCaml Core (Weekly)</title><updated>2026-09-13T00:00:00+00:00</updated><author><name>Anil Madhavapeddy</name><email>anil@recoil.org</email></author><link href="https://thicket.dev/feeds/core.xml" rel="self"/><link href="https://thicket.dev/" rel="alternate"/><generator uri="https://lkiesow.github.io/python-feedgen" version="1.0.0">python-feedgen</generator><subtitle>Core OCaml language, compiler, and essential tooling</subtitle><entry><id>https://thicket.dev/groups/core/2026/week-37</id><title>Week 37, 2026: ocaml/ocaml advanced runtime_events tooling, GADT-soundness and Windows fixes, and governance changes; ocaml/RFCs recorded no activity.</title><updated>2026-09-13T00:00:00+00:00</updated><content type="html">
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><id>https://thicket.dev/feeds/core.xml</id><title>OCaml Core (Weekly)</title><updated>2026-10-04T00:00:00+00:00</updated><author><name>Anil Madhavapeddy</name><email>anil@recoil.org</email></author><link href="https://thicket.dev/feeds/core.xml" rel="self"/><link href="https://thicket.dev/" rel="alternate"/><generator uri="https://lkiesow.github.io/python-feedgen" version="1.0.0">python-feedgen</generator><subtitle>Core OCaml language, compiler, and essential tooling</subtitle><entry><id>https://thicket.dev/groups/core/2026/week-40</id><title>Week 40, 2026: OCaml 5.6 branched from trunk, alongside three security fixes, an optional-polymorphic-parameters feature, and backend performance work.</title><updated>2026-10-04T00:00:00+00:00</updated><content type="html">
+&lt;style&gt;
+    /* Base styles */
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #333; }
+    h1, h2, h3 { margin-top: 1.5em; margin-bottom: 0.5em; color: #1a1a1a; }
+    h1 { font-size: 1.8em; border-bottom: 2px solid #f0f0f0; padding-bottom: 0.3em; }
+    h2 { font-size: 1.4em; }
+    h3 { font-size: 1.2em; color: #444; }
+    p { margin: 0.8em 0; }
+
+    /* Links */
+    a { color: #0366d6; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Code blocks */
+    code { background: #f6f8fa; padding: 2px 6px; border-radius: 3px; font-family: 'SF Mono', Consolas, monospace; font-size: 0.9em; }
+    pre { background: #f6f8fa; padding: 12px; border-radius: 6px; overflow-x: auto; }
+    pre code { background: none; padding: 0; }
+
+    /* Lists */
+    ul, ol { padding-left: 1.5em; margin: 0.8em 0; }
+    li { margin: 0.3em 0; }
+
+    /* Achievement highlights */
+    .achievement { color: #cc6600; font-weight: 600; }
+
+    /* RUMINANT group links */
+    .ruminant-group-link {
+        color: #6b46c1;
+        font-weight: 500;
+        padding: 2px 6px;
+        background: rgba(107, 70, 193, 0.1);
+        border-radius: 3px;
+        text-decoration: none;
+    }
+    .ruminant-group-link:hover {
+        background: rgba(107, 70, 193, 0.2);
+        text-decoration: none;
+    }
+
+    /* Repository links */
+    .repo-inline { color: #0366d6; font-weight: 500; }
+
+    /* Sections */
+    section { margin: 2em 0; }
+
+    /* Tables */
+    table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+    th, td { padding: 8px 12px; border: 1px solid #ddd; text-align: left; }
+    th { background: #f6f8fa; font-weight: 600; }
+    tr:nth-child(even) { background: #f9f9f9; }
+&lt;/style&gt;
+&lt;h2&gt;New Features&lt;/h2&gt;
+
+&lt;li&gt;Language support for &lt;a href="https://github.com/ocaml/ocaml/pull/14985" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;optional polymorphic parameters&lt;/strong&gt;&lt;/a&gt; was merged, allowing syntax such as &lt;code&gt;let run ?(observer : 'a. (unit -&gt; 'a) -&gt; 'a = fun k -&gt; k ()) = ...&lt;/code&gt; (&lt;a href="https://github.com/ocaml/ocaml/pull/14985"&gt;ocaml/ocaml#14985&lt;/a&gt;) by &lt;a href="https://github.com/johnyob"&gt;Alistair&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;Three security fixes were merged by &lt;a href="https://github.com/xavierleroy"&gt;Xavier Leroy&lt;/a&gt;: an integer-overflow guard when computing data size in &lt;code&gt;Unix.map_file&lt;/code&gt; (OSEC-2026-22, &lt;a href="https://github.com/ocaml/ocaml/pull/15112"&gt;ocaml/ocaml#15112&lt;/a&gt;), validation of captured-group bounds in &lt;code&gt;Str.string_partial_match&lt;/code&gt; (OSEC-2026-21, &lt;a href="https://github.com/ocaml/ocaml/pull/15113"&gt;ocaml/ocaml#15113&lt;/a&gt;), and fixes for multiple demarshaling issues in &lt;code&gt;Marshal.from_{channel,string,bytes}&lt;/code&gt; (OSEC-2026-23, &lt;a href="https://github.com/ocaml/ocaml/pull/15115"&gt;ocaml/ocaml#15115&lt;/a&gt;).&lt;/li&gt;
+&lt;li&gt;A correctness bug in &lt;a href="https://github.com/ocaml/ocaml/pull/15114" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;pattern-matching compilation&lt;/strong&gt;&lt;/a&gt; was fixed where a record field could be read as an immediate using GADT equations that only hold in one row of the match, leaving native-code values unregistered as GC roots (&lt;a href="https://github.com/ocaml/ocaml/pull/15114"&gt;ocaml/ocaml#15114&lt;/a&gt;) by &lt;a href="https://github.com/vouillon"&gt;Jérôme Vouillon&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;Int64.of_float&lt;/code&gt;/&lt;code&gt;to_float&lt;/code&gt; and the &lt;code&gt;Nativeint&lt;/code&gt;/&lt;code&gt;Int32&lt;/code&gt; equivalents now compile to a &lt;a href="https://github.com/ocaml/ocaml/pull/15084" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;single instruction instead of a C call&lt;/strong&gt;&lt;/a&gt;, giving 1.3x-2x speedups across amd64, arm64, POWER and s390x (&lt;a href="https://github.com/ocaml/ocaml/pull/15084"&gt;ocaml/ocaml#15084&lt;/a&gt;) by &lt;a href="https://github.com/Zaneham"&gt;Zane Hambly&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/ocaml/ocaml/pull/15090" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;Unaligned memory accesses are now allowed on s390x&lt;/strong&gt;&lt;/a&gt;, speeding up &lt;code&gt;Bytes.get_int64&lt;/code&gt; and similar by over 2x and roughly doubling digestif's BLAKE2b/SHA-512 throughput (&lt;a href="https://github.com/ocaml/ocaml/pull/15090"&gt;ocaml/ocaml#15090&lt;/a&gt;) by &lt;a href="https://github.com/Zaneham"&gt;Zane Hambly&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;Weak.blit&lt;/code&gt; was reimplemented to run in time proportional to the blit length rather than the ephemeron's key count, fixing a worst case that could take hours (&lt;a href="https://github.com/ocaml/ocaml/pull/15033"&gt;ocaml/ocaml#15033&lt;/a&gt;) by &lt;a href="https://github.com/gasche"&gt;Gabriel Scherer&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;Bytecode modules now carry more &lt;a href="https://github.com/ocaml/ocaml/pull/15122" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;optimization hints&lt;/strong&gt;&lt;/a&gt; (immediate-value reads, variant-tag tests) for consumers such as Js&lt;em&gt;of&lt;/em&gt;ocaml and Wasm&lt;em&gt;of&lt;/em&gt;ocaml (&lt;a href="https://github.com/ocaml/ocaml/pull/15122"&gt;ocaml/ocaml#15122&lt;/a&gt;) by &lt;a href="https://github.com/vouillon"&gt;Jérôme Vouillon&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;The &lt;a href="https://github.com/ocaml/ocaml/pull/15117" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;instrumented runtime is no longer built by default&lt;/strong&gt;&lt;/a&gt;, ahead of its planned removal after the 5.6 branch (&lt;a href="https://github.com/ocaml/ocaml/pull/15117"&gt;ocaml/ocaml#15117&lt;/a&gt;) by &lt;a href="https://github.com/dra27"&gt;David Allsopp&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;Printing of &lt;a href="https://github.com/ocaml/ocaml/pull/15118" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;reserved-identifier module type names&lt;/strong&gt;&lt;/a&gt; (e.g. &lt;code&gt;\#module&lt;/code&gt;) in the toplevel and &lt;code&gt;-dsource&lt;/code&gt; was fixed so output parses back correctly (&lt;a href="https://github.com/ocaml/ocaml/pull/15118"&gt;ocaml/ocaml#15118&lt;/a&gt;) by &lt;a href="https://github.com/nojb"&gt;Nicolás Ojeda Bär&lt;/a&gt;, with further corner-case fixes to raw-identifier printing (&lt;a href="https://github.com/ocaml/ocaml/pull/15124"&gt;ocaml/ocaml#15124&lt;/a&gt;) by &lt;a href="https://github.com/Octachron"&gt;Florian Angeletti&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;Error messages for duplicate record labels and constructors now say "Duplicate" instead of implying exactly two occurrences (&lt;a href="https://github.com/ocaml/ocaml/issues/14958"&gt;ocaml/ocaml#14958&lt;/a&gt;, &lt;a href="https://github.com/ocaml/ocaml/pull/15120"&gt;ocaml/ocaml#15120&lt;/a&gt;) by &lt;a href="https://github.com/crqch"&gt;Michał Kosior&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;Windows &lt;code&gt;socketpair&lt;/code&gt;+&lt;code&gt;AF_UNIX&lt;/code&gt; emulation received a round of fixes, including a blocking-section bug, a path-collision race, and incorrect peer-PID checks (&lt;a href="https://github.com/ocaml/ocaml/pull/13450"&gt;ocaml/ocaml#13450&lt;/a&gt;) by &lt;a href="https://github.com/MisterDA"&gt;Antonin Décimo&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;Detection of &lt;code&gt;dup3&lt;/code&gt;/&lt;code&gt;pipe2&lt;/code&gt; on future macOS SDKs was fixed so missing functions are correctly rejected at configure time instead of crashing at runtime (&lt;a href="https://github.com/ocaml/ocaml/issues/15067"&gt;ocaml/ocaml#15067&lt;/a&gt;, &lt;a href="https://github.com/ocaml/ocaml/pull/15071"&gt;ocaml/ocaml#15071&lt;/a&gt;) by &lt;a href="https://github.com/MisterDA"&gt;Antonin Décimo&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;The path-compression logic in &lt;code&gt;Types.repr&lt;/code&gt; was refactored into a single shared definition instead of three duplicated copies (&lt;a href="https://github.com/ocaml/ocaml/pull/14910"&gt;ocaml/ocaml#14910&lt;/a&gt;) by &lt;a href="https://github.com/gasche"&gt;Gabriel Scherer&lt;/a&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;Group Overview&lt;/h2&gt;
+
+&lt;li&gt;&lt;a href="https://github.com/ocaml/ocaml"&gt;ocaml/ocaml&lt;/a&gt; branched the &lt;a href="https://github.com/ocaml/ocaml/pull/14985" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;5.6 release&lt;/strong&gt;&lt;/a&gt; from trunk this week (&lt;a href="https://github.com/ocaml/ocaml/commit/bab8b93765f6cacd9d4e7871a2dcd8d39edd17d3"&gt;bab8b93&lt;/a&gt;), alongside the merge of optional polymorphic function parameters (&lt;a href="https://github.com/ocaml/ocaml/pull/14985"&gt;ocaml/ocaml#14985&lt;/a&gt;) and three security fixes (&lt;a href="https://github.com/ocaml/ocaml/pull/15112"&gt;ocaml/ocaml#15112&lt;/a&gt;, &lt;a href="https://github.com/ocaml/ocaml/pull/15113"&gt;ocaml/ocaml#15113&lt;/a&gt;, &lt;a href="https://github.com/ocaml/ocaml/pull/15115"&gt;ocaml/ocaml#15115&lt;/a&gt;).&lt;/li&gt;
+&lt;li&gt;Sustained multi-architecture backend performance work continued, including float/boxed-integer conversion speedups (&lt;a href="https://github.com/ocaml/ocaml/pull/15084"&gt;ocaml/ocaml#15084&lt;/a&gt;) and s390x unaligned-access support (&lt;a href="https://github.com/ocaml/ocaml/pull/15090"&gt;ocaml/ocaml#15090&lt;/a&gt;).&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/ocaml/RFCs"&gt;ocaml/RFCs&lt;/a&gt; had no recorded activity during this period.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;Notable Discussions&lt;/h2&gt;
+
+&lt;li&gt;On &lt;a href="https://github.com/ocaml/ocaml/issues/15125"&gt;ocaml/ocaml#15125&lt;/a&gt;, maintainers debated whether the compiler's 16MB &lt;code&gt;In_channel.input_all&lt;/code&gt; limit on 32-bit architectures is an acceptable platform limitation or should be worked around with bigarrays; &lt;a href="https://github.com/gasche"&gt;Gabriel Scherer&lt;/a&gt;, who introduced the original change, posted an untested branch with a tentative fix and asked &lt;a href="https://github.com/glondu"&gt;Stéphane Glondu&lt;/a&gt; to verify it against the Camomile regression that surfaced the issue.&lt;/li&gt;
+&lt;li&gt;On &lt;a href="https://github.com/ocaml/ocaml/pull/15100"&gt;ocaml/ocaml#15100&lt;/a&gt;, &lt;a href="https://github.com/dra27"&gt;David Allsopp&lt;/a&gt; argued for importing FlexDLL's history via a Git subtree merge rather than a plain merge so that blame and future upstream syncs stay straightforward; &lt;a href="https://github.com/nojb"&gt;Nicolás Ojeda Bär&lt;/a&gt; reworked the PR accordingly, shrinking the custom sync script considerably.&lt;/li&gt;
+&lt;li&gt;Across the three security-fix PRs merged this week (&lt;a href="https://github.com/ocaml/ocaml/pull/15112"&gt;ocaml/ocaml#15112&lt;/a&gt;, &lt;a href="https://github.com/ocaml/ocaml/pull/15113"&gt;ocaml/ocaml#15113&lt;/a&gt;, &lt;a href="https://github.com/ocaml/ocaml/pull/15115"&gt;ocaml/ocaml#15115&lt;/a&gt;), &lt;a href="https://github.com/hannesm"&gt;Hannes Mehnert&lt;/a&gt; and &lt;a href="https://github.com/xavierleroy"&gt;Xavier Leroy&lt;/a&gt; worked through a mix-up in assigning OSEC advisory numbers, after which &lt;a href="https://github.com/edwintorok"&gt;Török Edwin&lt;/a&gt; proposed a reservation mechanism for advisory IDs in a companion PR on the security-advisories repository.&lt;/li&gt;
+&lt;li&gt;On &lt;a href="https://github.com/ocaml/ocaml/pull/15094"&gt;ocaml/ocaml#15094&lt;/a&gt;, &lt;a href="https://github.com/Zaneham"&gt;Zane Hambly&lt;/a&gt; framed adding SIMD-shaped bulk float-array primitives without SIMD types in the language, drawing a historical parallel to 1980s VS FORTRAN loop-shape vectorization; reviewers including &lt;a href="https://github.com/nojb"&gt;Nicolás Ojeda Bär&lt;/a&gt; raised concerns about &lt;code&gt;ARCH_ALIGN_DOUBLE&lt;/code&gt; handling in the implementation.&lt;/li&gt;
+&lt;li&gt;On &lt;a href="https://github.com/ocaml/ocaml/pull/15018"&gt;ocaml/ocaml#15018&lt;/a&gt; (merged the prior week), &lt;a href="https://github.com/udesou"&gt;Eduardo Souza&lt;/a&gt; reported that the new &lt;code&gt;caml_int_clz&lt;/code&gt;/&lt;code&gt;caml_int_ctz&lt;/code&gt; runtime symbols clash with identically-named stubs in the third-party &lt;code&gt;ocaml_intrinsics_kernel&lt;/code&gt; library, breaking native linking; &lt;a href="https://github.com/nojb"&gt;Nicolás Ojeda Bär&lt;/a&gt; noted the &lt;code&gt;caml_&lt;/code&gt; prefix is reserved for the runtime and the fix belongs downstream.&lt;/li&gt;
+&lt;li&gt;Maintainers &lt;a href="https://github.com/OlivierNicole"&gt;Olivier Nicole&lt;/a&gt; and &lt;a href="https://github.com/Octachron"&gt;Florian Angeletti&lt;/a&gt; asked &lt;a href="https://github.com/jrile018"&gt;John Riley&lt;/a&gt; to slow down after opening and closing eight PRs within a day with limited follow-through (&lt;a href="https://github.com/ocaml/ocaml/pull/15101"&gt;ocaml/ocaml#15101&lt;/a&gt;, &lt;a href="https://github.com/ocaml/ocaml/pull/15104"&gt;ocaml/ocaml#15104&lt;/a&gt;, &lt;a href="https://github.com/ocaml/ocaml/pull/15106"&gt;ocaml/ocaml#15106&lt;/a&gt;, &lt;a href="https://github.com/ocaml/ocaml/pull/15111"&gt;ocaml/ocaml#15111&lt;/a&gt;), who acknowledged the feedback and committed to focusing on fewer PRs.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;Emerging Trends&lt;/h2&gt;
+
+&lt;li&gt;The &lt;a href="https://github.com/ocaml/ocaml/pull/15094" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;5.6 release branch was cut&lt;/strong&gt;&lt;/a&gt; this week (&lt;a href="https://github.com/ocaml/ocaml/commit/bab8b93765f6cacd9d4e7871a2dcd8d39edd17d3"&gt;bab8b93&lt;/a&gt;), which typically shifts incoming feature work (like the SIMD RFC &lt;a href="https://github.com/ocaml/ocaml/pull/15094"&gt;ocaml/ocaml#15094&lt;/a&gt; and atomic-op PR &lt;a href="https://github.com/ocaml/ocaml/pull/14980"&gt;ocaml/ocaml#14980&lt;/a&gt;) toward targeting the next trunk cycle while 5.6 stabilizes.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/Zaneham"&gt;Zane Hambly&lt;/a&gt; has produced a sustained stream of low-level, multi-architecture performance PRs this month spanning float/int conversions (&lt;a href="https://github.com/ocaml/ocaml/pull/15084"&gt;ocaml/ocaml#15084&lt;/a&gt;), s390x alignment (&lt;a href="https://github.com/ocaml/ocaml/pull/15090"&gt;ocaml/ocaml#15090&lt;/a&gt;), bit-counting primitives (&lt;a href="https://github.com/ocaml/ocaml/pull/15018"&gt;ocaml/ocaml#15018&lt;/a&gt;), atomics (&lt;a href="https://github.com/ocaml/ocaml/pull/14980"&gt;ocaml/ocaml#14980&lt;/a&gt;), and SIMD-shaped array ops (&lt;a href="https://github.com/ocaml/ocaml/pull/15094"&gt;ocaml/ocaml#15094&lt;/a&gt;), each benchmarked across amd64, arm64, POWER, s390x and riscv.&lt;/li&gt;
+&lt;li&gt;Disclosed AI assistance (Claude or OpenAI Codex) in PR descriptions continued to be common, appearing in &lt;a href="https://github.com/ocaml/ocaml/pull/15130"&gt;ocaml/ocaml#15130&lt;/a&gt;, &lt;a href="https://github.com/ocaml/ocaml/pull/15122"&gt;ocaml/ocaml#15122&lt;/a&gt;, &lt;a href="https://github.com/ocaml/ocaml/pull/15114"&gt;ocaml/ocaml#15114&lt;/a&gt;, &lt;a href="https://github.com/ocaml/ocaml/pull/15129"&gt;ocaml/ocaml#15129&lt;/a&gt;, &lt;a href="https://github.com/ocaml/ocaml/pull/15101"&gt;ocaml/ocaml#15101&lt;/a&gt;, &lt;a href="https://github.com/ocaml/ocaml/pull/15104"&gt;ocaml/ocaml#15104&lt;/a&gt;, &lt;a href="https://github.com/ocaml/ocaml/pull/15106"&gt;ocaml/ocaml#15106&lt;/a&gt;, and &lt;a href="https://github.com/ocaml/ocaml/pull/14527"&gt;ocaml/ocaml#14527&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;Security-fix coordination between the OCaml team and the security-advisories maintainers exposed process gaps in OSEC numbering, prompting a concrete proposal to reserve advisory IDs in advance.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/ocaml/RFCs"&gt;ocaml/RFCs&lt;/a&gt; saw no activity this week, even as RFC-style proposals (e.g. the SIMD-shaped array-ops draft &lt;a href="https://github.com/ocaml/ocaml/pull/15094"&gt;ocaml/ocaml#15094&lt;/a&gt;) continued to be discussed directly as PRs on ocaml/ocaml.&lt;/li&gt;
+&lt;/ul&gt;
+</content><link href="https://thicket.dev/"/><summary>OCaml 5.6 branched from trunk, alongside three security fixes, an optional-polymorphic-parameters feature, and backend performance work.</summary><published>2026-10-04T00:00:00+00:00</published></entry><entry><id>https://thicket.dev/groups/core/2026/week-39</id><title>Week 39, 2026: ocaml/ocaml merged Windows Unix.select fixes, new Int bit-counting primitives, and Dynarray sorting; ocaml/RFCs had no recorded activity.</title><updated>2026-09-27T00:00:00+00:00</updated><content type="html">
+&lt;style&gt;
+    /* Base styles */
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #333; }
+    h1, h2, h3 { margin-top: 1.5em; margin-bottom: 0.5em; color: #1a1a1a; }
+    h1 { font-size: 1.8em; border-bottom: 2px solid #f0f0f0; padding-bottom: 0.3em; }
+    h2 { font-size: 1.4em; }
+    h3 { font-size: 1.2em; color: #444; }
+    p { margin: 0.8em 0; }
+
+    /* Links */
+    a { color: #0366d6; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Code blocks */
+    code { background: #f6f8fa; padding: 2px 6px; border-radius: 3px; font-family: 'SF Mono', Consolas, monospace; font-size: 0.9em; }
+    pre { background: #f6f8fa; padding: 12px; border-radius: 6px; overflow-x: auto; }
+    pre code { background: none; padding: 0; }
+
+    /* Lists */
+    ul, ol { padding-left: 1.5em; margin: 0.8em 0; }
+    li { margin: 0.3em 0; }
+
+    /* Achievement highlights */
+    .achievement { color: #cc6600; font-weight: 600; }
+
+    /* RUMINANT group links */
+    .ruminant-group-link {
+        color: #6b46c1;
+        font-weight: 500;
+        padding: 2px 6px;
+        background: rgba(107, 70, 193, 0.1);
+        border-radius: 3px;
+        text-decoration: none;
+    }
+    .ruminant-group-link:hover {
+        background: rgba(107, 70, 193, 0.2);
+        text-decoration: none;
+    }
+
+    /* Repository links */
+    .repo-inline { color: #0366d6; font-weight: 500; }
+
+    /* Sections */
+    section { margin: 2em 0; }
+
+    /* Tables */
+    table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+    th, td { padding: 8px 12px; border: 1px solid #ddd; text-align: left; }
+    th { background: #f6f8fa; font-weight: 600; }
+    tr:nth-child(even) { background: #f9f9f9; }
+&lt;/style&gt;
+&lt;h2&gt;New Features&lt;/h2&gt;
+
+&lt;li&gt;&lt;code&gt;Int.popcount&lt;/code&gt;, &lt;code&gt;Int.leading_zeros&lt;/code&gt;, and &lt;code&gt;Int.trailing_zeros&lt;/code&gt; are reimplemented as &lt;a href="https://github.com/ocaml/ocaml/issues/15018" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;C primitives&lt;/strong&gt;&lt;/a&gt;, emitting native &lt;code&gt;bsr&lt;/code&gt;/&lt;code&gt;bsf&lt;/code&gt; on amd64 and &lt;code&gt;clz&lt;/code&gt;/&lt;code&gt;rbit&lt;/code&gt; on arm64 instead of calling into C, by &lt;a href="https://github.com/Zaneham"&gt;Zane Hambly&lt;/a&gt; (&lt;a href="https://github.com/ocaml/ocaml/issues/15018"&gt;ocaml/ocaml#15018&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;Dynarray&lt;/code&gt; gains &lt;a href="https://github.com/ocaml/ocaml/issues/14848" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;sorting support&lt;/strong&gt;&lt;/a&gt; with new &lt;code&gt;stable_sort_sub&lt;/code&gt;, &lt;code&gt;stable_sort&lt;/code&gt;, and &lt;code&gt;sort&lt;/code&gt; functions, implemented by &lt;a href="https://github.com/Jeannalyse"&gt;@Jeannalyse&lt;/a&gt; (&lt;a href="https://github.com/ocaml/ocaml/issues/14848"&gt;ocaml/ocaml#14848&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;Weak.get_copy&lt;/code&gt; is now &lt;a href="https://github.com/ocaml/ocaml/issues/15064" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;deprecated&lt;/strong&gt;&lt;/a&gt;, becoming an alias for &lt;code&gt;Weak.get&lt;/code&gt; after the shallow-copy behavior proved error-prone and interacted badly with mutable values and continuations, by &lt;a href="https://github.com/gasche"&gt;Gabriel Scherer&lt;/a&gt; (&lt;a href="https://github.com/ocaml/ocaml/issues/15064"&gt;ocaml/ocaml#15064&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Fixed an &lt;a href="https://github.com/ocaml/ocaml/issues/15093" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;out-of-bounds memory access&lt;/strong&gt;&lt;/a&gt; in the Windows &lt;code&gt;Unix.select&lt;/code&gt; emulation, triggered when the watched set has 63+ sockets alongside a non-socket descriptor, by &lt;a href="https://github.com/nojb"&gt;Nicolás Ojeda Bär&lt;/a&gt; (&lt;a href="https://github.com/ocaml/ocaml/issues/15093"&gt;ocaml/ocaml#15093&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Fixed a &lt;a href="https://github.com/ocaml/ocaml/issues/14975" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;handle leak and non-blocking-mode corruption&lt;/strong&gt;&lt;/a&gt; in the win32 &lt;code&gt;Unix.select&lt;/code&gt; emulation when a failed call mixed sockets and non-sockets, by &lt;a href="https://github.com/toots"&gt;Romain Beauxis&lt;/a&gt; (&lt;a href="https://github.com/ocaml/ocaml/issues/14975"&gt;ocaml/ocaml#14975&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;caml_domain_terminate&lt;/code&gt; no longer &lt;a href="https://github.com/ocaml/ocaml/issues/15092" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;loses domain allocation statistics&lt;/strong&gt;&lt;/a&gt; on termination, by &lt;a href="https://github.com/edwintorok"&gt;Török Edwin&lt;/a&gt; (&lt;a href="https://github.com/ocaml/ocaml/issues/15092"&gt;ocaml/ocaml#15092&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Fixed a &lt;a href="https://github.com/ocaml/ocaml/issues/12195" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;scope-escape bug&lt;/strong&gt;&lt;/a&gt; caused by incorrect levels from &lt;code&gt;type_package&lt;/code&gt; that could unify weak variables with out-of-scope types, by &lt;a href="https://github.com/ccasin"&gt;Chris Casinghino&lt;/a&gt; and &lt;a href="https://github.com/lpw25"&gt;Leo White&lt;/a&gt;, reviewed by &lt;a href="https://github.com/garrigue"&gt;Jacques Garrigue&lt;/a&gt; (&lt;a href="https://github.com/ocaml/ocaml/issues/12195"&gt;ocaml/ocaml#12195&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;macOS x86_64 is &lt;a href="https://github.com/ocaml/ocaml/issues/15036" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;downgraded from Tier 1 to Tier 2&lt;/strong&gt;&lt;/a&gt; platform support and dropped from CI testing, by &lt;a href="https://github.com/xavierleroy"&gt;Xavier Leroy&lt;/a&gt; (&lt;a href="https://github.com/ocaml/ocaml/issues/15036"&gt;ocaml/ocaml#15036&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Manual clarifies that a &lt;a href="https://github.com/ocaml/ocaml/issues/15088" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;character literal&lt;/strong&gt;&lt;/a&gt; denotes a single US-ASCII byte and that numerical escape sequences also denote byte values outside the ASCII range, by &lt;a href="https://github.com/Abhayindia"&gt;Abhay Chaudhary&lt;/a&gt;, following a report from &lt;a href="https://github.com/baugigi"&gt;Piero Furiesi&lt;/a&gt; (&lt;a href="https://github.com/ocaml/ocaml/issues/15088"&gt;ocaml/ocaml#15088&lt;/a&gt;, issue &lt;a href="https://github.com/ocaml/ocaml/issues/15082"&gt;ocaml/ocaml#15082&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;Atomic.Array&lt;/code&gt; submodule documented with an &lt;code&gt;@since 5.6&lt;/code&gt; tag, by &lt;a href="https://github.com/gasche"&gt;Gabriel Scherer&lt;/a&gt; (&lt;a href="https://github.com/ocaml/ocaml/issues/15096"&gt;ocaml/ocaml#15096&lt;/a&gt;)&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;Group Overview&lt;/h2&gt;
+
+&lt;li&gt;All recorded activity this week occurred in &lt;a href="https://github.com/ocaml/ocaml"&gt;ocaml/ocaml&lt;/a&gt;; &lt;a href="https://github.com/ocaml/RFCs"&gt;ocaml/RFCs&lt;/a&gt; had no issues, PRs, or discussion activity for 2026-09-21 to 2026-09-27&lt;/li&gt;
+&lt;li&gt;Merged work covered runtime/codegen primitives (&lt;a href="https://github.com/ocaml/ocaml/issues/15018"&gt;ocaml/ocaml#15018&lt;/a&gt;), a &lt;code&gt;Dynarray&lt;/code&gt; sorting addition (&lt;a href="https://github.com/ocaml/ocaml/issues/14848"&gt;ocaml/ocaml#14848&lt;/a&gt;), a &lt;code&gt;Weak.get_copy&lt;/code&gt; deprecation (&lt;a href="https://github.com/ocaml/ocaml/issues/15064"&gt;ocaml/ocaml#15064&lt;/a&gt;), two Windows &lt;code&gt;Unix.select&lt;/code&gt; fixes (&lt;a href="https://github.com/ocaml/ocaml/issues/15093"&gt;ocaml/ocaml#15093&lt;/a&gt;, &lt;a href="https://github.com/ocaml/ocaml/issues/14975"&gt;ocaml/ocaml#14975&lt;/a&gt;), a type-checker scope-escape fix (&lt;a href="https://github.com/ocaml/ocaml/issues/12195"&gt;ocaml/ocaml#12195&lt;/a&gt;), and the demotion of macOS x86_64 to Tier 2 support (&lt;a href="https://github.com/ocaml/ocaml/issues/15036"&gt;ocaml/ocaml#15036&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;An RFC-style proposal to bring FlexDLL in-tree (&lt;a href="https://github.com/ocaml/ocaml/issues/15058"&gt;ocaml/ocaml#15058&lt;/a&gt;) was acted on with an implementation PR (&lt;a href="https://github.com/ocaml/ocaml/issues/15100"&gt;ocaml/ocaml#15100&lt;/a&gt;), and a new RFC for SIMD-style bulk float array operations was opened (&lt;a href="https://github.com/ocaml/ocaml/issues/15094"&gt;ocaml/ocaml#15094&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/jrile018"&gt;John Riley&lt;/a&gt; opened a series of small manual and ocamldoc PRs (&lt;a href="https://github.com/ocaml/ocaml/issues/15101"&gt;ocaml/ocaml#15101&lt;/a&gt; through &lt;a href="https://github.com/ocaml/ocaml/issues/15111"&gt;ocaml/ocaml#15111&lt;/a&gt;), most of which were closed same-day without merging&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;Notable Discussions&lt;/h2&gt;
+
+&lt;li&gt;&lt;a href="https://github.com/gasche"&gt;Gabriel Scherer&lt;/a&gt;'s proposal to merge &lt;code&gt;flexdll&lt;/code&gt; into the compiler repository (&lt;a href="https://github.com/ocaml/ocaml/issues/15058"&gt;ocaml/ocaml#15058&lt;/a&gt;) was acted on this week with &lt;a href="https://github.com/nojb"&gt;Nicolás Ojeda Bär&lt;/a&gt;'s in-tree PR (&lt;a href="https://github.com/ocaml/ocaml/issues/15100"&gt;ocaml/ocaml#15100&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/crqch"&gt;Michał Kosior&lt;/a&gt;'s proposal for clearer &lt;code&gt;Duplicate_constructor&lt;/code&gt;/&lt;code&gt;Duplicate_label&lt;/code&gt; error wording (&lt;a href="https://github.com/ocaml/ocaml/issues/14958"&gt;ocaml/ocaml#14958&lt;/a&gt;) prompted &lt;a href="https://github.com/jrile018"&gt;John Riley&lt;/a&gt;'s implementation PR (&lt;a href="https://github.com/ocaml/ocaml/issues/15111"&gt;ocaml/ocaml#15111&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/redianthus"&gt;@redianthus&lt;/a&gt;'s report of a confusing "is not included in" module error instead of an unbound-module message (&lt;a href="https://github.com/ocaml/ocaml/issues/15098"&gt;ocaml/ocaml#15098&lt;/a&gt;) was addressed same-day by &lt;a href="https://github.com/Octachron"&gt;Florian Angeletti&lt;/a&gt; (&lt;a href="https://github.com/ocaml/ocaml/issues/15099"&gt;ocaml/ocaml#15099&lt;/a&gt;)&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;Emerging Trends&lt;/h2&gt;
+
+&lt;li&gt;Continued &lt;a href="https://github.com/ocaml/ocaml/issues/15018" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;hardware-specific codegen primitive&lt;/strong&gt;&lt;/a&gt; work by &lt;a href="https://github.com/Zaneham"&gt;Zane Hambly&lt;/a&gt;, spanning bit-counting intrinsics (&lt;a href="https://github.com/ocaml/ocaml/issues/15018"&gt;ocaml/ocaml#15018&lt;/a&gt;), float/boxed-integer conversion (&lt;a href="https://github.com/ocaml/ocaml/issues/15084"&gt;ocaml/ocaml#15084&lt;/a&gt;), unaligned s390x memory access (&lt;a href="https://github.com/ocaml/ocaml/issues/15090"&gt;ocaml/ocaml#15090&lt;/a&gt;), and a new SIMD/NEON bulk-array RFC (&lt;a href="https://github.com/ocaml/ocaml/issues/15094"&gt;ocaml/ocaml#15094&lt;/a&gt;) — part of an ongoing series of per-architecture primitive optimizations&lt;/li&gt;
+&lt;li&gt;A cluster of &lt;a href="https://github.com/ocaml/ocaml/issues/15093" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;Windows platform fixes and proposals&lt;/strong&gt;&lt;/a&gt;: &lt;code&gt;Unix.select&lt;/code&gt; bugs (&lt;a href="https://github.com/ocaml/ocaml/issues/15093"&gt;ocaml/ocaml#15093&lt;/a&gt;, &lt;a href="https://github.com/ocaml/ocaml/issues/14975"&gt;ocaml/ocaml#14975&lt;/a&gt;), &lt;code&gt;dup3&lt;/code&gt;/&lt;code&gt;pipe2&lt;/code&gt; detection (&lt;a href="https://github.com/ocaml/ocaml/issues/15071"&gt;ocaml/ocaml#15071&lt;/a&gt;), &lt;code&gt;socketpair&lt;/code&gt;/&lt;code&gt;AF_UNIX&lt;/code&gt; emulation (&lt;a href="https://github.com/ocaml/ocaml/issues/13450"&gt;ocaml/ocaml#13450&lt;/a&gt;), and the FlexDLL in-tree proposal (&lt;a href="https://github.com/ocaml/ocaml/issues/15100"&gt;ocaml/ocaml#15100&lt;/a&gt;, &lt;a href="https://github.com/ocaml/ocaml/issues/15058"&gt;ocaml/ocaml#15058&lt;/a&gt;) point to a sustained push on Windows robustness&lt;/li&gt;
+&lt;li&gt;A burst of small, rapid-turnaround &lt;a href="https://github.com/ocaml/ocaml/issues/15102" style="text-decoration: none;"&gt;&lt;strong class="achievement"&gt;manual and ocamldoc PRs&lt;/strong&gt;&lt;/a&gt; from &lt;a href="https://github.com/jrile018"&gt;John Riley&lt;/a&gt;, most closed same-day without merging (&lt;a href="https://github.com/ocaml/ocaml/issues/15102"&gt;ocaml/ocaml#15102&lt;/a&gt;, &lt;a href="https://github.com/ocaml/ocaml/issues/15103"&gt;ocaml/ocaml#15103&lt;/a&gt;, &lt;a href="https://github.com/ocaml/ocaml/issues/15105"&gt;ocaml/ocaml#15105&lt;/a&gt;, &lt;a href="https://github.com/ocaml/ocaml/issues/15106"&gt;ocaml/ocaml#15106&lt;/a&gt;, &lt;a href="https://github.com/ocaml/ocaml/issues/15107"&gt;ocaml/ocaml#15107&lt;/a&gt;, &lt;a href="https://github.com/ocaml/ocaml/issues/15108"&gt;ocaml/ocaml#15108&lt;/a&gt;, &lt;a href="https://github.com/ocaml/ocaml/issues/15110"&gt;ocaml/ocaml#15110&lt;/a&gt;), suggests an early-stage wave of documentation contributions still being triaged&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/ocaml/RFCs"&gt;ocaml/RFCs&lt;/a&gt; remained inactive for the week, in contrast to sustained weekly activity in &lt;a href="https://github.com/ocaml/ocaml"&gt;ocaml/ocaml&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+</content><link href="https://thicket.dev/"/><summary>ocaml/ocaml merged Windows Unix.select fixes, new Int bit-counting primitives, and Dynarray sorting; ocaml/RFCs had no recorded activity.</summary><published>2026-09-27T00:00:00+00:00</published></entry><entry><id>https://thicket.dev/groups/core/2026/week-38</id><title>Week 38, 2026: ocaml/ocaml fixed Runtime_events decoder-exception and lost-words-truncation bugs; ocaml/RFCs had no recorded activity.</title><updated>2026-09-20T00:00:00+00:00</updated><content type="html">
+&lt;style&gt;
+    /* Base styles */
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #333; }
+    h1, h2, h3 { margin-top: 1.5em; margin-bottom: 0.5em; color: #1a1a1a; }
+    h1 { font-size: 1.8em; border-bottom: 2px solid #f0f0f0; padding-bottom: 0.3em; }
+    h2 { font-size: 1.4em; }
+    h3 { font-size: 1.2em; color: #444; }
+    p { margin: 0.8em 0; }
+
+    /* Links */
+    a { color: #0366d6; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Code blocks */
+    code { background: #f6f8fa; padding: 2px 6px; border-radius: 3px; font-family: 'SF Mono', Consolas, monospace; font-size: 0.9em; }
+    pre { background: #f6f8fa; padding: 12px; border-radius: 6px; overflow-x: auto; }
+    pre code { background: none; padding: 0; }
+
+    /* Lists */
+    ul, ol { padding-left: 1.5em; margin: 0.8em 0; }
+    li { margin: 0.3em 0; }
+
+    /* Achievement highlights */
+    .achievement { color: #cc6600; font-weight: 600; }
+
+    /* RUMINANT group links */
+    .ruminant-group-link {
+        color: #6b46c1;
+        font-weight: 500;
+        padding: 2px 6px;
+        background: rgba(107, 70, 193, 0.1);
+        border-radius: 3px;
+        text-decoration: none;
+    }
+    .ruminant-group-link:hover {
+        background: rgba(107, 70, 193, 0.2);
+        text-decoration: none;
+    }
+
+    /* Repository links */
+    .repo-inline { color: #0366d6; font-weight: 500; }
+
+    /* Sections */
+    section { margin: 2em 0; }
+
+    /* Tables */
+    table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+    th, td { padding: 8px 12px; border: 1px solid #ddd; text-align: left; }
+    th { background: #f6f8fa; font-weight: 600; }
+    tr:nth-child(even) { background: #f9f9f9; }
+&lt;/style&gt;
+&lt;h2&gt;New Features&lt;/h2&gt;
+
+&lt;li&gt;Fixed &lt;a href="https://github.com/ocaml/ocaml"&gt;ocaml/ocaml&lt;/a&gt; &lt;code&gt;Runtime_events&lt;/code&gt; cursors becoming permanently unusable after a user event decoder raises: the exception previously escaped &lt;code&gt;read_poll&lt;/code&gt; without clearing the in-poll flag, causing every later poll to fail with "poll called concurrently or reentrant"; now propagated cleanly and the cursor released, by &lt;a href="https://github.com/Abhayindia"&gt;Abhay Chaudhary&lt;/a&gt;, review by &lt;a href="https://github.com/tmcgilchrist"&gt;Tim McGilchrist&lt;/a&gt; (&lt;a href="https://github.com/ocaml/ocaml/issues/15075"&gt;ocaml/ocaml#15075&lt;/a&gt;, fixes &lt;a href="https://github.com/ocaml/ocaml/issues/15072"&gt;ocaml/ocaml#15072&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;caml_runtime_events_set_lost_events&lt;/code&gt; now passes the lost-words count as &lt;code&gt;uint64_t&lt;/code&gt; instead of &lt;code&gt;int&lt;/code&gt;, fixing a wraparound where the reported value went negative between 2^31 and 2^32 words lost and silently wrong beyond that, by &lt;a href="https://github.com/tmcgilchrist"&gt;Tim McGilchrist&lt;/a&gt;, review by &lt;a href="https://github.com/sadiqj"&gt;Sadiq Jaffer&lt;/a&gt; and &lt;a href="https://github.com/miodvallat"&gt;Miod Vallat&lt;/a&gt; (&lt;a href="https://github.com/ocaml/ocaml/issues/15010"&gt;ocaml/ocaml#15010&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;ocamldebug&lt;/code&gt; now returns the full object header through the debugger protocol instead of truncating it to the low 32 bits, fixing incorrect tag/size decoding for large objects on 64-bit hosts, by &lt;a href="https://github.com/lthls"&gt;Vincent Laviron&lt;/a&gt;, review by &lt;a href="https://github.com/xavierleroy"&gt;Xavier Leroy&lt;/a&gt; (&lt;a href="https://github.com/ocaml/ocaml/issues/15022"&gt;ocaml/ocaml#15022&lt;/a&gt;, fixes &lt;a href="https://github.com/ocaml/ocaml/issues/15012"&gt;ocaml/ocaml#15012&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Dead-code elimination no longer removes atomic loads whose result is unused, since discarding them could change observable synchronization behavior, by &lt;a href="https://github.com/xclerc"&gt;Xavier Clerc&lt;/a&gt;, review by &lt;a href="https://github.com/stedolan"&gt;Stephen Dolan&lt;/a&gt; and &lt;a href="https://github.com/kayceesrk"&gt;KC Sivaramakrishnan&lt;/a&gt; (&lt;a href="https://github.com/ocaml/ocaml/issues/15045"&gt;ocaml/ocaml#15045&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Relaxed the warning 16 (&lt;code&gt;unerasable-optional-argument&lt;/code&gt;) check so functions returning a type variable, such as those written in CPS style, no longer trigger spurious warnings, by &lt;a href="https://github.com/garrigue"&gt;Jacques Garrigue&lt;/a&gt;, review by &lt;a href="https://github.com/Octachron"&gt;Florian Angeletti&lt;/a&gt; and &lt;a href="https://github.com/gasche"&gt;Gabriel Scherer&lt;/a&gt; (&lt;a href="https://github.com/ocaml/ocaml/issues/14671"&gt;ocaml/ocaml#14671&lt;/a&gt;, fixes &lt;a href="https://github.com/ocaml/ocaml/issues/14512"&gt;ocaml/ocaml#14512&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;ocamlmklib&lt;/code&gt; no longer reverses the order of &lt;code&gt;-L&lt;/code&gt; arguments, a quirk introduced by accident in 2012, by &lt;a href="https://github.com/VecoMr"&gt;Alexandre DOUARD&lt;/a&gt;, review by &lt;a href="https://github.com/dbuenzli"&gt;Daniel Bünzli&lt;/a&gt; and &lt;a href="https://github.com/nojb"&gt;Nicolás Ojeda Bär&lt;/a&gt; (&lt;a href="https://github.com/ocaml/ocaml/issues/14173"&gt;ocaml/ocaml#14173&lt;/a&gt;, fixes &lt;a href="https://github.com/ocaml/ocaml/issues/14172"&gt;ocaml/ocaml#14172&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;enforce_current_level&lt;/code&gt; in the type-checker now calls &lt;code&gt;update_level&lt;/code&gt; directly instead of creating a fresh variable and unifying, and a failure there is now a fatal error rather than a silently swallowed exception, by &lt;a href="https://github.com/garrigue"&gt;Jacques Garrigue&lt;/a&gt;, review by &lt;a href="https://github.com/samsa1"&gt;Samuel Vivien&lt;/a&gt; (&lt;a href="https://github.com/ocaml/ocaml/issues/14995"&gt;ocaml/ocaml#14995&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Fixed &lt;code&gt;Ctype.equal&lt;/code&gt; raising the wrong exception (&lt;code&gt;Equality_trace&lt;/code&gt; instead of &lt;code&gt;Equality&lt;/code&gt;) when comparing lists of different length, plus a follow-up fix for an uncaught exception when comparing signatures that add the same extension constructor to types of different arities, by &lt;a href="https://github.com/samsa1"&gt;Samuel Vivien&lt;/a&gt;, review by &lt;a href="https://github.com/Octachron"&gt;Florian Angeletti&lt;/a&gt; and &lt;a href="https://github.com/smuenzel"&gt;Stefan Muenzel&lt;/a&gt; (&lt;a href="https://github.com/ocaml/ocaml/issues/15052"&gt;ocaml/ocaml#15052&lt;/a&gt;, &lt;a href="https://github.com/ocaml/ocaml/issues/15069"&gt;ocaml/ocaml#15069&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Parser now recognizes invalid uses of &lt;code&gt;_&lt;/code&gt; (wildcards/holes) in more expression and module-expression positions, representing them as dedicated &lt;code&gt;Pexp_hole&lt;/code&gt;/&lt;code&gt;Pmod_hole&lt;/code&gt; parsetree nodes so ppxes can transform and re-parse payloads containing them, by &lt;a href="https://github.com/dra27"&gt;David Allsopp&lt;/a&gt; (&lt;a href="https://github.com/ocaml/ocaml/issues/15051"&gt;ocaml/ocaml#15051&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;module type T = T with module type T = T -&gt; T&lt;/code&gt; now parses as &lt;code&gt;T with module type T = (T -&gt; T)&lt;/code&gt; instead of &lt;code&gt;(T with module type T = T) -&gt; T&lt;/code&gt;, a breaking change for any code relying on the old precedence, by &lt;a href="https://github.com/314eter"&gt;@314eter&lt;/a&gt;, fixes &lt;a href="https://github.com/ocaml/ocaml/issues/14874"&gt;ocaml/ocaml#14874&lt;/a&gt; (&lt;a href="https://github.com/ocaml/ocaml/issues/14978"&gt;ocaml/ocaml#14978&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Manual clarifies that a character literal such as &lt;code&gt;'x'&lt;/code&gt; denotes a single byte, not a UTF-8 codepoint, by &lt;a href="https://github.com/Abhayindia"&gt;Abhay Chaudhary&lt;/a&gt; (&lt;a href="https://github.com/ocaml/ocaml/issues/15088"&gt;ocaml/ocaml#15088&lt;/a&gt;, addresses &lt;a href="https://github.com/ocaml/ocaml/issues/15082"&gt;ocaml/ocaml#15082&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;Runtime_events&lt;/code&gt; documentation now explains the three distinct identifiers used throughout the interface (process id, domain index, domain unique id) and corrects &lt;code&gt;@since&lt;/code&gt; annotations, by &lt;a href="https://github.com/tmcgilchrist"&gt;Tim McGilchrist&lt;/a&gt;, review by &lt;a href="https://github.com/sadiqj"&gt;Sadiq Jaffer&lt;/a&gt; and &lt;a href="https://github.com/MisterDA"&gt;Antonin Décimo&lt;/a&gt; (&lt;a href="https://github.com/ocaml/ocaml/issues/15039"&gt;ocaml/ocaml#15039&lt;/a&gt;)&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;Group Overview&lt;/h2&gt;
+
+&lt;li&gt;All recorded activity this week occurred in &lt;a href="https://github.com/ocaml/ocaml"&gt;ocaml/ocaml&lt;/a&gt;; &lt;a href="https://github.com/ocaml/RFCs"&gt;ocaml/RFCs&lt;/a&gt; had no issues, PRs, or discussion activity for 2026-09-14 to 2026-09-20&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;Runtime_events&lt;/code&gt; reliability was the dominant theme, with a decoder-exception cursor-crash fix merged (&lt;a href="https://github.com/ocaml/ocaml/issues/15075"&gt;ocaml/ocaml#15075&lt;/a&gt;) alongside four further &lt;code&gt;Runtime_events&lt;/code&gt; PRs still open for review from &lt;a href="https://github.com/tmcgilchrist"&gt;Tim McGilchrist&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Type-checker exception handling was tightened in several merged fixes: &lt;code&gt;enforce_current_level&lt;/code&gt; failures are now fatal (&lt;a href="https://github.com/ocaml/ocaml/issues/14995"&gt;ocaml/ocaml#14995&lt;/a&gt;) and two &lt;code&gt;Ctype.equal&lt;/code&gt; exception bugs were fixed in quick succession (&lt;a href="https://github.com/ocaml/ocaml/issues/15052"&gt;ocaml/ocaml#15052&lt;/a&gt;, &lt;a href="https://github.com/ocaml/ocaml/issues/15069"&gt;ocaml/ocaml#15069&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Cross-platform build breakage reports continued to surface, covering macOS 27 SDK &lt;code&gt;dup3&lt;/code&gt;/&lt;code&gt;pipe2&lt;/code&gt; guards (&lt;a href="https://github.com/ocaml/ocaml/issues/15067"&gt;ocaml/ocaml#15067&lt;/a&gt;, &lt;a href="https://github.com/ocaml/ocaml/issues/15071"&gt;ocaml/ocaml#15071&lt;/a&gt;) and a Windows-only stop-the-world stall (&lt;a href="https://github.com/ocaml/ocaml/issues/15042"&gt;ocaml/ocaml#15042&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Three long-dormant PRs and RFC-adjacent proposals were closed after a maintainers' triage meeting, including a float-identity RFC by &lt;a href="https://github.com/xclerc"&gt;Xavier Clerc&lt;/a&gt; (&lt;a href="https://github.com/ocaml/ocaml/issues/1756"&gt;ocaml/ocaml#1756&lt;/a&gt;)&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;Notable Discussions&lt;/h2&gt;
+
+&lt;li&gt;A bug report claiming &lt;code&gt;Hashtbl&lt;/code&gt; &lt;code&gt;add&lt;/code&gt;+&lt;code&gt;replace&lt;/code&gt; breaks invariants and leaks memory was clarified by &lt;a href="https://github.com/gasche"&gt;Gabriel Scherer&lt;/a&gt; and &lt;a href="https://github.com/Octachron"&gt;Florian Angeletti&lt;/a&gt; as documented (if surprising) behavior, with &lt;a href="https://github.com/Octachron"&gt;Florian Angeletti&lt;/a&gt; suggesting the pitfall be documented as motivation for a future &lt;code&gt;HashMap&lt;/code&gt; type (&lt;a href="https://github.com/ocaml/ocaml/issues/15085"&gt;ocaml/ocaml#15085&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/nojb"&gt;Nicolás Ojeda Bär&lt;/a&gt;'s proposed &lt;code&gt;[@@deprecated_unlabelled]&lt;/code&gt; attribute drew scrutiny from &lt;a href="https://github.com/garrigue"&gt;Jacques Garrigue&lt;/a&gt;, who questioned why the existing &lt;code&gt;ignore_labels&lt;/code&gt; mechanism in &lt;code&gt;type_application&lt;/code&gt; wasn't sufficient, and &lt;a href="https://github.com/dbuenzli"&gt;Daniel Bünzli&lt;/a&gt;, who was unclear what workflow problem the attribute solves beyond renaming warning 6 (&lt;a href="https://github.com/ocaml/ocaml/issues/15054"&gt;ocaml/ocaml#15054&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/tmcgilchrist"&gt;Tim McGilchrist&lt;/a&gt; and &lt;a href="https://github.com/edwintorok"&gt;Török Edwin&lt;/a&gt; worked through the exact semantics of the 1024-byte custom-event encoding limit versus the 1024 64-bit-word ring size, and where padding from the string allocator already accounts for part of the margin (&lt;a href="https://github.com/ocaml/ocaml/issues/15077"&gt;ocaml/ocaml#15077&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/Abhayindia"&gt;Abhay Chaudhary&lt;/a&gt; and &lt;a href="https://github.com/edwintorok"&gt;Török Edwin&lt;/a&gt; coordinated over two overlapping &lt;code&gt;Runtime_events&lt;/code&gt; bugs — a missing bounds check on user event writes and an escaping decoder exception — dividing the work between &lt;a href="https://github.com/ocaml/ocaml/issues/15074"&gt;ocaml/ocaml#15074&lt;/a&gt; and &lt;a href="https://github.com/ocaml/ocaml/issues/15072"&gt;ocaml/ocaml#15072&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/garrigue"&gt;Jacques Garrigue&lt;/a&gt; noted that his draft making abstract types defined in structures injective will eventually be closed, but that it surfaces a need to document in the reference manual that abstract types mean the same thing in structures as in signatures (&lt;a href="https://github.com/ocaml/ocaml/issues/14991"&gt;ocaml/ocaml#14991&lt;/a&gt;)&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;Emerging Trends&lt;/h2&gt;
+
+&lt;li&gt;A cluster of &lt;code&gt;Runtime_events&lt;/code&gt; reliability fixes and follow-ups continued to dominate the week's activity, spanning decoder exceptions (&lt;a href="https://github.com/ocaml/ocaml/issues/15075"&gt;ocaml/ocaml#15075&lt;/a&gt;), lost-word truncation (&lt;a href="https://github.com/ocaml/ocaml/issues/15010"&gt;ocaml/ocaml#15010&lt;/a&gt;), encoder bounds (&lt;a href="https://github.com/ocaml/ocaml/issues/15074"&gt;ocaml/ocaml#15074&lt;/a&gt;, &lt;a href="https://github.com/ocaml/ocaml/issues/15077"&gt;ocaml/ocaml#15077&lt;/a&gt;), ring-write hangs (&lt;a href="https://github.com/ocaml/ocaml/issues/15076"&gt;ocaml/ocaml#15076&lt;/a&gt;), late shutdown (&lt;a href="https://github.com/ocaml/ocaml/issues/15068"&gt;ocaml/ocaml#15068&lt;/a&gt;), and documentation clarity (&lt;a href="https://github.com/ocaml/ocaml/issues/15039"&gt;ocaml/ocaml#15039&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Cross-platform build breakage reports recurred, including macOS 27 SDK &lt;code&gt;dup3&lt;/code&gt;/&lt;code&gt;pipe2&lt;/code&gt; guards (&lt;a href="https://github.com/ocaml/ocaml/issues/15067"&gt;ocaml/ocaml#15067&lt;/a&gt;, &lt;a href="https://github.com/ocaml/ocaml/issues/15071"&gt;ocaml/ocaml#15071&lt;/a&gt;), Windows stop-the-world stalls (&lt;a href="https://github.com/ocaml/ocaml/issues/15042"&gt;ocaml/ocaml#15042&lt;/a&gt;), Windows in-prefix test failures (&lt;a href="https://github.com/ocaml/ocaml/issues/15040"&gt;ocaml/ocaml#15040&lt;/a&gt;), and an earlier OCaml 5.5.0 Windows build failure traced to opam (&lt;a href="https://github.com/ocaml/ocaml/issues/14871"&gt;ocaml/ocaml#14871&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Several fixes tightened type-checker exception handling rather than adding features: &lt;code&gt;enforce_current_level&lt;/code&gt; failures are now fatal instead of silently caught (&lt;a href="https://github.com/ocaml/ocaml/issues/14995"&gt;ocaml/ocaml#14995&lt;/a&gt;), and two separate uncaught/mis-typed exceptions in type-equality comparison were fixed in quick succession (&lt;a href="https://github.com/ocaml/ocaml/issues/15052"&gt;ocaml/ocaml#15052&lt;/a&gt;, &lt;a href="https://github.com/ocaml/ocaml/issues/15069"&gt;ocaml/ocaml#15069&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;ocaml/RFCs remained inactive for the week, in contrast to sustained weekly activity in ocaml/ocaml&lt;/li&gt;
+&lt;/ul&gt;
+</content><link href="https://thicket.dev/"/><summary>ocaml/ocaml fixed Runtime_events decoder-exception and lost-words-truncation bugs; ocaml/RFCs had no recorded activity.</summary><published>2026-09-20T00:00:00+00:00</published></entry><entry><id>https://thicket.dev/groups/core/2026/week-37</id><title>Week 37, 2026: ocaml/ocaml advanced runtime_events tooling, GADT-soundness and Windows fixes, and governance changes; ocaml/RFCs recorded no activity.</title><updated>2026-09-13T00:00:00+00:00</updated><content type="html">
 &lt;style&gt;
     /* Base styles */
     body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #333; }
@@ -8229,7 +8504,7 @@
 &lt;li&gt;&lt;strong class="achievement"&gt;Cross-platform compatibility&lt;/strong&gt; receiving increased attention with Windows API modernization and Unix platform improvements&lt;/li&gt;
 &lt;li&gt;&lt;strong class="achievement"&gt;Language design refinement&lt;/strong&gt; through community feedback on practical applications of new syntax features like raw identifiers&lt;/li&gt;
 &lt;/ul&gt;
-</content><link href="https://thicket.dev/"/><summary>Runtime improvements and bytecode optimization merged alongside language syntax discussions for raw identifiers</summary><published>2024-10-27T00:00:00+00:00</published></entry><entry><id>https://thicket.dev/groups/core/2024/week-42</id><title>Week 42, 2024: Five PRs merged in ocaml/ocaml including new Thread.set_current_thread_name API and compiler improvements</title><updated>2026-09-14T19:36:06.644281+00:00</updated><content type="html">
+</content><link href="https://thicket.dev/"/><summary>Runtime improvements and bytecode optimization merged alongside language syntax discussions for raw identifiers</summary><published>2024-10-27T00:00:00+00:00</published></entry><entry><id>https://thicket.dev/groups/core/2024/week-42</id><title>Week 42, 2024: Five PRs merged in ocaml/ocaml including new Thread.set_current_thread_name API and compiler improvements</title><updated>2026-10-11T07:15:14.769685+00:00</updated><content type="html">
 &lt;style&gt;
     /* Base styles */
     body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #333; }
